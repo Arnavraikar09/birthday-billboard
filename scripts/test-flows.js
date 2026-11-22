@@ -10,12 +10,13 @@ async function testAll() {
   const homeRes = await fetch(`${BASE_URL}/`);
   assert.strictEqual(homeRes.status, 200, 'Homepage should return 200');
   const homeHtml = await homeRes.text();
-  assert(homeHtml.includes('ROAST'), 'Homepage should contain brand title ROAST');
-  assert(homeHtml.includes('Today&#39;s Birthday Wall of Honor') || homeHtml.includes("Today's Birthday Wall of Honor") || homeHtml.includes("Birthday Wall"), 'Homepage should contain billboard');
+  assert(homeHtml.includes('Beta') || homeHtml.includes('beta'), 'Homepage should contain brand title Beta');
+  assert(homeHtml.includes('Happy birthday') || homeHtml.includes('birthday'), 'Homepage should contain birthday billboard');
   console.log('✅ Test 1 Passed: Homepage rendered successfully with live billboard.\n');
 
   // Test 2: Check date availability
-  const testDate = '2026-11-25';
+  const randomDay = Math.floor(10 + Math.random() * 15);
+  const testDate = `2027-02-${randomDay}`;
   console.log(`Test 2: Checking slot availability for ${testDate}...`);
   const availRes = await fetch(`${BASE_URL}/api/bookings?date=${testDate}`);
   assert.strictEqual(availRes.status, 200);
@@ -61,7 +62,7 @@ async function testAll() {
 
   // Test 5: Submit 12-digit UTR payment
   console.log('Test 5: Submitting 12-digit UTR transaction reference...');
-  const utrNumber = '439201999888';
+  const utrNumber = `439201${Math.floor(100000 + Math.random() * 900000)}`;
   const payRes = await fetch(`${BASE_URL}/api/bookings/${createData.bookingCode}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },

@@ -4,22 +4,22 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'Roast & Toast - The Digital Birthday Billboard',
+  title: 'Happy Birthday Beta - The Digital Birthday Billboard',
   description:
-    'Dedicate a public digital billboard spot to playfully roast and celebrate your best friends on their birthday. Viral messages, funny titles, photo galleries, and rank spotlights!',
+    'Dedicate a public digital billboard screen for your beta. An affectionate, funny, and viral birthday celebration for your best friends with custom titles, quotes, and photo displays!',
   keywords: [
+    'happy birthday beta',
+    'birthday of my beta',
     'birthday billboard',
     'birthday dedication',
-    'roast your friend',
-    'birthday roast and toast',
     'digital greeting card',
     'birthday wall of fame',
   ],
   openGraph: {
-    title: 'Roast & Toast - The Digital Birthday Billboard',
+    title: 'Happy Birthday Beta - The Digital Birthday Billboard',
     description:
-      'Because ordinary birthday cards are boring. Give them the public digital billboard spotlight they secretly crave (and totally deserve).',
-    siteName: 'Roast & Toast',
+      'Today is the birthday of my beta. Dedicate an entire public billboard screen for their birthday!',
+    siteName: 'Happy Birthday Beta',
     locale: 'en_IN',
     type: 'website',
   },
@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="min-h-screen flex flex-col bg-[#0d0f17] text-gray-100 antialiased selection:bg-amber-400 selection:text-gray-950">
+      <body className="min-h-screen flex flex-col bg-[#080612] text-gray-100 antialiased selection:bg-pink-500 selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -205,15 +205,15 @@ function BookForm() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
       {/* Page Title */}
       <div className="max-w-2xl mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20 mb-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-pink-500/10 text-pink-400 border border-pink-500/20 mb-2">
           <Sparkles className="w-3.5 h-3.5" />
-          Create Dedication
+          Billboard Studio
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          Dedicate a Birthday Billboard
+          Dedicate a Billboard for Your Beta
         </h1>
         <p className="text-sm text-gray-400 mt-1 leading-relaxed">
-          Fill in your friend's details, write your roast or toast, preview how it will look on the live billboard, and confirm your slot.
+          Put your favourite friend in the public billboard spotlight with an affectionate title, sweet or funny message, and photos.
         </p>
       </div>
 
@@ -294,28 +294,28 @@ function BookForm() {
             {/* Recipient Name */}
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                2. Recipient Name / Nickname <span className="text-rose-400">*</span>
+                2. Your Beta's Name / Nickname <span className="text-pink-400">*</span>
               </label>
               <input
                 type="text"
                 required
                 maxLength={60}
-                placeholder="e.g. Rahul 'The Slacker' Sharma"
+                placeholder="e.g. Jatin Abrol"
                 value={recipientName}
                 onChange={(e) => setRecipientName(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400"
               />
             </div>
 
             {/* Heading Templates */}
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                3. Roast / Toast Headline <span className="text-rose-400">*</span>
+                3. Billboard Headline <span className="text-pink-400">*</span>
               </label>
               <select
                 value={headingTemplate}
                 onChange={(e) => handleTemplateChange(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 cursor-pointer"
+                className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400 cursor-pointer"
               >
                 {HEADING_TEMPLATES.map((t) => (
                   <option key={t.id} value={t.label}>
@@ -330,10 +330,10 @@ function BookForm() {
                   <input
                     type="text"
                     maxLength={80}
-                    placeholder="Type your custom roast headline..."
+                    placeholder="e.g. Today is the birthday of my beta"
                     value={customHeading}
                     onChange={(e) => setCustomHeading(e.target.value)}
-                    className="w-full bg-gray-900 border border-amber-500/50 rounded-xl px-4 py-2.5 text-xs text-amber-200 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-gray-900 border border-pink-500/50 rounded-xl px-4 py-2.5 text-xs text-pink-200 focus:outline-none focus:border-pink-400"
                   />
                 </div>
               )}
@@ -343,7 +343,7 @@ function BookForm() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold uppercase tracking-wider text-gray-300">
-                  4. Personal Message / Roast <span className="text-rose-400">*</span>
+                  4. Birthday Message <span className="text-pink-400">*</span>
                 </label>
                 <span className="text-[11px] text-gray-400">
                   {message.length} / 600 characters
@@ -353,10 +353,10 @@ function BookForm() {
                 required
                 rows={4}
                 maxLength={600}
-                placeholder="Happy Birthday bro! May your WiFi never disconnect and your excuses remain untouchable. Thanks for being the reason our group chat has trust issues... 🎂🔥"
+                placeholder="Happy Birthday Jatin bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-amber-400 resize-none leading-relaxed"
+                className="w-full bg-gray-900 border border-gray-700 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-pink-400 resize-none leading-relaxed"
               />
             </div>
 
@@ -440,10 +440,10 @@ function BookForm() {
                 <input
                   type="text"
                   maxLength={50}
-                  placeholder="Your Name or Squad (e.g. Aryan & Kabir)"
+                  placeholder="Your Name (e.g. Harsh)"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+                  className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400"
                 />
               )}
             </div>
@@ -451,8 +451,8 @@ function BookForm() {
             {/* Pricing & Proceed CTA */}
             <div className="pt-4 border-t border-gray-800 space-y-4">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-400">Total Dedication Fee:</span>
-                <span className="text-2xl font-black text-amber-400">
+                <span className="text-gray-400">Billboard Dedication Fee:</span>
+                <span className="text-2xl font-black name-gradient">
                   ₹{slotInfo?.priceInr || 99}
                 </span>
               </div>
@@ -460,18 +460,18 @@ function BookForm() {
               <button
                 type="submit"
                 disabled={submitting || Boolean(slotInfo?.isSoldOut)}
-                className="w-full py-4 bg-gradient-to-r from-amber-400 via-rose-400 to-rose-500 text-gray-950 font-black text-base rounded-2xl shadow-xl shadow-rose-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 text-gray-950 font-black text-base rounded-2xl shadow-xl shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    Reserving Your Spot (10-Min Lock)...
+                    Reserving Your Billboard Slot (10-Min Hold)...
                   </>
                 ) : slotInfo?.isSoldOut ? (
                   'Sold Out For Selected Date'
                 ) : (
                   <>
-                    Proceed to Payment (₹{slotInfo?.priceInr || 99})
+                    BOOK THIS BILLBOARD (₹{slotInfo?.priceInr || 99})
                     <ArrowRight className="w-5 h-5" />
                   </>
                 )}

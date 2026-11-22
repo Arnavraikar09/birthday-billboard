@@ -23,20 +23,20 @@ const DEFAULT_SETTINGS: SiteSettingsMap = {
   price_inr: 99,
   max_slots_per_day: 5,
   reservation_timeout_minutes: 10,
-  upi_vpa: 'roastandtoast@upi',
-  upi_payee_name: 'Roast & Toast Media',
+  upi_vpa: 'happybirthdaybeta@upi',
+  upi_payee_name: 'Happy Birthday Beta',
   upi_qr_image: '',
   upi_instructions:
     '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹99.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
-  site_title: 'Roast & Toast - The Digital Birthday Billboard',
-  hero_headline: 'The Digital Birthday Billboard That Roasts Your Best Friends',
+  site_title: 'Happy Birthday Beta - The Digital Birthday Billboard',
+  hero_headline: 'Today is the birthday of my beta',
   hero_subheadline:
-    'Normal greeting cards get thrown away. A public digital billboard roast? That stays immortal.',
+    'Because normal birthday cards are boring. Dedicate a full digital billboard screen to celebrate your favourite beta.',
   max_photos_per_booking: 4,
   max_message_length: 600,
   archive_enabled: true,
   auto_publish_on_date: true,
-  announcement_banner: '🔥 Spots for upcoming dates are filling fast! First 5 bookings per day only.',
+  announcement_banner: "🎉 Today's Billboard is live! Book a screen for your beta's upcoming birthday.",
   announcement_banner_enabled: true,
 };
 
