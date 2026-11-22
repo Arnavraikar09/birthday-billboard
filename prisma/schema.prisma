@@ -1,0 +1,81 @@
+// Prisma schema for Birthday Dedication Billboard
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id                    String    @id @default(cuid())
+  bookingCode           String    @unique // e.g. BDAY-71024
+  slug                  String    @unique // e.g. rahul-sharma-bday-a7c2
+  recipientName         String
+  birthdayDate          String    // YYYY-MM-DD
+  headingTemplate       String
+  customHeading         String?
+  message               String
+  senderName            String?
+  isAnonymous           Boolean   @default(false)
+  photos                String    @default("[]") // JSON string of photo paths
+  amount                Int       @default(99)
+  
+  // Status lifecycle: PENDING_PAYMENT -> PENDING_APPROVAL -> APPROVED -> EXPIRED / REJECTED / CANCELLED
+  status                String    @default("PENDING_PAYMENT")
+  reservationExpiresAt DateTime
+  
+  // Payment tracking
+  paymentStatus         String    @default("UNPAID") // UNPAID, SUBMITTED, VERIFIED, REJECTED
+  paymentUtr            String?   // Unique Transaction Reference
+  paymentScreenshot     String?   // Screenshot file path
+  paymentSubmittedAt    DateTime?
+  paymentVerifiedAt     DateTime?
+  
+  // Content moderation
+  approvalStatus        String    @default("PENDING") // PENDING, APPROVED, REJECTED
+  rejectionReason       String?
+  approvedAt            DateTime?
+  
+  // Ranking on the billboard for the day (1 = Crown Spotlight, 2-5 = Billboard Cards)
+  ranking               Int?
+  isPublished           Boolean   @default(false)
+  
+  // Safety & reporting
+  isReported            Boolean   @default(false)
+  reportCount           Int       @default(0)
+  
+  reports               Report[]
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([birthdayDate])
+  @@index([status])
+}
+
+model Report {
+  id          String   @id @default(cuid())
+  bookingId   String
+  booking     Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  reason      String
+  details     String?
+  status      String   @default("PENDING") // PENDING, RESOLVED, DISMISSED
+  createdAt   DateTime @default(now())
+}
+
+model SiteSetting {
+  key         String   @id
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+}
