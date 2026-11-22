@@ -9,12 +9,11 @@ import {
   X,
   AlertCircle,
   CheckCircle,
-  Crown,
-  Heart,
   Eye,
   ArrowRight,
   Shield,
   Loader2,
+  Lock,
 } from 'lucide-react';
 import { HEADING_TEMPLATES } from '@/lib/templates';
 import LivePreviewCard from '@/components/LivePreviewCard';
@@ -46,7 +45,7 @@ function BookForm() {
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'form' | 'preview'>('form');
 
-  // Slot availability state
+  // Slot availability state (1 Date = 1 Beta Only)
   const [slotInfo, setSlotInfo] = useState<{
     remainingSlots: number;
     maxSlots: number;
@@ -55,7 +54,6 @@ function BookForm() {
   } | null>(null);
   const [checkingDate, setCheckingDate] = useState(false);
 
-  // Check date availability whenever birthdayDate changes
   useEffect(() => {
     if (!birthdayDate) return;
 
@@ -67,10 +65,10 @@ function BookForm() {
       .then((data) => {
         if (isMounted) {
           setSlotInfo({
-            remainingSlots: data.remainingSlots ?? 5,
-            maxSlots: data.maxSlots ?? 5,
+            remainingSlots: data.remainingSlots ?? 1,
+            maxSlots: 1,
             isSoldOut: Boolean(data.isSoldOut),
-            priceInr: data.priceInr ?? 99,
+            priceInr: 75,
           });
           setCheckingDate(false);
         }
@@ -85,13 +83,11 @@ function BookForm() {
     };
   }, [birthdayDate]);
 
-  // Handle template selection
   const handleTemplateChange = (val: string) => {
     setHeadingTemplate(val);
     setIsCustomTemplate(val.includes('Custom') || val.includes('Write your own'));
   };
 
-  // Photo upload handler
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files || files.length === 0) return;
@@ -126,7 +122,6 @@ function BookForm() {
       setError(err.message || 'Error uploading photo');
     } finally {
       setUploading(false);
-      // Reset input
       e.target.value = '';
     }
   };
@@ -135,13 +130,12 @@ function BookForm() {
     setPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
-  // Submit Handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
 
     if (!recipientName.trim()) {
-      setError('Please enter the recipient’s name.');
+      setError('Please enter your beta’s name.');
       return;
     }
 
@@ -151,7 +145,7 @@ function BookForm() {
     }
 
     if (slotInfo?.isSoldOut) {
-      setError('All billboard spots for this date are sold out. Please select another date.');
+      setError('This date is already taken by another beta! Please pick another date.');
       return;
     }
 
@@ -174,7 +168,7 @@ function BookForm() {
         body: JSON.stringify({
           recipientName,
           birthdayDate,
-          headingTemplate: isCustomTemplate ? 'Custom Roast' : headingTemplate,
+          headingTemplate: isCustomTemplate ? 'Custom Title' : headingTemplate,
           customHeading: isCustomTemplate ? customHeading : null,
           message,
           senderName,
@@ -189,7 +183,6 @@ function BookForm() {
         throw new Error(data.error || 'Failed to create booking');
       }
 
-      // Redirect immediately to payment checkout
       router.push(data.redirectUrl);
     } catch (err: any) {
       setError(err.message || 'Error creating booking');
@@ -198,43 +191,39 @@ function BookForm() {
   };
 
   const activeHeadingText = isCustomTemplate
-    ? customHeading || 'Custom Roast'
+    ? customHeading || 'Custom Title'
     : headingTemplate;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
-      {/* Page Title */}
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      {/* Page Header */}
       <div className="max-w-2xl mb-8">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-pink-500/10 text-pink-400 border border-pink-500/20 mb-2">
-          <Sparkles className="w-3.5 h-3.5" />
-          Billboard Studio
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-2">
+          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+          1 Date = 1 Person Exclusive
         </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-          Dedicate a Billboard for Your Beta
+        <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          Book a Billboard for Your Beta
         </h1>
-        <p className="text-sm text-gray-400 mt-1 leading-relaxed">
-          Put your favourite friend in the public billboard spotlight with an affectionate title, sweet or funny message, and photos.
+        <p className="text-sm text-slate-300 mt-2 leading-relaxed">
+          Put your friend on the official digital billboard for their birthday. Only 1 person takes over the entire website on that date.
         </p>
       </div>
 
-      {/* Mobile Toggle between Edit Form and Live Preview */}
-      <div className="lg:hidden flex bg-gray-900 p-1 rounded-xl mb-6 border border-gray-800">
+      {/* Mobile Toggle */}
+      <div className="lg:hidden flex bg-[#0c1329] p-1 rounded-xl mb-6 border border-slate-800">
         <button
           onClick={() => setActiveTab('form')}
           className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${
-            activeTab === 'form'
-              ? 'bg-amber-400 text-gray-950 shadow'
-              : 'text-gray-400 hover:text-white'
+            activeTab === 'form' ? 'bg-blue-600 text-white' : 'text-slate-400'
           }`}
         >
-          1. Edit Dedication
+          1. Fill Details
         </button>
         <button
           onClick={() => setActiveTab('preview')}
           className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1 ${
-            activeTab === 'preview'
-              ? 'bg-amber-400 text-gray-950 shadow'
-              : 'text-gray-400 hover:text-white'
+            activeTab === 'preview' ? 'bg-blue-600 text-white' : 'text-slate-400'
           }`}
         >
           <Eye className="w-3.5 h-3.5" />
@@ -247,19 +236,19 @@ function BookForm() {
         <div className={`lg:col-span-7 ${activeTab === 'form' ? 'block' : 'hidden lg:block'}`}>
           <form
             onSubmit={handleSubmit}
-            className="bg-[#121522] border border-gray-800 rounded-3xl p-6 sm:p-8 card-shadow space-y-6"
+            className="bg-[#0b1329] border border-blue-900/40 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl"
           >
             {error && (
-              <div className="p-4 rounded-2xl bg-rose-950/60 border border-rose-800 text-rose-300 text-xs flex items-center gap-2.5">
+              <div className="p-4 rounded-xl bg-rose-950/70 border border-rose-800 text-rose-300 text-xs flex items-center gap-2.5">
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
                 <span>{error}</span>
               </div>
             )}
 
-            {/* Date Selection & Live Slot Indicator */}
+            {/* Step 1: Birthday Date */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                1. Birthday Date <span className="text-rose-400">*</span>
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-200 block">
+                1. Select Birthday Date <span className="text-blue-400">*</span>
               </label>
               <div className="flex flex-col sm:flex-row gap-3">
                 <input
@@ -268,54 +257,53 @@ function BookForm() {
                   value={birthdayDate}
                   min={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setBirthdayDate(e.target.value)}
-                  className="bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400 flex-1"
+                  className="bg-[#060b1a] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 flex-1"
                 />
 
-                {/* Capacity badge */}
-                <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gray-900/90 border border-gray-800 text-xs">
+                <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#060b1a] border border-slate-800 text-xs">
                   {checkingDate ? (
-                    <span className="text-gray-400 flex items-center gap-1">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Checking availability...
+                    <span className="text-slate-400 flex items-center gap-1">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Checking date...
                     </span>
                   ) : slotInfo?.isSoldOut ? (
                     <span className="text-rose-400 font-bold flex items-center gap-1">
-                      <AlertCircle className="w-3.5 h-3.5" /> SOLD OUT for this date
+                      <Lock className="w-3.5 h-3.5" /> Booked by another Beta
                     </span>
                   ) : (
                     <span className="text-emerald-400 font-bold flex items-center gap-1">
                       <CheckCircle className="w-3.5 h-3.5" />
-                      {slotInfo?.remainingSlots} of {slotInfo?.maxSlots} slots left
+                      Date is Available!
                     </span>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Recipient Name */}
+            {/* Step 2: Name */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                2. Your Beta's Name / Nickname <span className="text-pink-400">*</span>
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-200 block">
+                2. Your Beta's Full Name / Nickname <span className="text-blue-400">*</span>
               </label>
               <input
                 type="text"
                 required
                 maxLength={60}
-                placeholder="e.g. Jatin Abrol"
+                placeholder="e.g. Jay Talpade"
                 value={recipientName}
                 onChange={(e) => setRecipientName(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full bg-[#060b1a] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500"
               />
             </div>
 
-            {/* Heading Templates */}
+            {/* Step 3: Title */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                3. Billboard Headline <span className="text-pink-400">*</span>
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-200 block">
+                3. Billboard Headline <span className="text-blue-400">*</span>
               </label>
               <select
                 value={headingTemplate}
                 onChange={(e) => handleTemplateChange(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400 cursor-pointer"
+                className="w-full bg-[#060b1a] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500 cursor-pointer"
               >
                 {HEADING_TEMPLATES.map((t) => (
                   <option key={t.id} value={t.label}>
@@ -324,7 +312,6 @@ function BookForm() {
                 ))}
               </select>
 
-              {/* Custom Heading input if custom selected */}
               {isCustomTemplate && (
                 <div className="pt-2">
                   <input
@@ -333,75 +320,70 @@ function BookForm() {
                     placeholder="e.g. Today is the birthday of my beta"
                     value={customHeading}
                     onChange={(e) => setCustomHeading(e.target.value)}
-                    className="w-full bg-gray-900 border border-pink-500/50 rounded-xl px-4 py-2.5 text-xs text-pink-200 focus:outline-none focus:border-pink-400"
+                    className="w-full bg-[#060b1a] border border-blue-500/50 rounded-xl px-4 py-2.5 text-xs text-blue-200 focus:outline-none focus:border-blue-400"
                   />
                 </div>
               )}
             </div>
 
-            {/* Personalized Message */}
+            {/* Step 4: Birthday Message */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-gray-300">
-                  4. Birthday Message <span className="text-pink-400">*</span>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  4. Birthday Message <span className="text-blue-400">*</span>
                 </label>
-                <span className="text-[11px] text-gray-400">
-                  {message.length} / 600 characters
+                <span className="text-[11px] text-slate-400">
+                  {message.length} / 600
                 </span>
               </div>
               <textarea
                 required
                 rows={4}
                 maxLength={600}
-                placeholder="Happy Birthday Jatin bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂"
+                placeholder="Happy Birthday Jay! Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full bg-gray-900 border border-gray-700 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-pink-400 resize-none leading-relaxed"
+                className="w-full bg-[#060b1a] border border-slate-700 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-blue-500 resize-none leading-relaxed"
               />
             </div>
 
-            {/* Photo Uploads */}
+            {/* Step 5: Optional Real Photo (NO STOCK / AI IMAGES) */}
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                5. Photos (Up to 4)
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-200 block">
+                5. Photos (Completely Optional)
               </label>
-              <p className="text-[11px] text-gray-400">
-                Upload their funniest, best, or most embarrassing photos (JPEG, PNG, max 5MB each).
+              <p className="text-[11px] text-slate-400">
+                Upload a real photo of your beta or leave empty to show our animated birthday cake.
               </p>
 
-              {/* Photos Grid & Add Button */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
                 {photos.map((url, idx) => (
                   <div
                     key={idx}
-                    className="relative aspect-square rounded-xl overflow-hidden border border-gray-700 bg-gray-900 group"
+                    className="relative aspect-square rounded-xl overflow-hidden border border-slate-700 bg-slate-900"
                   >
                     <img src={url} alt={`Upload ${idx + 1}`} className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => removePhoto(idx)}
-                      className="absolute top-1.5 right-1.5 p-1 bg-black/80 hover:bg-rose-600 rounded-lg text-white transition-colors"
+                      className="absolute top-1.5 right-1.5 p-1 bg-black/80 hover:bg-rose-600 rounded-lg text-white"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
-                    {idx === 0 && (
-                      <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-amber-500 text-[9px] font-black text-gray-950">
-                        Primary
-                      </span>
-                    )}
                   </div>
                 ))}
 
                 {photos.length < 4 && (
-                  <label className="relative aspect-square rounded-xl border-2 border-dashed border-gray-700 hover:border-amber-400 bg-gray-900/60 hover:bg-gray-900 flex flex-col items-center justify-center cursor-pointer transition-colors p-2 text-center">
+                  <label className="relative aspect-square rounded-xl border-2 border-dashed border-slate-700 hover:border-blue-400 bg-[#060b1a] flex flex-col items-center justify-center cursor-pointer transition-colors p-2 text-center">
                     {uploading ? (
-                      <Loader2 className="w-5 h-5 text-amber-400 animate-spin" />
+                      <Loader2 className="w-5 h-5 text-blue-400 animate-spin" />
                     ) : (
                       <>
-                        <Upload className="w-5 h-5 text-gray-400 mb-1" />
-                        <span className="text-[11px] font-semibold text-gray-300">
+                        <Upload className="w-5 h-5 text-slate-400 mb-1" />
+                        <span className="text-[11px] font-bold text-slate-300">
                           Add Photo
                         </span>
+                        <span className="text-[9px] text-slate-500">Optional</span>
                       </>
                     )}
                     <input
@@ -417,10 +399,10 @@ function BookForm() {
               </div>
             </div>
 
-            {/* Sender Name & Anonymous Option */}
-            <div className="space-y-3 pt-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-gray-300 block">
-                6. Dedicated By
+            {/* Step 6: Wished By */}
+            <div className="space-y-3 pt-1">
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-200 block">
+                6. Wished By
               </label>
 
               <div className="flex items-center gap-2 mb-2">
@@ -429,9 +411,9 @@ function BookForm() {
                   id="anon"
                   checked={isAnonymous}
                   onChange={(e) => setIsAnonymous(e.target.checked)}
-                  className="w-4 h-4 rounded text-amber-500 focus:ring-0 bg-gray-900 border-gray-700 cursor-pointer"
+                  className="w-4 h-4 rounded text-blue-600 bg-slate-900 border-slate-700 cursor-pointer"
                 />
-                <label htmlFor="anon" className="text-xs font-medium text-gray-300 cursor-pointer">
+                <label htmlFor="anon" className="text-xs font-medium text-slate-300 cursor-pointer">
                   Keep my identity anonymous (Displays as "A Secret Admirer")
                 </label>
               </div>
@@ -440,46 +422,46 @@ function BookForm() {
                 <input
                   type="text"
                   maxLength={50}
-                  placeholder="Your Name (e.g. Harsh)"
+                  placeholder="Your Name (e.g. Arnav)"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400"
+                  className="w-full bg-[#060b1a] border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500"
                 />
               )}
             </div>
 
-            {/* Pricing & Proceed CTA */}
-            <div className="pt-4 border-t border-gray-800 space-y-4">
+            {/* Pricing & Proceed (Solid Button, No Gradients!) */}
+            <div className="pt-4 border-t border-slate-800 space-y-4">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-400">Billboard Dedication Fee:</span>
-                <span className="text-2xl font-black name-gradient">
-                  ₹{slotInfo?.priceInr || 99}
+                <span className="text-slate-400">Total Dedication Fee:</span>
+                <span className="text-3xl font-black text-white">
+                  ₹75
                 </span>
               </div>
 
               <button
                 type="submit"
                 disabled={submitting || Boolean(slotInfo?.isSoldOut)}
-                className="w-full py-4 bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 text-gray-950 font-black text-base rounded-2xl shadow-xl shadow-pink-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-black text-base sm:text-lg rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    Reserving Your Billboard Slot (10-Min Hold)...
+                    Reserving Exclusive Slot (10-Min Hold)...
                   </>
                 ) : slotInfo?.isSoldOut ? (
-                  'Sold Out For Selected Date'
+                  'Date Already Taken by Another Beta'
                 ) : (
                   <>
-                    BOOK THIS BILLBOARD (₹{slotInfo?.priceInr || 99})
+                    PROCEED TO PAYMENT — ₹75
                     <ArrowRight className="w-5 h-5" />
                   </>
                 )}
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-gray-400">
-                <Shield className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Starts a 10-minute slot reservation hold. Direct UPI QR scan.</span>
+              <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 font-semibold">
+                <Shield className="w-3.5 h-3.5 text-blue-400" />
+                <span>100% Direct UPI payment • 10-minute slot hold • No gateway charges</span>
               </div>
             </div>
           </form>
@@ -492,11 +474,11 @@ function BookForm() {
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
-              <Eye className="w-4 h-4 text-amber-400" />
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <Eye className="w-4 h-4 text-blue-400" />
               Real-Time Billboard Preview
             </span>
-            <span className="text-[10px] text-emerald-400 font-semibold">Updates Live</span>
+            <span className="text-[10px] text-blue-400 font-bold uppercase">Updates live</span>
           </div>
 
           <LivePreviewCard
@@ -509,15 +491,13 @@ function BookForm() {
             birthdayDate={birthdayDate}
           />
 
-          <div className="bg-gray-900/60 rounded-2xl p-4 border border-gray-800 text-xs text-gray-400 space-y-1.5">
-            <p className="font-semibold text-gray-300 flex items-center gap-1.5">
-              <Crown className="w-4 h-4 text-amber-400" />
-              How rankings work:
+          <div className="bg-[#091124] rounded-2xl p-4 border border-blue-900/40 text-xs text-slate-300 space-y-1.5">
+            <p className="font-bold text-white flex items-center gap-1.5">
+              <Lock className="w-4 h-4 text-blue-400" />
+              1 Date = 1 Beta Only:
             </p>
-            <p className="leading-relaxed text-[11px]">
-              • Dedications are ranked on a first-come, first-served basis.
-              <br />• <strong>Slot #1</strong> gets the top Golden Crown Billboard spotlight on the homepage.
-              <br />• <strong>Slots #2–#5</strong> appear in the featured carousel.
+            <p className="leading-relaxed text-[11px] text-slate-400">
+              When your payment is verified, your Beta takes over the entire homepage billboard for that full calendar day.
             </p>
           </div>
         </div>
@@ -531,8 +511,8 @@ export default function BookPage() {
     <Suspense
       fallback={
         <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-          <Loader2 className="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mb-4" />
-          <p className="text-sm text-gray-400">Loading dedication studio...</p>
+          <Loader2 className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4" />
+          <p className="text-sm text-slate-400">Loading booking studio...</p>
         </div>
       }
     >

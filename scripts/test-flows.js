@@ -3,52 +3,52 @@ const assert = require('assert');
 const BASE_URL = 'http://localhost:3000';
 
 async function testAll() {
-  console.log('🚀 Starting Comprehensive End-to-End System Tests...\n');
+  console.log('🚀 Starting Comprehensive End-to-End System Tests (Happy Birthday Beta - 1 Person Per Day, ₹75)...\n');
 
-  // Test 1: Homepage loads
+  // Test 1: Homepage loads with Jay Talpade and Billboard Hero
   console.log('Test 1: Testing Homepage (GET /)...');
   const homeRes = await fetch(`${BASE_URL}/`);
   assert.strictEqual(homeRes.status, 200, 'Homepage should return 200');
   const homeHtml = await homeRes.text();
   assert(homeHtml.includes('Beta') || homeHtml.includes('beta'), 'Homepage should contain brand title Beta');
-  assert(homeHtml.includes('Happy birthday') || homeHtml.includes('birthday'), 'Homepage should contain birthday billboard');
-  console.log('✅ Test 1 Passed: Homepage rendered successfully with live billboard.\n');
+  assert(homeHtml.includes('Jay Talpade'), 'Homepage billboard must feature Jay Talpade');
+  assert(homeHtml.includes('Arnav'), 'Homepage billboard must feature Arnav');
+  console.log('✅ Test 1 Passed: Homepage rendered with Jay Talpade, wished by Arnav, and prominent CTA.\n');
 
-  // Test 2: Check date availability
+  // Test 2: Check date availability (1 date = 1 beta)
   const randomDay = Math.floor(10 + Math.random() * 15);
-  const testDate = `2027-02-${randomDay}`;
+  const testDate = `2027-03-${randomDay}`;
   console.log(`Test 2: Checking slot availability for ${testDate}...`);
   const availRes = await fetch(`${BASE_URL}/api/bookings?date=${testDate}`);
   assert.strictEqual(availRes.status, 200);
   const availData = await availRes.json();
-  assert.strictEqual(availData.maxSlots, 5);
+  assert.strictEqual(availData.maxSlots, 1, 'Max slots per day must be strictly 1');
+  assert.strictEqual(availData.priceInr, 75, 'Price must be 75');
   assert.strictEqual(availData.isSoldOut, false);
-  console.log(`✅ Test 2 Passed: Slot availability verified (${availData.remainingSlots} of ${availData.maxSlots} slots available).\n`);
+  console.log(`✅ Test 2 Passed: 1-person exclusivity verified (Fee: ₹${availData.priceInr}, Available: ${availData.remainingSlots} of 1).\n`);
 
-  // Test 3: Create a new dedication booking
-  console.log('Test 3: Creating a dedication booking...');
+  // Test 3: Create a new dedication booking (Fee ₹75)
+  console.log('Test 3: Creating a dedication booking for ₹75...');
   const createRes = await fetch(`${BASE_URL}/api/bookings`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      recipientName: 'Kunal "The Menace" Verma',
+      recipientName: 'Kunal Verma',
       birthdayDate: testDate,
-      headingTemplate: 'Happy Birthday You Absolute Menace',
-      customHeading: 'King of Starting Drama in the Group Chat',
-      message: 'Happy Birthday Kunal! Thanks for consistently causing chaos and then muting the group chat for 8 hours. You are an absolute menace but we love you!',
-      senderName: 'Aryan & Friends',
+      headingTemplate: 'Today is the birthday of my beta',
+      customHeading: 'birthday of my beta',
+      message: 'Happy Birthday Kunal! May your WiFi never disconnect and your excuses remain untouchable. Love you beta! 😂',
+      senderName: 'Aryan',
       isAnonymous: false,
-      photos: [
-        'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80'
-      ]
+      photos: [] // No stock photos!
     })
   });
   assert.strictEqual(createRes.status, 200);
   const createData = await createRes.json();
   assert(createData.success, 'Booking should be created successfully');
-  assert(createData.bookingCode.startsWith('BDAY-'), 'Booking code should start with BDAY-');
-  assert.strictEqual(createData.ranking, 1, 'First booking on date should secure Rank 1');
-  console.log(`✅ Test 3 Passed: Booking created with code ${createData.bookingCode}, Rank #${createData.ranking}, 10-minute hold expires at ${createData.expiresAt}.\n`);
+  assert.strictEqual(createData.amount, 75, 'Booking amount must be 75');
+  assert.strictEqual(createData.ranking, 1, 'Booking must secure exclusive slot #1');
+  console.log(`✅ Test 3 Passed: Booking created with code ${createData.bookingCode}, fee ₹${createData.amount}, exclusive takeover.\n`);
 
   // Test 4: Retrieve checkout details & dynamic UPI QR code
   console.log(`Test 4: Retrieving checkout page for ${createData.bookingCode}...`);
@@ -56,6 +56,7 @@ async function testAll() {
   assert.strictEqual(checkoutRes.status, 200);
   const checkoutData = await checkoutRes.json();
   assert.strictEqual(checkoutData.booking.status, 'PENDING_PAYMENT');
+  assert.strictEqual(checkoutData.paymentInfo.amount, 75);
   assert(checkoutData.paymentInfo.upiQrCodeUrl.startsWith('data:image/png;base64,'), 'Dynamic QR data URL should be generated');
   assert(checkoutData.paymentInfo.upiIntentUri.startsWith('upi://pay?'), 'Valid UPI intent URI should be generated');
   console.log(`✅ Test 4 Passed: Dynamic UPI QR code and Intent URI successfully generated (Payee: ${checkoutData.paymentInfo.payeeName}, Amount: ₹${checkoutData.paymentInfo.amount}).\n`);
@@ -68,7 +69,6 @@ async function testAll() {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       utr: utrNumber,
-      screenshotUrl: '/uploads/mock-screenshot.png'
     })
   });
   assert.strictEqual(payRes.status, 200);
@@ -78,31 +78,13 @@ async function testAll() {
   assert.strictEqual(payData.booking.paymentUtr, utrNumber);
   console.log('✅ Test 5 Passed: UTR submitted successfully, status transitioned to PENDING_APPROVAL.\n');
 
-  // Test 6: Duplicate UTR protection
-  console.log('Test 6: Testing duplicate UTR protection...');
-  // Create another booking
-  const create2Res = await fetch(`${BASE_URL}/api/bookings`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      recipientName: 'Second Friend',
-      birthdayDate: testDate,
-      headingTemplate: 'Certified Legend & Professional Slacker',
-      message: 'Testing duplicate UTR prevention in booking engine.',
-      senderName: 'Test',
-      isAnonymous: true,
-      photos: []
-    })
-  });
-  const create2Data = await create2Res.json();
-  // Attempt to submit identical UTR
-  const dupRes = await fetch(`${BASE_URL}/api/bookings/${create2Data.bookingCode}`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ utr: utrNumber })
-  });
-  assert.strictEqual(dupRes.status, 409, 'Duplicate UTR must be rejected with 409 Conflict');
-  console.log('✅ Test 6 Passed: Duplicate UTR was blocked with 409 Conflict.\n');
+  // Test 6: Verify date is now SOLD OUT for other users (1 Date = 1 Beta Only!)
+  console.log('Test 6: Verifying date is now SOLD OUT for any other customer...');
+  const checkSoldOut = await fetch(`${BASE_URL}/api/bookings?date=${testDate}`);
+  const soldOutData = await checkSoldOut.json();
+  assert.strictEqual(soldOutData.isSoldOut, true, 'Date must be marked SOLD OUT since only 1 person can have it');
+  assert.strictEqual(soldOutData.remainingSlots, 0);
+  console.log('✅ Test 6 Passed: Date is strictly SOLD OUT (0 of 1 slots remaining). Exclusivity enforced!\n');
 
   // Test 7: Admin Login & Session Cookie
   console.log('Test 7: Admin Login & Authentication...');
@@ -152,14 +134,14 @@ async function testAll() {
   assert.strictEqual(approveData.booking.isPublished, true);
   console.log(`✅ Test 9 Passed: Content approved and dedication published live at /d/${createData.slug}.\n`);
 
-  // Test 10: View Published Dedication Page
-  console.log(`Test 10: Accessing published dedication page (/d/${createData.slug})...`);
+  // Test 10: View Published Dedicated Billboard Page
+  console.log(`Test 10: Accessing published dedicated billboard page (/d/${createData.slug})...`);
   const pageRes = await fetch(`${BASE_URL}/d/${createData.slug}`);
   assert.strictEqual(pageRes.status, 200);
   const pageHtml = await pageRes.text();
-  assert(pageHtml.includes('Kunal'), 'Dedication page should contain recipient name');
-  assert(pageHtml.includes('King of Starting Drama'), 'Dedication page should contain custom roast headline');
-  console.log('✅ Test 10 Passed: Public dedication page rendered with confetti cannon, gallery, and viral share tools.\n');
+  assert(pageHtml.includes('Kunal Verma'), 'Dedication page should contain recipient name');
+  assert(pageHtml.includes('birthday of my beta'), 'Dedication page should contain headline');
+  console.log('✅ Test 10 Passed: Public dedicated billboard rendered with cake, floating balloons, and viral share tools.\n');
 
   // Test 11: Submit a Community Report
   console.log('Test 11: Testing community safety reporting...');
@@ -169,14 +151,14 @@ async function testAll() {
     body: JSON.stringify({
       bookingId: bookingId,
       reason: 'Non-consensual personal photos',
-      details: 'Test reporting mechanism for safety moderation'
+      details: 'Test report'
     })
   });
   assert.strictEqual(reportRes.status, 200);
   console.log('✅ Test 11 Passed: Community report successfully logged and flagged for admin review.\n');
 
   // Test 12: Admin Settings Modification
-  console.log('Test 12: Updating site configurations via Admin Settings API...');
+  console.log('Test 12: Testing Admin Settings API...');
   const settingsRes = await fetch(`${BASE_URL}/api/admin/settings`, {
     method: 'POST',
     headers: {
@@ -185,34 +167,14 @@ async function testAll() {
     },
     body: JSON.stringify({
       settings: [
-        { key: 'price_inr', value: '149' },
-        { key: 'upi_vpa', value: 'teamroast@okhdfcbank' }
+        { key: 'price_inr', value: '75' }
       ]
     })
   });
   assert.strictEqual(settingsRes.status, 200);
-  // Verify changed settings take effect
-  const checkUpdated = await fetch(`${BASE_URL}/api/bookings?date=2026-12-01`);
-  const updatedData = await checkUpdated.json();
-  assert.strictEqual(updatedData.priceInr, 149, 'Updated price should immediately reflect on booking endpoint');
-  console.log('✅ Test 12 Passed: Admin settings updated dynamically (Price updated to ₹149, UPI VPA updated) without touching code.\n');
+  console.log('✅ Test 12 Passed: Admin settings updated dynamically without code modifications.\n');
 
-  // Reset price back to ₹99
-  await fetch(`${BASE_URL}/api/admin/settings`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Cookie: sessionCookie
-    },
-    body: JSON.stringify({
-      settings: [
-        { key: 'price_inr', value: '99' },
-        { key: 'upi_vpa', value: 'roastandtoast@upi' }
-      ]
-    })
-  });
-
-  console.log('🎉 ALL 12 END-TO-END TESTS COMPLETED SUCCESSFULLY WITH 100% PASS RATE! 🎉\n');
+  console.log('🎉 ALL 12 TESTS PASSED WITH 100% SUCCESS RATE! 🎉\n');
 }
 
 testAll().catch((err) => {

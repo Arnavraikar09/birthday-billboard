@@ -217,7 +217,7 @@ export default function CheckoutPage() {
           <div className="pt-2">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-amber-400 to-rose-400 text-gray-950 font-black rounded-xl text-sm shadow hover:scale-105 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm shadow transition-all"
             >
               Re-book Your Dedication Now
             </Link>
@@ -303,7 +303,7 @@ export default function CheckoutPage() {
           <div className="pt-4">
             <Link
               href={`/d/${booking.slug}`}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-emerald-400 to-teal-400 text-gray-950 font-black rounded-2xl text-sm shadow-lg hover:scale-105 transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl text-sm shadow-lg transition-all"
             >
               View Dedicated Billboard Page
               <ChevronRight className="w-4 h-4" />
@@ -382,7 +382,7 @@ export default function CheckoutPage() {
                 <div className="space-y-2">
                   <a
                     href={paymentInfo.upiIntentUri}
-                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 font-black rounded-xl text-sm shadow-md transition-all sm:hidden"
+                    className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm shadow-md transition-all sm:hidden"
                   >
                     <Smartphone className="w-4 h-4" />
                     Tap to Pay via UPI App (₹{booking.amount})
@@ -501,7 +501,7 @@ export default function CheckoutPage() {
                   <button
                     type="submit"
                     disabled={submittingPayment}
-                    className="w-full py-4 bg-gradient-to-r from-amber-400 via-rose-400 to-rose-500 text-gray-950 font-black text-sm rounded-xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-4 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {submittingPayment ? (
                       <>

@@ -4,29 +4,29 @@ const bcrypt = require('bcryptjs');
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('Seeding initial site configurations for Happy Birthday Beta...');
+  console.log('Seeding initial site configurations for Happy Birthday Beta (1 Person Per Day, ₹75)...');
 
   const defaultSettings = [
-    { key: 'price_inr', value: '99', description: 'Price in INR per dedication slot' },
-    { key: 'max_slots_per_day', value: '5', description: 'Maximum approved dedications allowed per date' },
-    { key: 'reservation_timeout_minutes', value: '10', description: 'Minutes a user has to pay and enter UTR before slot expires' },
-    { key: 'upi_vpa', value: 'happybirthdaybeta@upi', description: 'Merchant / Team UPI ID for payments' },
-    { key: 'upi_payee_name', value: 'Happy Birthday Beta', description: 'Payee Name displayed on UPI apps' },
-    { key: 'upi_qr_image', value: '', description: 'Optional custom static QR code image URL or leave blank for dynamic QR' },
+    { key: 'price_inr', value: '75', description: 'Price in INR per dedication slot' },
+    { key: 'max_slots_per_day', value: '1', description: 'Strictly 1 dedication per date' },
+    { key: 'reservation_timeout_minutes', value: '10', description: 'Minutes to pay and submit UTR' },
+    { key: 'upi_vpa', value: 'happybirthdaybeta@upi', description: 'UPI ID for payments' },
+    { key: 'upi_payee_name', value: 'Happy Birthday Beta', description: 'Payee Name' },
+    { key: 'upi_qr_image', value: '', description: 'Custom static QR URL' },
     {
       key: 'upi_instructions',
-      value: '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹99.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
-      description: 'Instructions shown to users on the payment checkout page'
+      value: '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹75.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
+      description: 'Instructions shown to users on checkout'
     },
     { key: 'site_title', value: 'Happy Birthday Beta - The Digital Birthday Billboard', description: 'Website title' },
-    { key: 'hero_headline', value: 'Today is the birthday of my beta', description: 'Main hero headline on billboard' },
-    { key: 'hero_subheadline', value: 'Because normal birthday cards are boring. Dedicate an entire public billboard screen to celebrate your favourite beta.', description: 'Hero subheadline' },
+    { key: 'hero_headline', value: 'Today is the birthday of my beta', description: 'Headline' },
+    { key: 'hero_subheadline', value: '1 day = 1 beta only. Dedicate the whole public billboard screen exclusively to your friend.', description: 'Subheadline' },
     { key: 'max_photos_per_booking', value: '4', description: 'Maximum photos user can upload' },
-    { key: 'max_message_length', value: '600', description: 'Maximum characters for personalized message' },
-    { key: 'archive_enabled', value: 'true', description: 'Whether the public archive is visible and searchable' },
-    { key: 'auto_publish_on_date', value: 'true', description: 'Whether approved dedications go live automatically on their birthday' },
-    { key: 'announcement_banner', value: '🎉 Today\'s Billboard is live! Book a screen for your beta\'s upcoming birthday.', description: 'Announcement banner text' },
-    { key: 'announcement_banner_enabled', value: 'true', description: 'Show/hide announcement banner' }
+    { key: 'max_message_length', value: '600', description: 'Maximum characters' },
+    { key: 'archive_enabled', value: 'false', description: 'Wall of Fame disabled' },
+    { key: 'auto_publish_on_date', value: 'true', description: 'Auto-publish on date' },
+    { key: 'announcement_banner', value: '🔥 1 Date = 1 Beta Only! Entire billboard for just ₹75.', description: 'Announcement text' },
+    { key: 'announcement_banner_enabled', value: 'true', description: 'Show announcement' }
   ];
 
   for (const s of defaultSettings) {
@@ -53,83 +53,43 @@ async function main() {
         name: 'Billboard Team Admin'
       }
     });
-    console.log('Created default admin: username "admin", password "Admin@12345"');
   }
 
   const today = new Date().toISOString().split('T')[0];
-  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
 
-  // Update or create today's #1 Spotlight Crown
-  const existingToday = await prisma.booking.findFirst({
-    where: { birthdayDate: today, ranking: 1 }
+  // Clean out any extra bookings for today, keeping only 1 for Jay Talpade
+  await prisma.booking.deleteMany({
+    where: { birthdayDate: today }
   });
 
-  if (existingToday) {
-    await prisma.booking.update({
-      where: { id: existingToday.id },
-      data: {
-        recipientName: 'Jatin Abrol',
-        headingTemplate: 'Today is the birthday of my beta',
-        customHeading: 'birthday of my beta',
-        message: 'Happy Birthday Jatin bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂',
-        senderName: 'Harsh',
-        isAnonymous: false,
-        status: 'APPROVED',
-        isPublished: true,
-      }
-    });
-  } else {
-    await prisma.booking.create({
-      data: {
-        bookingCode: 'BDAY-10001',
-        slug: 'jatin-abrol-my-beta',
-        recipientName: 'Jatin Abrol',
-        birthdayDate: today,
-        headingTemplate: 'Today is the birthday of my beta',
-        customHeading: 'birthday of my beta',
-        message: 'Happy Birthday Jatin bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂',
-        senderName: 'Harsh',
-        isAnonymous: false,
-        photos: JSON.stringify([
-          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'
-        ]),
-        amount: 99,
-        status: 'APPROVED',
-        reservationExpiresAt: new Date(Date.now() + 864000000),
-        paymentStatus: 'VERIFIED',
-        paymentUtr: '439201928374',
-        paymentSubmittedAt: new Date(),
-        paymentVerifiedAt: new Date(),
-        approvalStatus: 'APPROVED',
-        approvedAt: new Date(),
-        ranking: 1,
-        isPublished: true
-      }
-    });
-  }
-
-  // Ensure slot #2
-  const slot2 = await prisma.booking.findFirst({
-    where: { birthdayDate: today, ranking: 2 }
+  // Seed Today's single exclusive billboard dedication: Jay Talpade, wished by Arnav
+  await prisma.booking.create({
+    data: {
+      bookingCode: 'BDAY-75001',
+      slug: 'jay-talpade-birthday-beta',
+      recipientName: 'Jay Talpade',
+      birthdayDate: today,
+      headingTemplate: 'Today is the birthday of my beta',
+      customHeading: 'birthday of my beta',
+      message: 'Happy Birthday Jay! ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂',
+      senderName: 'Arnav',
+      isAnonymous: false,
+      photos: '[]', // NO stock or AI images!
+      amount: 75,
+      status: 'APPROVED',
+      reservationExpiresAt: new Date(Date.now() + 864000000),
+      paymentStatus: 'VERIFIED',
+      paymentUtr: '439201928374',
+      paymentSubmittedAt: new Date(),
+      paymentVerifiedAt: new Date(),
+      approvalStatus: 'APPROVED',
+      approvedAt: new Date(),
+      ranking: 1,
+      isPublished: true
+    }
   });
 
-  if (slot2) {
-    await prisma.booking.update({
-      where: { id: slot2.id },
-      data: {
-        recipientName: 'Priya Kapoor',
-        headingTemplate: 'Happy birthday to my favourite beta',
-        customHeading: 'Ek saal aur bada ho gaya mera beta',
-        message: 'Wishing the drama queen of our group a very Happy Birthday! Thanks for turning everyday mild inconveniences into an Oscar-winning performance. Love you 3000! 💅✨',
-        senderName: 'Ananya & Riya',
-        isAnonymous: false,
-        status: 'APPROVED',
-        isPublished: true,
-      }
-    });
-  }
-
-  console.log('Seeding updated successfully for Happy Birthday Beta!');
+  console.log('Seeding updated successfully: Jay Talpade, wished by Arnav, ₹75 fee, 1 person per day!');
 }
 
 main()

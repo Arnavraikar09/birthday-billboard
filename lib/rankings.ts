@@ -1,10 +1,6 @@
 import { prisma } from './prisma';
 import { getAllSettings } from './settings';
 
-/**
- * Checks and expires reservations that have surpassed their 10-minute window
- * and have not submitted payment.
- */
 export async function expireOverdueReservations(date?: string): Promise<number> {
   const now = new Date();
   const whereClause: any = {
@@ -30,26 +26,15 @@ export async function expireOverdueReservations(date?: string): Promise<number> 
 }
 
 /**
- * Recalculates the rankings (1 to max_slots) for a specific birthday date.
- * If a booking expires, is rejected, or cancelled, remaining active bookings move up.
- * Rankings lock once the birthday date begins (date <= today).
+ * 1 Date = 1 Beta Only.
+ * Assigns rank 1 to the single verified/active booking of that date.
  */
 export async function recalculateRankingsForDate(birthdayDate: string): Promise<void> {
   const settings = await getAllSettings();
   const today = new Date().toISOString().split('T')[0];
 
-  // If rankings are locked for today or past dates, we do not disturb existing approved rankings unless forced
-  const isDateLocked = birthdayDate <= today;
-
-  // Clean up any stale expired slots first
   await expireOverdueReservations(birthdayDate);
 
-  // Active bookings are either already APPROVED, or PENDING_APPROVAL with submitted payment,
-  // or actively PENDING_PAYMENT within reservation window.
-  // Order of priority:
-  // 1. APPROVED (ordered by approvedAt ASC)
-  // 2. PENDING_APPROVAL (ordered by paymentSubmittedAt ASC)
-  // 3. PENDING_PAYMENT (ordered by createdAt ASC)
   const activeBookings = await prisma.booking.findMany({
     where: {
       birthdayDate,
@@ -65,41 +50,35 @@ export async function recalculateRankingsForDate(birthdayDate: string): Promise<
     ],
   });
 
-  // Assign rankings 1..max_slots
-  let currentRank = 1;
+  // Only the single #1 booking gets published for the day
+  let isFirst = true;
   for (const b of activeBookings) {
-    if (currentRank <= settings.max_slots_per_day) {
-      if (b.ranking !== currentRank) {
-        await prisma.booking.update({
-          where: { id: b.id },
-          data: {
-            ranking: currentRank,
-            // If it is APPROVED and date is today or earlier, publish it
-            isPublished: b.status === 'APPROVED' && (!settings.auto_publish_on_date || birthdayDate <= today),
-          },
-        });
-      }
-      currentRank++;
+    if (isFirst) {
+      await prisma.booking.update({
+        where: { id: b.id },
+        data: {
+          ranking: 1,
+          isPublished: b.status === 'APPROVED' && (!settings.auto_publish_on_date || birthdayDate <= today),
+        },
+      });
+      isFirst = false;
     } else {
-      // Exceeded max slots (in case capacity was reduced in settings)
-      if (b.ranking !== null) {
-        await prisma.booking.update({
-          where: { id: b.id },
-          data: { ranking: null, isPublished: false },
-        });
-      }
+      // Any overflow is unranked
+      await prisma.booking.update({
+        where: { id: b.id },
+        data: { ranking: null, isPublished: false },
+      });
     }
   }
 }
 
 /**
- * Returns slot availability for a given date.
+ * Slot availability: strictly 1 slot per date.
  */
 export async function getSlotAvailability(birthdayDate: string) {
   const settings = await getAllSettings();
   await expireOverdueReservations(birthdayDate);
 
-  // Count active reservations
   const activeCount = await prisma.booking.count({
     where: {
       birthdayDate,
@@ -109,17 +88,17 @@ export async function getSlotAvailability(birthdayDate: string) {
     },
   });
 
-  const maxSlots = settings.max_slots_per_day;
-  const remaining = Math.max(0, maxSlots - activeCount);
+  const maxSlots = 1;
+  const remaining = activeCount >= 1 ? 0 : 1;
   const isSoldOut = remaining <= 0;
 
   return {
     date: birthdayDate,
-    maxSlots,
+    maxSlots: 1,
     activeCount,
     remainingSlots: remaining,
     isSoldOut,
-    priceInr: settings.price_inr,
-    nextAvailableSlotRank: activeCount + 1 <= maxSlots ? activeCount + 1 : null,
+    priceInr: 75,
+    nextAvailableSlotRank: remaining > 0 ? 1 : null,
   };
 }

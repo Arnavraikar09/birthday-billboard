@@ -20,23 +20,23 @@ export interface SiteSettingsMap {
 }
 
 const DEFAULT_SETTINGS: SiteSettingsMap = {
-  price_inr: 99,
-  max_slots_per_day: 5,
+  price_inr: 75,
+  max_slots_per_day: 1, // STRICTLY 1 PERSON PER DAY
   reservation_timeout_minutes: 10,
   upi_vpa: 'happybirthdaybeta@upi',
   upi_payee_name: 'Happy Birthday Beta',
   upi_qr_image: '',
   upi_instructions:
-    '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹99.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
+    '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹75.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
   site_title: 'Happy Birthday Beta - The Digital Birthday Billboard',
   hero_headline: 'Today is the birthday of my beta',
   hero_subheadline:
-    'Because normal birthday cards are boring. Dedicate a full digital billboard screen to celebrate your favourite beta.',
+    '1 day = 1 beta. Dedicate the entire public digital billboard screen exclusively to your friend.',
   max_photos_per_booking: 4,
   max_message_length: 600,
-  archive_enabled: true,
+  archive_enabled: false,
   auto_publish_on_date: true,
-  announcement_banner: "🎉 Today's Billboard is live! Book a screen for your beta's upcoming birthday.",
+  announcement_banner: "🎉 Today's Billboard is live! 1 Date = 1 Beta Only. Book a screen for ₹75.",
   announcement_banner_enabled: true,
 };
 
@@ -46,14 +46,28 @@ export async function getAllSettings(): Promise<SiteSettingsMap> {
     const map = { ...DEFAULT_SETTINGS } as Record<string, any>;
 
     for (const r of records) {
-      if (r.key === 'price_inr' || r.key === 'max_slots_per_day' || r.key === 'reservation_timeout_minutes' || r.key === 'max_photos_per_booking' || r.key === 'max_message_length') {
+      if (
+        r.key === 'price_inr' ||
+        r.key === 'max_slots_per_day' ||
+        r.key === 'reservation_timeout_minutes' ||
+        r.key === 'max_photos_per_booking' ||
+        r.key === 'max_message_length'
+      ) {
         map[r.key] = parseInt(r.value, 10) || DEFAULT_SETTINGS[r.key as keyof SiteSettingsMap];
-      } else if (r.key === 'archive_enabled' || r.key === 'auto_publish_on_date' || r.key === 'announcement_banner_enabled') {
+      } else if (
+        r.key === 'archive_enabled' ||
+        r.key === 'auto_publish_on_date' ||
+        r.key === 'announcement_banner_enabled'
+      ) {
         map[r.key] = r.value === 'true';
       } else {
         map[r.key] = r.value;
       }
     }
+
+    // Force strictly 1 slot per date as instructed
+    map.max_slots_per_day = 1;
+    map.price_inr = map.price_inr || 75;
 
     return map as unknown as SiteSettingsMap;
   } catch (error) {
