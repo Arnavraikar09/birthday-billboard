@@ -79,12 +79,9 @@ export default function BillboardHero({
   const message = dedication?.message || DEFAULT_WISH_MESSAGE;
   const senderText = dedication?.isAnonymous
     ? 'A Secret Admirer'
-    : displayDedication.senderName || 'Arnav';
+    : (dedication?.senderName || DEFAULT_WISHED_BY);
 
-  const headingText =
-    displayDedication.customHeading ||
-    displayDedication.headingTemplate ||
-    'the biggest beta';
+  const photos = dedication?.photos?.length ? dedication.photos : (DEFAULT_PHOTO_URL ? [DEFAULT_PHOTO_URL] : []);
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
@@ -212,3 +209,4 @@ export default function BillboardHero({
     </section>
   );
 }
+
