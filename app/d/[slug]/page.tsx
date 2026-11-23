@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import ConfettiTrigger from '@/components/ConfettiTrigger';
-import { Sparkles, Calendar } from 'lucide-react';
+import { PartyPopper, Calendar, ArrowRight, Lock } from 'lucide-react';
 import ShareModalClientWrapper from './ShareModalClientWrapper';
+import MemeticStickers from '@/components/MemeticStickers';
+import BirthdayCakeGraphic from '@/components/BirthdayCakeGraphic';
 
 export const revalidate = 0;
 
@@ -42,51 +44,31 @@ export default async function DedicationPage({ params }: { params: { slug: strin
   const headingText =
     dedication.customHeading ||
     dedication.headingTemplate ||
-    'Today is the birthday of my beta';
+    'the biggest beta';
 
   return (
-    <div className="min-h-screen bg-[#030611] text-white">
+    <div className="min-h-screen bg-[#050409] text-white">
       {/* 1. Confetti cannon on page load */}
       <ConfettiTrigger />
 
-      {/* 2. THE DEDICATED FULL-SCREEN BILLBOARD (1 DATE = 1 BETA ONLY) */}
-      <div className="relative min-h-[92vh] flex flex-col justify-between billboard-blue-bg overflow-hidden px-4 sm:px-8 lg:px-16 pt-8 pb-12 select-none">
-        {/* Ambient background glow layers */}
-        <div className="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-1/4 left-1/3 w-[450px] h-[450px] bg-sky-500/10 rounded-full blur-[130px] pointer-events-none" />
+      {/* 2. THE DEDICATED FULL-SCREEN BILLBOARD (EXACT REFERENCE STYLING) */}
+      <div className="relative min-h-[92vh] flex flex-col justify-between billboard-stage-bg overflow-hidden px-4 sm:px-8 lg:px-14 pt-8 pb-12 select-none">
+        {/* Stage Glow Behind Cake */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] animate-stage-glow -z-10"
+        />
 
-        {/* Floating Balloons */}
-        <div className="absolute top-14 left-[12%] animate-float-balloon-1 pointer-events-none z-10">
-          <svg width="52" height="88" viewBox="0 0 58 96" fill="none">
-            <ellipse cx="29" cy="32" rx="27" ry="32" fill="#22c55e" />
-            <ellipse cx="21" cy="20" rx="9" ry="12" fill="#86efac" opacity="0.6" />
-            <polygon points="26,62 32,62 29,67" fill="#16a34a" />
-            <path d="M29 67 Q22 80, 29 95" stroke="#86efac" strokeWidth="1.5" fill="none" opacity="0.7" />
-          </svg>
-        </div>
+        {/* Vignette Overlay */}
+        <div className="pointer-events-none absolute inset-0 stage-vignette -z-10" />
 
-        <div className="absolute top-40 left-[8%] animate-float-balloon-2 pointer-events-none z-10">
-          <svg width="44" height="76" viewBox="0 0 48 84" fill="none">
-            <ellipse cx="24" cy="26" rx="22" ry="26" fill="#ec4899" />
-            <ellipse cx="18" cy="16" rx="7" ry="10" fill="#fbcfe8" opacity="0.6" />
-            <polygon points="21,50 27,50 24,55" fill="#db2777" />
-            <path d="M24 55 Q30 68, 24 82" stroke="#fbcfe8" strokeWidth="1.5" fill="none" opacity="0.7" />
-          </svg>
-        </div>
-
-        <div className="absolute top-24 right-[10%] animate-float-balloon-1 pointer-events-none z-10 hidden sm:block">
-          <svg width="46" height="80" viewBox="0 0 50 86" fill="none">
-            <ellipse cx="25" cy="27" rx="23" ry="27" fill="#38bdf8" />
-            <ellipse cx="19" cy="17" rx="7" ry="10" fill="#bae6fd" opacity="0.6" />
-            <polygon points="22,52 28,52 25,56" fill="#0284c7" />
-            <path d="M25 56 Q19 70, 25 84" stroke="#bae6fd" strokeWidth="1.5" fill="none" opacity="0.7" />
-          </svg>
-        </div>
+        {/* Real Memetic Stickers, Balloons & Confetti */}
+        <MemeticStickers />
 
         {/* Billboard Container */}
-        <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center my-auto pt-4">
+        <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center my-auto">
           
-          {/* Photo / Cake Column (NO STOCK PHOTOS!) */}
+          {/* Photo / Cake Column */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center text-center">
             {photos.length > 0 ? (
               <div className="relative w-64 sm:w-80 aspect-[4/5] bg-white p-3.5 pb-8 rounded-3xl shadow-2xl rotate-[-2deg] border border-white/20">
@@ -98,66 +80,45 @@ export default async function DedicationPage({ params }: { params: { slug: strin
                   />
                 </div>
                 <div className="mt-3 text-center">
-                  <span className="text-xs font-black text-gray-900 tracking-wide uppercase">
-                    🎂 Happy Birthday {dedication.recipientName}!
+                  <span className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-display">
+                    Happy Birthday {dedication.recipientName}!
                   </span>
                 </div>
               </div>
             ) : (
-              /* Cake Illustration */
-              <div className="relative flex flex-col items-center">
-                <div className="w-56 sm:w-72 h-56 sm:h-72 flex items-center justify-center drop-shadow-[0_15px_30px_rgba(37,99,235,0.35)]">
-                  <svg viewBox="0 0 200 200" className="w-full h-full">
-                    <rect x="70" y="58" width="6" height="28" rx="2" fill="#38bdf8" />
-                    <ellipse cx="73" cy="52" rx="4" ry="7" fill="#facc15" />
-                    <rect x="97" y="50" width="6" height="36" rx="2" fill="#60a5fa" />
-                    <ellipse cx="100" cy="43" rx="4.5" ry="8" fill="#facc15" />
-                    <rect x="124" y="58" width="6" height="28" rx="2" fill="#38bdf8" />
-                    <ellipse cx="127" cy="52" rx="4" ry="7" fill="#facc15" />
-                    <rect x="50" y="86" width="100" height="28" rx="6" fill="#bfdbfe" />
-                    <circle cx="62" cy="104" r="5" fill="#60a5fa" />
-                    <circle cx="87" cy="107" r="6" fill="#60a5fa" />
-                    <circle cx="113" cy="105" r="5.5" fill="#60a5fa" />
-                    <circle cx="138" cy="104" r="5" fill="#60a5fa" />
-                    <rect x="46" y="112" width="108" height="10" fill="#2563eb" />
-                    <rect x="44" y="122" width="112" height="36" rx="8" fill="#fed7aa" />
-                    <ellipse cx="100" cy="162" rx="68" ry="8" fill="#cbd5e1" opacity="0.9" />
-                  </svg>
-                </div>
-                <div className="mt-1 px-3 py-1 rounded-xl bg-blue-950/70 border border-blue-500/20 text-[11px] text-blue-200 font-semibold">
-                  1 Date = 1 Exclusive Beta
-                </div>
+              <div className="flex flex-col items-center">
+                <BirthdayCakeGraphic />
               </div>
             )}
           </div>
 
           {/* Copy Column */}
-          <div className="lg:col-span-7 space-y-5 text-left">
+          <div className="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black tracking-wider uppercase bg-blue-500/20 text-blue-300 border border-blue-500/30 mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-blue-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 mb-2">
+                <PartyPopper className="w-3.5 h-3.5 text-[#38bdf8]" />
                 Exclusive Birthday Billboard • {displayDate}
-              </div>
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
-                {headingText}
-              </h2>
-            </div>
-
-            <div className="py-0.5">
-              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight name-ice-glow leading-[1.05]">
-                {dedication.recipientName}
-              </h1>
-            </div>
-
-            <div className="max-w-2xl bg-[#091124]/90 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-blue-500/20 shadow-xl">
-              <p className="text-sm sm:text-lg text-slate-100 leading-relaxed font-medium">
-                “{dedication.message}”
+              </span>
+              <p className="font-gta text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-bold leading-[1.05] tracking-wide text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+                Happy birthday to {headingText}
               </p>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0f172a] border border-blue-400/30 text-xs sm:text-sm font-bold text-slate-200 shadow-md">
-              <span className="text-blue-400">🪄</span>
-              <span className="tracking-wider uppercase">WISHED BY {senderText}</span>
+            <p className="font-gta text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-bold leading-[0.98] tracking-wider name-lodu-gradient py-1 uppercase">
+              {dedication.recipientName}
+            </p>
+
+            <blockquote className="mx-auto lg:mx-0 max-w-[54ch] text-[clamp(0.95rem,1.9vw,1.15rem)] lg:text-[clamp(1.1rem,1.6vw,1.6rem)] leading-snug text-white/80 font-normal">
+              <span aria-hidden="true" className="mr-0.5 font-display text-white/25">“</span>
+              {dedication.message}
+              <span aria-hidden="true" className="ml-0.5 font-display text-white/25">”</span>
+            </blockquote>
+
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/60">
+                <PartyPopper className="w-3.5 h-3.5 text-[#38bdf8]" />
+                WISHED BY {senderText}
+              </span>
             </div>
 
             {/* Social Share & Report Toolbar */}
@@ -176,29 +137,30 @@ export default async function DedicationPage({ params }: { params: { slug: strin
         <div className="relative z-20 text-center pt-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-white/40 hover:text-white transition-colors"
           >
             ← View Today's Main Billboard
           </Link>
         </div>
       </div>
 
-      {/* 3. SOLID CTA BANNER (NO GRADIENTS) */}
+      {/* 3. SOLID CTA BANNER */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <div className="bg-[#0b1329] border border-blue-900/40 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-xl">
-          <h3 className="text-2xl sm:text-3xl font-black text-white">
+        <div className="bg-[#0b0817] border border-white/10 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-xl">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white font-display">
             Want to Dedicate a Billboard for Your Beta?
           </h3>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/70 max-w-md mx-auto leading-relaxed">
             Reserve their birthday on the official billboard. Only 1 person takes over the entire website for the day.
           </p>
           <div className="pt-2">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-xl text-sm shadow-lg transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-2xl text-sm shadow-lg transition-all"
             >
               <Calendar className="w-4 h-4" />
-              Book a Billboard Date (₹75)
+              <span>Book a Billboard Date (₹75)</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

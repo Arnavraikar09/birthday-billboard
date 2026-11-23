@@ -23,7 +23,7 @@ export default function ShareModal({
   if (!isOpen) return null;
 
   const fullUrl = typeof window !== 'undefined' ? `${window.location.origin}${url}` : url;
-  const whatsappText = `🔥 Look what's on the Birthday Billboard today for ${recipientName}!\n"${heading}"\n\nCheck out the full roast dedication here: ${fullUrl}`;
+  const whatsappText = `Look what is on the Birthday Billboard today for ${recipientName}!\n"${heading}"\n\nCheck out the full dedicated billboard here: ${fullUrl}`;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(fullUrl);
@@ -35,7 +35,7 @@ export default function ShareModal({
     if (navigator.share) {
       navigator.share({
         title: `Birthday Billboard for ${recipientName}`,
-        text: `Check out ${recipientName}'s Birthday Dedication on Roast & Toast!`,
+        text: `Check out ${recipientName}'s Birthday Dedication on Happy Birthday Beta!`,
         url: fullUrl,
       });
     } else {

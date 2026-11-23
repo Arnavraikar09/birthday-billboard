@@ -2,13 +2,20 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Cake, Sparkles, Menu, X, Shield, Calendar } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  // If on the homepage billboard, remove the header completely as requested
+  if (pathname === '/') {
+    return null;
+  }
 
   return (
-    <header className="sticky top-0 z-50 bg-[#030611]/90 backdrop-blur-md border-b border-blue-900/40">
+    <header className="sticky top-0 z-50 bg-[#010308]/90 backdrop-blur-md border-b border-blue-900/40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo */}
@@ -92,36 +99,40 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={() => setIsOpen(false)}
-            className="block py-2 text-sm font-bold text-slate-200 hover:text-blue-400"
+            className="flex items-center gap-2 py-2 text-sm font-bold text-slate-200 hover:text-blue-400"
           >
-            🎂 Today's Billboard
+            <Sparkles className="w-4 h-4 text-blue-400" />
+            Today's Billboard
           </Link>
           <Link
             href="/#how-it-works"
             onClick={() => setIsOpen(false)}
-            className="block py-2 text-sm font-bold text-slate-200 hover:text-blue-400"
+            className="flex items-center gap-2 py-2 text-sm font-bold text-slate-200 hover:text-blue-400"
           >
-            💡 How It Works
+            <Cake className="w-4 h-4 text-blue-400" />
+            How It Works
           </Link>
           <Link
             href="/faq"
             onClick={() => setIsOpen(false)}
-            className="block py-2 text-sm font-bold text-slate-200 hover:text-blue-400"
+            className="flex items-center gap-2 py-2 text-sm font-bold text-slate-200 hover:text-blue-400"
           >
-            ❓ FAQs
+            <Calendar className="w-4 h-4 text-blue-400" />
+            FAQs
           </Link>
           <Link
             href="/admin"
             onClick={() => setIsOpen(false)}
-            className="block py-2 text-xs text-slate-400 hover:text-blue-400"
+            className="flex items-center gap-2 py-2 text-xs text-slate-400 hover:text-blue-400"
           >
-            🛡️ Admin Portal
+            <Shield className="w-3.5 h-3.5 text-blue-400" />
+            Admin Portal
           </Link>
           <div className="pt-2">
             <Link
               href="/book"
               onClick={() => setIsOpen(false)}
-              className="w-full text-center block py-3 text-xs font-black text-white bg-blue-600 rounded-xl shadow"
+              className="w-full text-center block py-3 text-xs font-black text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow"
             >
               Book an Exclusive Billboard Date (₹75)
             </Link>

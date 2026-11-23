@@ -102,9 +102,10 @@ export default function Footer() {
             <div className="mt-4 pt-4 border-t border-slate-900">
               <Link
                 href="/admin"
-                className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors block"
+                className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors flex items-center gap-1.5"
               >
-                🔐 Team Admin Login
+                <ShieldCheck className="w-3 h-3 text-slate-400" />
+                <span>Team Admin Login</span>
               </Link>
             </div>
           </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Calendar, Cake } from 'lucide-react';
 
 interface LivePreviewCardProps {
   recipientName: string;
@@ -25,7 +25,7 @@ export default function LivePreviewCard({
   const displayPhotos = photos.length > 0 ? photos : [];
 
   const displayHeading =
-    heading || 'Today is the birthday of my beta';
+    heading || 'birthday of my beta';
 
   return (
     <div className="w-full billboard-blue-bg border border-blue-500/30 rounded-3xl p-5 sm:p-6 card-shadow relative overflow-hidden text-white shadow-2xl">
@@ -47,7 +47,8 @@ export default function LivePreviewCard({
           <Sparkles className="w-3 h-3 text-blue-400" />
           Live Billboard Preview
         </div>
-        <span className="text-[11px] font-bold text-slate-400">
+        <span className="text-[11px] font-bold text-slate-400 flex items-center gap-1">
+          <Calendar className="w-3 h-3 text-blue-400" />
           {birthdayDate ? new Date(birthdayDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : 'Birthday'}
         </span>
       </div>
@@ -87,8 +88,8 @@ export default function LivePreviewCard({
       )}
 
       {/* Subtitle / Heading */}
-      <p className="text-xs font-bold text-blue-300 mb-1">
-        {displayHeading}
+      <p className="text-xs font-bold text-blue-300 mb-0.5">
+        Happy birthday to the {displayHeading}
       </p>
 
       {/* Recipient Name in glowing white/icy blue */}
@@ -105,7 +106,7 @@ export default function LivePreviewCard({
 
       {/* Wished by tag */}
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f172a] border border-blue-400/30 text-[10px] font-bold text-slate-200">
-        <span>🪄</span>
+        <Sparkles className="w-3 h-3 text-sky-400" />
         <span>
           WISHED BY {isAnonymous ? 'A SECRET ADMIRER' : (senderName.trim().toUpperCase() || 'ARNAV')}
         </span>

@@ -1,91 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
 body {
-  background-color: #030611;
+  background-color: #02050e;
   color: #f1f5f9;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* Deep Cosmic Midnight Blue Backdrop */
-.billboard-blue-bg {
-  background: radial-gradient(ellipse at 75% 30%, #0d2257 0%, #081333 45%, #030611 100%);
+@font-face {
+  font-family: 'Pricedown';
+  font-style: normal;
+  font-weight: 900;
+  src: url('/fonts/pricedown.woff') format('woff');
+  font-display: swap;
 }
 
-.billboard-glow-blue {
-  background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+.font-gta {
+  font-family: 'Pricedown', 'Impact', 'Arial Black', sans-serif;
+  letter-spacing: 0.03em;
 }
 
-/* Clean High-End Typography - Icy Blue to Bright White */
-.name-ice-glow {
-  color: #ffffff;
-  text-shadow: 0 0 35px rgba(56, 189, 248, 0.5), 0 0 12px rgba(96, 165, 250, 0.8);
+.font-display {
+  font-family: 'Bricolage Grotesque', sans-serif;
 }
 
-.text-ice {
-  color: #93c5fd;
+.font-helvetica {
+  font-family: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
 
-/* Solid Button Glow (No Gradients) */
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Premium Royal Sapphire & Midnight Blue Gradient (Matching Reference Lighting Geometry) */
+.billboard-stage-bg {
+  background: radial-gradient(120% 90% at 50% 0%, #0d2257 0%, #06112c 55%, #02050e 100%);
+}
+
+/* High-End Theatrical Cyan & Sapphire Spotlight Glow (Replaces Purple/Pink) */
+.stage-glow-spot {
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.55), rgba(30, 64, 175, 0.35) 55%, transparent);
+}
+
+/* Deep Obsidian Navy Vignette */
+.stage-vignette {
+  background: radial-gradient(105% 80% at 50% 45%, transparent 0%, rgba(3, 7, 18, 0.55) 65%, rgba(2, 5, 14, 0.92) 100%);
+}
+
+/* Luminous Diamond Ice-Blue to Electric Cobalt Gradient for Recipient Name */
+.name-lodu-gradient {
+  background: linear-gradient(135deg, #f0f9ff 0%, #a5f3fc 30%, #38bdf8 65%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 10px 40px rgba(56, 189, 248, 0.45));
+}
+
+/* Solid Button (Strictly No Gradients, Electric Blue) */
 .btn-solid-blue {
   background-color: #2563eb;
   color: #ffffff;
-  transition: all 0.2s ease-in-out;
-  box-shadow: 0 0 25px rgba(37, 99, 235, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 30px rgba(37, 99, 235, 0.55);
 }
 .btn-solid-blue:hover {
   background-color: #1d4ed8;
-  box-shadow: 0 0 35px rgba(37, 99, 235, 0.65);
+  box-shadow: 0 0 45px rgba(37, 99, 235, 0.8);
   transform: translateY(-2px);
 }
 .btn-solid-blue:active {
   transform: translateY(0px);
 }
 
-/* Memetic Floating & Bobbing Animations */
-@keyframes meme-wiggle {
+/* Real Animated Keyframes from Reference */
+@keyframes stage-glow {
   0%, 100% {
-    transform: rotate(-3deg) scale(1);
+    opacity: 0.55;
+    transform: scale(1);
   }
   50% {
-    transform: rotate(4deg) scale(1.05);
+    opacity: 0.85;
+    transform: scale(1.08);
   }
 }
 
-@keyframes float-balloon-1 {
+.animate-stage-glow {
+  animation: stage-glow 6s ease-in-out infinite;
+}
+
+@keyframes bob {
   0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(0deg);
+    transform: translateY(0) rotate(-3deg);
   }
   50% {
-    transform: translateY(-20px) translateX(6px) rotate(4deg);
+    transform: translateY(-16px) rotate(3deg);
   }
 }
 
-@keyframes float-balloon-2 {
-  0%, 100% {
-    transform: translateY(0px) translateX(0px) rotate(0deg);
+.animate-bob {
+  animation: bob 3.5s ease-in-out infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
   }
-  50% {
-    transform: translateY(-16px) translateX(-5px) rotate(-3deg);
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-6vw, 112vh, 0) rotate(540deg);
+    opacity: 0;
   }
 }
 
-@keyframes meme-drift {
-  0%, 100% {
-    transform: translate(0px, 0px) rotate(0deg);
+.animate-confetti-fall {
+  animation: confetti-fall 12s linear infinite;
+}
+
+@keyframes cross-left {
+  0% {
+    transform: translate3d(105vw, 0, 0);
   }
-  33% {
-    transform: translate(8px, -18px) rotate(3deg);
+  100% {
+    transform: translate3d(-25vw, 0, 0);
   }
-  66% {
-    transform: translate(-6px, -10px) rotate(-2deg);
+}
+
+.animate-cross-left {
+  animation: cross-left 26s linear infinite;
+}
+
+@keyframes cross-right {
+  0% {
+    transform: translate3d(-25vw, 0, 0);
   }
+  100% {
+    transform: translate3d(105vw, 0, 0);
+  }
+}
+
+.animate-cross-right {
+  animation: cross-right 28s linear infinite;
+}
+
+@keyframes float-balloon-up {
+  0% {
+    transform: translate3d(0, 0px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -22px, 0) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-2deg);
+  }
+}
+
+.animate-balloon-bob {
+  animation: float-balloon-up 4.5s ease-in-out infinite;
 }
 
 @keyframes candle-flicker {
@@ -99,22 +184,6 @@ body {
   }
 }
 
-.animate-meme-wiggle {
-  animation: meme-wiggle 3s ease-in-out infinite;
-}
-
-.animate-float-balloon-1 {
-  animation: float-balloon-1 5s ease-in-out infinite;
-}
-
-.animate-float-balloon-2 {
-  animation: float-balloon-2 6.5s ease-in-out infinite;
-}
-
-.animate-meme-drift {
-  animation: meme-drift 7s ease-in-out infinite;
-}
-
 .animate-candle {
   animation: candle-flicker 1.5s ease-in-out infinite;
 }
@@ -125,12 +194,12 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #030611;
+  background: #02050e;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #0f1f45;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #1e3a8a;
 }

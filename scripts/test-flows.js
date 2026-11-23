@@ -16,8 +16,10 @@ async function testAll() {
   console.log('✅ Test 1 Passed: Homepage rendered with Jay Talpade, wished by Arnav, and prominent CTA.\n');
 
   // Test 2: Check date availability (1 date = 1 beta)
-  const randomDay = Math.floor(10 + Math.random() * 15);
-  const testDate = `2027-03-${randomDay}`;
+  const randomMonth = String(Math.floor(1 + Math.random() * 9)).padStart(2, '0');
+  const randomDay = String(Math.floor(10 + Math.random() * 18)).padStart(2, '0');
+  const randomYear = 2028 + Math.floor(Math.random() * 5);
+  const testDate = `${randomYear}-${randomMonth}-${randomDay}`;
   console.log(`Test 2: Checking slot availability for ${testDate}...`);
   const availRes = await fetch(`${BASE_URL}/api/bookings?date=${testDate}`);
   assert.strictEqual(availRes.status, 200);
