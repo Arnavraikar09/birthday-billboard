@@ -84,7 +84,7 @@ export default function BillboardHero({
       : DEFAULT_PHOTO_URL
       ? [DEFAULT_PHOTO_URL]
       : [];
-  const slug = dedication?.slug || 'jay-talpade-birthday-beta';
+  const slug = dedication?.slug || 'rahul-patil-birthday-beta';
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">

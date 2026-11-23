@@ -5,15 +5,15 @@ const BASE_URL = 'http://localhost:3000';
 async function testAll() {
   console.log('🚀 Starting Comprehensive End-to-End System Tests (Happy Birthday Beta - 1 Person Per Day, ₹75)...\n');
 
-  // Test 1: Homepage loads with Jay Talpade and Billboard Hero
+  // Test 1: Homepage loads with Rahul Patil and Billboard Hero
   console.log('Test 1: Testing Homepage (GET /)...');
   const homeRes = await fetch(`${BASE_URL}/`);
   assert.strictEqual(homeRes.status, 200, 'Homepage should return 200');
   const homeHtml = await homeRes.text();
   assert(homeHtml.includes('Beta') || homeHtml.includes('beta'), 'Homepage should contain brand title Beta');
-  assert(homeHtml.includes('Jay Talpade'), 'Homepage billboard must feature Jay Talpade');
-  assert(homeHtml.includes('Arnav'), 'Homepage billboard must feature Arnav');
-  console.log('✅ Test 1 Passed: Homepage rendered with Jay Talpade, wished by Arnav, and prominent CTA.\n');
+  assert(homeHtml.includes('Rahul Patil'), 'Homepage billboard must feature Rahul Patil');
+  assert(homeHtml.includes('Vijay'), 'Homepage billboard must feature Vijay');
+  console.log('✅ Test 1 Passed: Homepage rendered with Rahul Patil, wished by Vijay, and prominent CTA.\n');
 
   // Test 2: Check date availability (1 date = 1 beta)
   const randomMonth = String(Math.floor(1 + Math.random() * 9)).padStart(2, '0');

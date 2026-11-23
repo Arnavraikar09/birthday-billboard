@@ -301,7 +301,7 @@ function BookForm() {
                 type="text"
                 required
                 maxLength={60}
-                placeholder="e.g. Jay Talpade"
+                placeholder="e.g. Rahul Patil"
                 value={recipientName}
                 onChange={(e) => setRecipientName(e.target.value)}
                 className="w-full bg-[#060b1a] border border-slate-700 focus:border-blue-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-colors placeholder:text-slate-500"
@@ -357,7 +357,7 @@ function BookForm() {
                 required
                 rows={4}
                 maxLength={600}
-                placeholder="Happy Birthday Jay! Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately."
+                placeholder="Happy Birthday Rahul! Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately."
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 className="w-full bg-[#060b1a] border border-slate-700 focus:border-blue-500 rounded-xl p-4 text-sm text-white focus:outline-none resize-none leading-relaxed transition-colors placeholder:text-slate-500"
@@ -444,7 +444,7 @@ function BookForm() {
                 <input
                   type="text"
                   maxLength={50}
-                  placeholder="Your Name (e.g. Arnav)"
+                  placeholder="Your Name (e.g. Vijay)"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
                   className="w-full bg-[#060b1a] border border-slate-700 focus:border-blue-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-colors placeholder:text-slate-500"
