@@ -13,14 +13,14 @@ import BirthdayCakeGraphic from './BirthdayCakeGraphic';
    ================================================================================== */
 
 // 1. MAIN RECIPIENT NAME (Shown in giant GTA font with luminous diamond blue gradient)
-export const DEFAULT_RECIPIENT_NAME = 'Jay Talpade';
+export const DEFAULT_RECIPIENT_NAME = 'Rahul Patil';
 
 // 2. HERO HEADLINE (Top line above the recipient name)
-export const DEFAULT_HEADLINE_TEXT = 'Happy birthday to the biggest beta';
+export const DEFAULT_HEADLINE_TEXT = 'Happy birthday to the Best Beta';
 
 // 3. BIRTHDAY WISH / MESSAGE (Displayed directly on screen without any box)
 export const DEFAULT_WISH_MESSAGE =
-  'Happy Birthday Jay bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂';
+  'Happy Birthday Rahul bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂';
 
 // 4. SENDER NAME / WISHED BY (Shown inside the pill badge with the party popper icon)
 export const DEFAULT_WISHED_BY = 'Arnav';
