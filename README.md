@@ -1,4 +1,3 @@
-
 # HappyBirthdayBeta — The Digital Birthday Billboard 🎂🔥
 
 A complete, production-ready birthday dedication web platform built with **₹0 initial investment**. Friends can dedicate a public digital billboard spot to playfully roast, celebrate, and tease their friends on their birthday with custom roast headlines, photo galleries, and viral WhatsApp sharing.
