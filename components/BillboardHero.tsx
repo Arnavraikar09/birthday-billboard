@@ -16,7 +16,7 @@ import BirthdayCakeGraphic from './BirthdayCakeGraphic';
 export const DEFAULT_RECIPIENT_NAME = 'Rahul Patil';
 
 // 2. HERO HEADLINE (Top line above the recipient name)
-export const DEFAULT_HEADLINE_TEXT = 'Happy Birthday to the Best Beta';
+export const DEFAULT_HEADLINE_TEXT = 'Happy birthday to the Best Beta';
 
 // 3. BIRTHDAY WISH / MESSAGE (Displayed directly on screen without any box)
 export const DEFAULT_WISH_MESSAGE =
@@ -79,14 +79,12 @@ export default function BillboardHero({
   const message = dedication?.message || DEFAULT_WISH_MESSAGE;
   const senderText = dedication?.isAnonymous
     ? 'A Secret Admirer'
-    : dedication?.senderName || DEFAULT_WISHED_BY;
-  const photos =
-    dedication?.photos && dedication.photos.length > 0
-      ? dedication.photos
-      : DEFAULT_PHOTO_URL
-      ? [DEFAULT_PHOTO_URL]
-      : [];
-  const slug = dedication?.slug || 'rahul-patil-birthday-beta';
+    : displayDedication.senderName || 'Arnav';
+
+  const headingText =
+    displayDedication.customHeading ||
+    displayDedication.headingTemplate ||
+    'the biggest beta';
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
