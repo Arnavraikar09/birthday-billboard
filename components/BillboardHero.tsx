@@ -17,7 +17,7 @@ import BirthdayCakeGraphic from './BirthdayCakeGraphic';
 // ----------------------------------------------------------------------------------
 // 1. MAIN FONT: Headline ("Happy Birthday to the Best Beta") & Recipient Name ("Rahul Patil")
 //    Type any font name: 'Cabinet Grotesk', 'Helvetica Neue', 'Arial', 'Impact', 'Pricedown', etc.
-export const FONT_MAIN_HEADLINE_AND_NAME = 'Cabinet Grotesk';
+export const FONT_MAIN_HEADLINE_AND_NAME = 'Bricolage Grotesque';
 
 // 2. BODY & MESSAGE FONT: Dedication message quote & general text
 //    Type any font name: 'Helvetica Neue', 'Helvetica', 'Arial', 'Inter', 'sans-serif', etc.
