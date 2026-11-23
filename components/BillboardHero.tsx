@@ -7,53 +7,6 @@ import ShareModal from './ShareModal';
 import MemeticStickers from './MemeticStickers';
 import BirthdayCakeGraphic from './BirthdayCakeGraphic';
 
-/* ==================================================================================
-   BILLBOARD CONFIGURATION (EDIT EVERYTHING ON THE IMMEDIATE PAGE HERE)
-   Everything visible on the front screen can be changed right here at the top!
-   ================================================================================== */
-
-// 1. MAIN RECIPIENT NAME (Shown in giant GTA font with luminous diamond blue gradient)
-export const DEFAULT_RECIPIENT_NAME = 'Rahul Patil';
-
-// 2. HERO HEADLINE (Top line above the recipient name)
-export const DEFAULT_HEADLINE_TEXT = 'Happy birthday to the Best Beta';
-
-// 3. BIRTHDAY WISH / MESSAGE (Displayed directly on screen without any box)
-export const DEFAULT_WISH_MESSAGE =
-  'Happy Birthday Rahul bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂';
-
-// 4. SENDER NAME / WISHED BY (Shown inside the pill badge with the party popper icon)
-<<<<<<< HEAD
-export const DEFAULT_WISHED_BY = 'Arnav';
-=======
-export const DEFAULT_WISHED_BY = 'Vijay';
->>>>>>> 33b477244f4aa8b740664cf8398e3db7c2d81448
-
-// 5. BILLBOARD PRICE (In INR)
-export const DEFAULT_PRICE_INR = 75;
-
-// 6. MAIN CTA BUTTON TEXT (The big solid blue booking button at the bottom)
-<<<<<<< HEAD
-export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA — ₹75';
-=======
-export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA';
->>>>>>> 33b477244f4aa8b740664cf8398e3db7c2d81448
-
-// 7. VALUE PROPOSITION TAGS (Shown under the CTA button)
-export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
-export const DEFAULT_TAG_PAYMENT = 'Direct UPI';
-export const DEFAULT_TAG_SHARE = 'Permanent Link';
-
-// 8. SCROLL PROMPT TEXT (Bottom arrow link to How It Works & FAQs)
-export const DEFAULT_SCROLL_TEXT = 'Book this screen & details';
-
-// 9. OPTIONAL RECIPIENT PHOTO (Leave empty '' to display our 3D animated cake)
-export const DEFAULT_PHOTO_URL = '';
-
-/* ==================================================================================
-   END OF CONFIGURATION — Component logic below uses these settings automatically
-   ================================================================================== */
-
 interface BillboardHeroProps {
   dedication: {
     id: string;
@@ -85,18 +38,12 @@ export default function BillboardHero({
   const message = dedication?.message || DEFAULT_WISH_MESSAGE;
   const senderText = dedication?.isAnonymous
     ? 'A Secret Admirer'
-    : dedication?.senderName || DEFAULT_WISHED_BY;
-  const photos =
-    dedication?.photos && dedication.photos.length > 0
-      ? dedication.photos
-      : DEFAULT_PHOTO_URL
-      ? [DEFAULT_PHOTO_URL]
-      : [];
-<<<<<<< HEAD
-  const slug = dedication?.slug || 'jay-talpade-birthday-beta';
-=======
-  const slug = dedication?.slug || 'rahul-patil-birthday-beta';
->>>>>>> 33b477244f4aa8b740664cf8398e3db7c2d81448
+    : displayDedication.senderName || 'Arnav';
+
+  const headingText =
+    displayDedication.customHeading ||
+    displayDedication.headingTemplate ||
+    'the biggest beta';
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
