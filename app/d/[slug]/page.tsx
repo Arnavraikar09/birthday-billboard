@@ -56,11 +56,14 @@ export default async function DedicationPage({ params }: { params: { slug: strin
         {/* Stage Glow Behind Cake */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] animate-stage-glow -z-10"
+          className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] -z-10"
         />
 
         {/* Vignette Overlay */}
         <div className="pointer-events-none absolute inset-0 stage-vignette -z-10" />
+
+        {/* Subtle Grain Overlay */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
 
         {/* Real Memetic Stickers, Balloons & Confetti */}
         <MemeticStickers />
@@ -95,11 +98,11 @@ export default async function DedicationPage({ params }: { params: { slug: strin
           {/* Copy Column */}
           <div className="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/60 mb-2">
-                <PartyPopper className="w-3.5 h-3.5 text-[#38bdf8]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70 mb-2">
+                <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef]" />
                 Exclusive Birthday Billboard • {displayDate}
               </span>
-              <p className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+              <p className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] headline-lodu-gradient">
                 Happy birthday to {headingText}
               </p>
             </div>
@@ -115,8 +118,8 @@ export default async function DedicationPage({ params }: { params: { slug: strin
             </blockquote>
 
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/60">
-                <PartyPopper className="w-3.5 h-3.5 text-[#38bdf8]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
+                <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef]" />
                 WISHED BY {senderText}
               </span>
             </div>
@@ -156,7 +159,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
           <div className="pt-2">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-blue-600 hover:bg-blue-500 text-white font-black rounded-2xl text-sm shadow-lg transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-[#5345ed] hover:bg-[#4536df] text-white font-black rounded-2xl text-sm shadow-[0_0_25px_rgba(83,69,237,0.55)] border border-[#9388ff]/40 transition-all"
             >
               <Calendar className="w-4 h-4" />
               <span>Book a Billboard Date (₹75)</span>

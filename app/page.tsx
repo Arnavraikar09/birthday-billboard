@@ -173,7 +173,7 @@ export default async function HomePage() {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/book"
-                className="w-full sm:w-auto px-10 py-5 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-black text-lg rounded-2xl shadow-xl transition-all flex items-center justify-center gap-3 border border-blue-400/40"
+                className="w-full sm:w-auto px-10 py-5 bg-[#5345ed] hover:bg-[#4536df] active:bg-[#3b2ec9] text-white font-black text-lg rounded-2xl shadow-[0_0_35px_rgba(83,69,237,0.65)] hover:shadow-[0_0_55px_rgba(83,69,237,0.85)] transition-all flex items-center justify-center gap-3 border border-[#9388ff]/40"
               >
                 <Calendar className="w-6 h-6" />
                 <span>BOOK THIS BILLBOARD FOR YOUR BETA — ₹75</span>

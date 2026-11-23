@@ -13,7 +13,7 @@
 }
 
 body {
-  background-color: #02050e;
+  background-color: #030114;
   color: #f1f5f9;
   font-family: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   overflow-x: hidden;
@@ -35,42 +35,83 @@ body {
   font-family: 'Space Mono', monospace;
 }
 
-/* Premium Royal Sapphire & Midnight Blue Gradient (Matching Reference Lighting Geometry) */
+/* Highly Dynamic & Seamless Random Mesh Gradient (Deep Obsidian Darks + Luminous Lilac Pools) */
 .billboard-stage-bg {
-  background: radial-gradient(120% 90% at 50% 0%, #0d2257 0%, #06112c 55%, #02050e 100%);
+  background-color: #02000c;
+  background-image: 
+    /* 1. Luminous lower-right lilac & lavender bloom (Lighter, soft radiant pool) */
+    radial-gradient(ellipse 55% 45% at 78% 80%, rgba(196, 181, 239, 0.46) 0%, rgba(155, 130, 227, 0.38) 25%, rgba(84, 50, 185, 0.22) 50%, transparent 75%),
+    
+    /* 2. Deep obsidian shadow pocket cutting top-center and upper-left (Dramatically dark area) */
+    radial-gradient(ellipse 65% 48% at 36% 14%, rgba(2, 0, 10, 0.96) 0%, rgba(2, 0, 10, 0.72) 42%, transparent 80%),
+    
+    /* 3. Electric Royal Violet pool behind left billboard stage (Rich mid-tone illumination) */
+    radial-gradient(circle at 18% 46%, rgba(76, 41, 184, 0.85) 0%, rgba(45, 20, 118, 0.58) 36%, rgba(17, 7, 54, 0.3) 58%, transparent 75%),
+
+    /* 4. Upper-right deep indigo-violet aura */
+    radial-gradient(circle at 86% 14%, rgba(68, 38, 160, 0.72) 0%, rgba(30, 13, 85, 0.45) 38%, transparent 68%),
+
+    /* 5. Horizon soft lilac-lavender mist pool at bottom-center (Lighter accent) */
+    radial-gradient(ellipse 60% 30% at 48% 95%, rgba(196, 181, 239, 0.32) 0%, rgba(128, 101, 203, 0.20) 38%, transparent 70%),
+
+    /* 6. Pitch Obsidian Dark Corner Anchor (Deep dark top-left corner) */
+    radial-gradient(circle at 4% 4%, #010006 0%, transparent 50%),
+
+    /* 7. Foundation atmosphere base */
+    radial-gradient(ellipse 100% 100% at 50% 50%, #0c0528 0%, #02000c 100%);
+  background-attachment: fixed;
 }
 
-/* High-End Theatrical Cyan & Sapphire Spotlight Glow (Replaces Purple/Pink) */
+/* Still Ambient Spotlight Glow Behind Cake (No motion) */
 .stage-glow-spot {
-  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.55), rgba(30, 64, 175, 0.35) 55%, transparent);
+  background: radial-gradient(closest-side, rgba(128, 101, 203, 0.52), rgba(54, 32, 125, 0.38) 45%, rgba(17, 10, 52, 0.15) 75%, transparent);
 }
 
-/* Deep Obsidian Navy Vignette */
+/* Deep Midnight Obsidian Vignette */
 .stage-vignette {
-  background: radial-gradient(105% 80% at 50% 45%, transparent 0%, rgba(3, 7, 18, 0.55) 65%, rgba(2, 5, 14, 0.92) 100%);
+  background: radial-gradient(110% 85% at 50% 50%, transparent 0%, rgba(2, 0, 12, 0.48) 65%, rgba(2, 0, 10, 0.92) 100%);
 }
 
-/* Luminous Diamond Ice-Blue to Electric Cobalt Gradient for Recipient Name */
+/* Subtle Film Grain Noise Texture (Matches reference image vibe) */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.85;
+}
+
+/* Luminous Lilac-White to Royal Violet Gradient for Main Recipient Name */
 .name-lodu-gradient {
-  background: linear-gradient(135deg, #f0f9ff 0%, #a5f3fc 30%, #38bdf8 65%, #60a5fa 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #ede9fe 25%, #c4b5ef 55%, #8065cb 82%, #5b37b7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 10px 40px rgba(56, 189, 248, 0.45));
+  filter: drop-shadow(0 10px 35px rgba(128, 101, 203, 0.45));
 }
 
-/* Solid Button (Strictly No Gradients, Electric Blue) */
-.btn-solid-blue {
-  background-color: #2563eb;
+/* Subtle Luminous Tint for Headline */
+.headline-lodu-gradient {
+  background: linear-gradient(180deg, #ffffff 25%, #f3effe 65%, #c4b5ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Solid Button (Violet-Bluish / Electric Indigo) */
+.btn-solid-blue, .btn-violet-blue {
+  background-color: #5345ed;
   color: #ffffff;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 0 30px rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 35px rgba(83, 69, 237, 0.60);
+  border: 1px solid rgba(147, 136, 255, 0.45);
 }
-.btn-solid-blue:hover {
-  background-color: #1d4ed8;
-  box-shadow: 0 0 45px rgba(37, 99, 235, 0.8);
+.btn-solid-blue:hover, .btn-violet-blue:hover {
+  background-color: #4536df;
+  box-shadow: 0 0 50px rgba(83, 69, 237, 0.85);
   transform: translateY(-2px);
 }
-.btn-solid-blue:active {
+.btn-solid-blue:active, .btn-violet-blue:active {
+  background-color: #3b2ec9;
   transform: translateY(0px);
 }
 

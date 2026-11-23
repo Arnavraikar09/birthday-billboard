@@ -123,14 +123,23 @@ export default function BillboardHero({
         }
       `}</style>
 
-      {/* 1. EXACT STAGE SPOTLIGHT GLOW (Behind Cake) */}
+      {/* 1. SEAMLESS AMBIENT SPOTLIGHT GLOW (Behind Cake) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] animate-stage-glow -z-10"
+        className="pointer-events-none absolute left-[10%] sm:left-[16%] top-[18%] w-[420px] sm:w-[540px] h-[420px] sm:h-[540px] rounded-full stage-glow-spot blur-[80px] sm:blur-[115px] -z-10"
       />
 
-      {/* 2. VIGNETTE OVERLAY */}
+      {/* 2. LUMINOUS LIGHT POOL (Lower Right) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[4%] sm:right-[10%] bottom-[8%] w-[360px] sm:w-[500px] h-[360px] sm:h-[480px] rounded-full bg-gradient-to-br from-[#c4b5ef]/35 via-[#9b82e3]/20 to-transparent blur-[85px] sm:blur-[120px] -z-10"
+      />
+
+      {/* 3. VIGNETTE OVERLAY */}
       <div className="pointer-events-none absolute inset-0 stage-vignette -z-10" />
+
+      {/* 4. SUBTLE GRAIN OVERLAY */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
 
       {/* 3. MEMETIC STICKERS, BALLOONS & FALLING CONFETTI */}
       <MemeticStickers />
@@ -173,7 +182,7 @@ export default function BillboardHero({
           {/* Headline */}
           <p
             style={{ fontFamily: `'${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE}` }}
-            className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+            className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] headline-lodu-gradient"
           >
             {headline}
           </p>
@@ -201,16 +210,16 @@ export default function BillboardHero({
             style={{ fontFamily: FONT_UI_AND_BUTTONS }}
             className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/60">
-              <PartyPopper className="w-3.5 h-3.5 text-[#38bdf8]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
+              <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef]" />
               WISHED BY {senderText}
             </span>
 
             <button
               onClick={() => setShareOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] hover:bg-white/10 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium text-white/60 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] hover:bg-white/10 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium text-white/70 hover:text-white transition-colors"
             >
-              <Share2 className="w-3.5 h-3.5 text-[#38bdf8]" />
+              <Share2 className="w-3.5 h-3.5 text-[#c4b5ef]" />
               <span>Share Billboard</span>
             </button>
           </div>
@@ -222,10 +231,10 @@ export default function BillboardHero({
         style={{ fontFamily: FONT_UI_AND_BUTTONS }}
         className="relative z-20 w-full flex flex-col items-center justify-center pt-6 pb-2 space-y-3"
       >
-        {/* Solid Prominent Booking Button */}
+        {/* Violet-Bluish Solid Booking Button */}
         <Link
           href="/book"
-          className="w-full sm:w-auto px-10 sm:px-14 py-4 sm:py-5 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-black text-base sm:text-xl rounded-2xl shadow-[0_0_35px_rgba(37,99,235,0.65)] hover:shadow-[0_0_50px_rgba(37,99,235,0.85)] transition-all flex items-center justify-center gap-3 border border-blue-400/50"
+          className="w-full sm:w-auto px-10 sm:px-14 py-4 sm:py-5 bg-[#5345ed] hover:bg-[#4536df] active:bg-[#3b2ec9] text-white font-black text-base sm:text-xl rounded-2xl shadow-[0_0_35px_rgba(83,69,237,0.65)] hover:shadow-[0_0_55px_rgba(83,69,237,0.85)] transition-all flex items-center justify-center gap-3 border border-[#9388ff]/40"
         >
           <span>{DEFAULT_CTA_BUTTON_TEXT}</span>
           <ArrowRight className="w-6 h-6 shrink-0" />
