@@ -23,13 +23,13 @@ export const DEFAULT_WISH_MESSAGE =
   'Happy Birthday Rahul bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂';
 
 // 4. SENDER NAME / WISHED BY (Shown inside the pill badge with the party popper icon)
-export const DEFAULT_WISHED_BY = 'Arnav';
+export const DEFAULT_WISHED_BY = 'Vijay';
 
 // 5. BILLBOARD PRICE (In INR)
 export const DEFAULT_PRICE_INR = 75;
 
 // 6. MAIN CTA BUTTON TEXT (The big solid blue booking button at the bottom)
-export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA — ₹75';
+export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA';
 
 // 7. VALUE PROPOSITION TAGS (Shown under the CTA button)
 export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
