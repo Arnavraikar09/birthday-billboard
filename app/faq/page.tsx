@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: 'Can I share the published dedication on WhatsApp?',
-    a: 'Yes! Every approved dedication gets a unique permanent link (e.g. /d/jay-talpade-birthday-beta) with one-click WhatsApp sharing, native mobile share, and copy link tools.',
+    a: 'Yes! Every approved dedication gets a unique permanent link (e.g. /d/rahul-patil-birthday-beta) with one-click WhatsApp sharing, native mobile share, and copy link tools.',
   },
 ];
 

@@ -23,13 +23,21 @@ export const DEFAULT_WISH_MESSAGE =
   'Happy Birthday Rahul bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂';
 
 // 4. SENDER NAME / WISHED BY (Shown inside the pill badge with the party popper icon)
+<<<<<<< HEAD
 export const DEFAULT_WISHED_BY = 'Arnav';
+=======
+export const DEFAULT_WISHED_BY = 'Vijay';
+>>>>>>> 33b477244f4aa8b740664cf8398e3db7c2d81448
 
 // 5. BILLBOARD PRICE (In INR)
 export const DEFAULT_PRICE_INR = 75;
 
 // 6. MAIN CTA BUTTON TEXT (The big solid blue booking button at the bottom)
+<<<<<<< HEAD
 export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA — ₹75';
+=======
+export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA';
+>>>>>>> 33b477244f4aa8b740664cf8398e3db7c2d81448
 
 // 7. VALUE PROPOSITION TAGS (Shown under the CTA button)
 export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
@@ -84,7 +92,11 @@ export default function BillboardHero({
       : DEFAULT_PHOTO_URL
       ? [DEFAULT_PHOTO_URL]
       : [];
+<<<<<<< HEAD
   const slug = dedication?.slug || 'jay-talpade-birthday-beta';
+=======
+  const slug = dedication?.slug || 'rahul-patil-birthday-beta';
+>>>>>>> 33b477244f4aa8b740664cf8398e3db7c2d81448
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">

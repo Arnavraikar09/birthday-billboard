@@ -94,7 +94,7 @@ export default function LivePreviewCard({
 
       {/* Recipient Name in glowing white/icy blue */}
       <h3 className="text-3xl font-black tracking-tight name-ice-glow line-clamp-1 mb-3">
-        {recipientName.trim() || 'Jay Talpade'}
+        {recipientName.trim() || 'Rahul Patil'}
       </h3>
 
       {/* Quotation Message */}
@@ -108,7 +108,7 @@ export default function LivePreviewCard({
       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0f172a] border border-blue-400/30 text-[10px] font-bold text-slate-200">
         <Sparkles className="w-3 h-3 text-sky-400" />
         <span>
-          WISHED BY {isAnonymous ? 'A SECRET ADMIRER' : (senderName.trim().toUpperCase() || 'ARNAV')}
+          WISHED BY {isAnonymous ? 'A SECRET ADMIRER' : (senderName.trim().toUpperCase() || 'VIJAY')}
         </span>
       </div>
     </div>

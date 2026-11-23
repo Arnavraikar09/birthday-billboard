@@ -57,22 +57,28 @@ async function main() {
 
   const today = new Date().toISOString().split('T')[0];
 
-  // Clean out any extra bookings for today, keeping only 1 for Jay Talpade
+  // Clean out any extra bookings for today, keeping only 1 for Rahul Patil
   await prisma.booking.deleteMany({
-    where: { birthdayDate: today }
+    where: {
+      OR: [
+        { birthdayDate: today },
+        { bookingCode: 'BDAY-75001' },
+        { slug: 'rahul-patil-birthday-beta' }
+      ]
+    }
   });
 
-  // Seed Today's single exclusive billboard dedication: Jay Talpade, wished by Arnav
+  // Seed Today's single exclusive billboard dedication: Rahul Patil, wished by Vijay
   await prisma.booking.create({
     data: {
       bookingCode: 'BDAY-75001',
-      slug: 'jay-talpade-birthday-beta',
-      recipientName: 'Jay Talpade',
+      slug: 'rahul-patil-birthday-beta',
+      recipientName: 'Rahul Patil',
       birthdayDate: today,
       headingTemplate: 'Today is the birthday of my beta',
-      customHeading: 'birthday of my beta',
-      message: 'Happy Birthday Jay! ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂',
-      senderName: 'Arnav',
+      customHeading: 'the biggest beta',
+      message: 'Happy Birthday Rahul bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂',
+      senderName: 'Vijay',
       isAnonymous: false,
       photos: '[]', // NO stock or AI images!
       amount: 75,
@@ -89,7 +95,7 @@ async function main() {
     }
   });
 
-  console.log('Seeding updated successfully: Jay Talpade, wished by Arnav, ₹75 fee, 1 person per day!');
+  console.log('Seeding updated successfully: Rahul Patil, wished by Vijay, ₹75 fee, 1 person per day!');
 }
 
 main()

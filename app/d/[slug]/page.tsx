@@ -39,7 +39,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
 
   const senderText = dedication.isAnonymous
     ? 'A Secret Admirer'
-    : dedication.senderName || 'Arnav';
+    : dedication.senderName || 'Vijay';
 
   const headingText =
     dedication.customHeading ||
