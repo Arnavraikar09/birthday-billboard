@@ -28,8 +28,8 @@ export default function BillboardHero({ dedication, priceInr = 75 }: BillboardHe
 
   // Default to Jay Talpade wished by Arnav
   const displayDedication = dedication || {
-    id: 'jay-talpade-1',
-    slug: 'jay-talpade-birthday-beta',
+    id: 'rahul-patil-1',
+    slug: 'rahul-patil-birthday-beta',
     recipientName: 'Rahul Patil',
     birthdayDate: new Date().toISOString().split('T')[0],
     headingTemplate: 'the biggest beta',
