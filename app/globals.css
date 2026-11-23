@@ -1,3 +1,4 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 
 @tailwind base;
@@ -5,37 +6,29 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-cabinet: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-display: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, sans-serif;
   --font-mono: 'Space Mono', monospace;
 }
 
 body {
   background-color: #02050e;
   color: #f1f5f9;
-  font-family: var(--font-sans);
+  font-family: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   overflow-x: hidden;
 }
 
-@font-face {
-  font-family: 'Pricedown';
-  font-style: normal;
-  font-weight: 900;
-  src: url('/fonts/pricedown.woff') format('woff');
-  font-display: swap;
-}
-
-.font-gta {
-  font-family: 'Pricedown', 'Impact', 'Arial Black', sans-serif;
-  letter-spacing: 0.03em;
-}
-
-.font-display {
-  font-family: 'Bricolage Grotesque', sans-serif;
+.font-cabinet {
+  font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, sans-serif;
 }
 
 .font-helvetica {
   font-family: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+
+.font-display {
+  font-family: 'Cabinet Grotesk', 'Helvetica Neue', Helvetica, sans-serif;
 }
 
 .font-mono {

@@ -16,7 +16,7 @@ import BirthdayCakeGraphic from './BirthdayCakeGraphic';
 export const DEFAULT_RECIPIENT_NAME = 'Rahul Patil';
 
 // 2. HERO HEADLINE (Top line above the recipient name)
-export const DEFAULT_HEADLINE_TEXT = 'Happy birthday to the Best Beta';
+export const DEFAULT_HEADLINE_TEXT = 'Happy Birthday to the Best Beta';
 
 // 3. BIRTHDAY WISH / MESSAGE (Displayed directly on screen without any box)
 export const DEFAULT_WISH_MESSAGE =
@@ -71,9 +71,11 @@ export default function BillboardHero({
   // Fallback cleanly to the top-level constants if no active database dedication is passed
   const recipientName = dedication?.recipientName || DEFAULT_RECIPIENT_NAME;
   const headline =
-    dedication?.customHeading ||
-    dedication?.headingTemplate ||
-    DEFAULT_HEADLINE_TEXT;
+    (dedication?.customHeading &&
+     dedication.customHeading !== 'the biggest beta' &&
+     dedication.customHeading !== 'Today is the birthday of my beta')
+      ? dedication.customHeading
+      : DEFAULT_HEADLINE_TEXT;
   const message = dedication?.message || DEFAULT_WISH_MESSAGE;
   const senderText = dedication?.isAnonymous
     ? 'A Secret Admirer'
@@ -132,21 +134,21 @@ export default function BillboardHero({
         {/* RIGHT COLUMN: HEADLINE, RECIPIENT NAME & MESSAGE (GTA PRICEDOWN STYLING) */}
         <div className="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-4">
           
-          {/* Headline in GTA Font */}
-          <p className="font-gta text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-bold leading-[1.05] tracking-wide text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+          {/* Headline in Cabinet Grotesk */}
+          <p className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
             {headline}
           </p>
 
-          {/* RECIPIENT NAME in GTA Font */}
-          <p className="font-gta text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-bold leading-[0.98] tracking-wider name-lodu-gradient py-1 uppercase">
+          {/* RECIPIENT NAME in Cabinet Grotesk */}
+          <p className="font-cabinet text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase">
             {recipientName}
           </p>
 
-          {/* THE MESSAGE: Directly on neat background without any box */}
-          <blockquote className="mx-auto lg:mx-0 max-w-[54ch] text-[clamp(0.95rem,1.9vw,1.15rem)] lg:text-[clamp(1.1rem,1.6vw,1.6rem)] leading-snug text-white/80 font-normal">
-            <span aria-hidden="true" className="mr-0.5 font-display text-white/25">“</span>
+          {/* THE MESSAGE: Directly on neat background without any box (Helvetica) */}
+          <blockquote className="font-helvetica mx-auto lg:mx-0 max-w-[54ch] text-[clamp(0.95rem,1.9vw,1.15rem)] lg:text-[clamp(1.1rem,1.6vw,1.6rem)] leading-snug text-white/80 font-normal">
+            <span aria-hidden="true" className="mr-0.5 text-white/25">“</span>
             {message}
-            <span aria-hidden="true" className="ml-0.5 font-display text-white/25">”</span>
+            <span aria-hidden="true" className="ml-0.5 text-white/25">”</span>
           </blockquote>
 
           {/* WISHED BY BADGE & SHARE */}
