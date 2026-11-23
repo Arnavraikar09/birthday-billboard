@@ -12,34 +12,55 @@ import BirthdayCakeGraphic from './BirthdayCakeGraphic';
    Everything visible on the front screen can be changed right here at the top!
    ================================================================================== */
 
-// 1. MAIN RECIPIENT NAME (Shown in giant GTA font with luminous diamond blue gradient)
+// ----------------------------------------------------------------------------------
+// 🔤 FONT SETTINGS (CHANGE ALL FONTS ON THE WEBSITE RIGHT HERE)
+// ----------------------------------------------------------------------------------
+// 1. MAIN FONT: Headline ("Happy Birthday to the Best Beta") & Recipient Name ("Rahul Patil")
+//    Type any font name: 'Cabinet Grotesk', 'Helvetica Neue', 'Arial', 'Impact', 'Pricedown', etc.
+export const FONT_MAIN_HEADLINE_AND_NAME = 'Cabinet Grotesk';
+
+// 2. BODY & MESSAGE FONT: Dedication message quote & general text
+//    Type any font name: 'Helvetica Neue', 'Helvetica', 'Arial', 'Inter', 'sans-serif', etc.
+export const FONT_BODY_AND_MESSAGE = 'Helvetica Neue, Helvetica, Arial, sans-serif';
+
+// 3. UI FONT: Buttons, Badges ("WISHED BY"), Links & Tags
+//    Type any font name: 'Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif', etc.
+export const FONT_UI_AND_BUTTONS = 'Helvetica Neue, Helvetica, Arial, sans-serif';
+
+// 4. (OPTIONAL) WEB FONT URL: Import Google Fonts, Fontshare, or Adobe fonts here
+export const FONT_WEB_IMPORT_URL = 'https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap';
+
+// ----------------------------------------------------------------------------------
+// 📝 CONTENT & BILLBOARD DETAILS
+// ----------------------------------------------------------------------------------
+// 5. MAIN RECIPIENT NAME
 export const DEFAULT_RECIPIENT_NAME = 'Rahul Patil';
 
-// 2. HERO HEADLINE (Top line above the recipient name)
-export const DEFAULT_HEADLINE_TEXT = 'Happy birthday to the Best Beta';
+// 6. HERO HEADLINE (Top line above the recipient name)
+export const DEFAULT_HEADLINE_TEXT = 'Happy Birthday to the Best Beta';
 
-// 3. BIRTHDAY WISH / MESSAGE (Displayed directly on screen without any box)
+// 7. BIRTHDAY WISH / MESSAGE (Displayed directly on screen without any box)
 export const DEFAULT_WISH_MESSAGE =
   'Happy Birthday Rahul bhai ❤️ Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂';
 
-// 4. SENDER NAME / WISHED BY (Shown inside the pill badge with the party popper icon)
+// 8. SENDER NAME / WISHED BY (Shown inside the pill badge with the party popper icon)
 export const DEFAULT_WISHED_BY = 'Vijay';
 
-// 5. BILLBOARD PRICE (In INR)
+// 9. BILLBOARD PRICE (In INR)
 export const DEFAULT_PRICE_INR = 75;
 
-// 6. MAIN CTA BUTTON TEXT (The big solid blue booking button at the bottom)
+// 10. MAIN CTA BUTTON TEXT (The big solid blue booking button at the bottom)
 export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA';
 
-// 7. VALUE PROPOSITION TAGS (Shown under the CTA button)
+// 11. VALUE PROPOSITION TAGS (Shown under the CTA button)
 export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
 export const DEFAULT_TAG_PAYMENT = 'Direct UPI';
 export const DEFAULT_TAG_SHARE = 'Permanent Link';
 
-// 8. SCROLL PROMPT TEXT (Bottom arrow link to How It Works & FAQs)
+// 12. SCROLL PROMPT TEXT (Bottom arrow link to How It Works & FAQs)
 export const DEFAULT_SCROLL_TEXT = 'Book this screen & details';
 
-// 9. OPTIONAL RECIPIENT PHOTO (Leave empty '' to display our 3D animated cake)
+// 13. OPTIONAL RECIPIENT PHOTO (Leave empty '' to display our 3D animated cake)
 export const DEFAULT_PHOTO_URL = '';
 
 /* ==================================================================================
@@ -82,9 +103,26 @@ export default function BillboardHero({
     : (dedication?.senderName || DEFAULT_WISHED_BY);
 
   const photos = dedication?.photos?.length ? dedication.photos : (DEFAULT_PHOTO_URL ? [DEFAULT_PHOTO_URL] : []);
+  const slug = dedication?.slug || 'today';
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
+      {/* Dynamic Font Controller from Top Constants */}
+      {FONT_WEB_IMPORT_URL ? (
+        <link rel="stylesheet" href={FONT_WEB_IMPORT_URL} />
+      ) : null}
+      <style>{`
+        :root, body, .font-helvetica, .font-sans {
+          font-family: ${FONT_BODY_AND_MESSAGE} !important;
+        }
+        .font-cabinet, .hero-main-title, .hero-name {
+          font-family: '${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE} !important;
+        }
+        .font-ui, button, .ui-font {
+          font-family: ${FONT_UI_AND_BUTTONS} !important;
+        }
+      `}</style>
+
       {/* 1. EXACT STAGE SPOTLIGHT GLOW (Behind Cake) */}
       <div
         aria-hidden="true"
@@ -113,7 +151,10 @@ export default function BillboardHero({
                   />
                 </div>
                 <div className="mt-3 text-center">
-                  <span className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-display">
+                  <span
+                    style={{ fontFamily: FONT_UI_AND_BUTTONS }}
+                    className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-display"
+                  >
                     Happy Birthday {recipientName}!
                   </span>
                 </div>
@@ -126,28 +167,40 @@ export default function BillboardHero({
           </div>
         </div>
 
-        {/* RIGHT COLUMN: HEADLINE, RECIPIENT NAME & MESSAGE (GTA PRICEDOWN STYLING) */}
+        {/* RIGHT COLUMN: HEADLINE, RECIPIENT NAME & MESSAGE */}
         <div className="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-4">
           
-          {/* Headline in Cabinet Grotesk */}
-          <p className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]">
+          {/* Headline */}
+          <p
+            style={{ fontFamily: `'${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE}` }}
+            className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight text-white/95 uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)]"
+          >
             {headline}
           </p>
 
-          {/* RECIPIENT NAME in Cabinet Grotesk */}
-          <p className="font-cabinet text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase">
+          {/* Recipient Name */}
+          <p
+            style={{ fontFamily: `'${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE}` }}
+            className="font-cabinet text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase"
+          >
             {recipientName}
           </p>
 
-          {/* THE MESSAGE: Directly on neat background without any box (Helvetica) */}
-          <blockquote className="font-helvetica mx-auto lg:mx-0 max-w-[54ch] text-[clamp(0.95rem,1.9vw,1.15rem)] lg:text-[clamp(1.1rem,1.6vw,1.6rem)] leading-snug text-white/80 font-normal">
+          {/* Birthday Wish Message */}
+          <blockquote
+            style={{ fontFamily: FONT_BODY_AND_MESSAGE }}
+            className="font-helvetica mx-auto lg:mx-0 max-w-[54ch] text-[clamp(0.95rem,1.9vw,1.15rem)] lg:text-[clamp(1.1rem,1.6vw,1.6rem)] leading-snug text-white/80 font-normal"
+          >
             <span aria-hidden="true" className="mr-0.5 text-white/25">“</span>
             {message}
             <span aria-hidden="true" className="ml-0.5 text-white/25">”</span>
           </blockquote>
 
-          {/* WISHED BY BADGE & SHARE */}
-          <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+          {/* Wished By Badge & Share */}
+          <div
+            style={{ fontFamily: FONT_UI_AND_BUTTONS }}
+            className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5"
+          >
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/60">
               <PartyPopper className="w-3.5 h-3.5 text-[#38bdf8]" />
               WISHED BY {senderText}
@@ -165,7 +218,10 @@ export default function BillboardHero({
       </div>
 
       {/* 5. FOOTER OF THE BILLBOARD SCREEN */}
-      <div className="relative z-20 w-full flex flex-col items-center justify-center pt-6 pb-2 space-y-3">
+      <div
+        style={{ fontFamily: FONT_UI_AND_BUTTONS }}
+        className="relative z-20 w-full flex flex-col items-center justify-center pt-6 pb-2 space-y-3"
+      >
         {/* Solid Prominent Booking Button */}
         <Link
           href="/book"
@@ -189,7 +245,7 @@ export default function BillboardHero({
 
         <a
           href="#explore-more"
-          className="group flex flex-col items-center gap-1 rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/40 hover:text-white transition-colors pt-2"
+          className="group flex flex-col items-center gap-1 rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-white/40 hover:text-white transition-colors pt-2"
         >
           <span>{DEFAULT_SCROLL_TEXT}</span>
           <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
@@ -209,4 +265,3 @@ export default function BillboardHero({
     </section>
   );
 }
-
