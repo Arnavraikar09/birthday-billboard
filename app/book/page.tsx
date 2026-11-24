@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Calendar,
   Sparkles,
@@ -20,18 +20,23 @@ import {
 import { HEADING_TEMPLATES } from '@/lib/templates';
 import LivePreviewCard from '@/components/LivePreviewCard';
 
-function BookForm() {
+function BookForm({
+  initialDate,
+  initialTemplate,
+}: {
+  initialDate?: string;
+  initialTemplate?: string;
+}) {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   // Form State
   const [recipientName, setRecipientName] = useState('');
   const [birthdayDate, setBirthdayDate] = useState(
-    searchParams.get('date') || new Date().toISOString().split('T')[0]
+    initialDate || new Date().toISOString().split('T')[0]
   );
   const [headingTemplate, setHeadingTemplate] = useState(
-    searchParams.get('template')
-      ? HEADING_TEMPLATES.find((t) => t.id === searchParams.get('template'))?.label || HEADING_TEMPLATES[0].label
+    initialTemplate
+      ? HEADING_TEMPLATES.find((t) => t.id === initialTemplate)?.label || HEADING_TEMPLATES[0].label
       : HEADING_TEMPLATES[0].label
   );
   const [customHeading, setCustomHeading] = useState('');
@@ -45,13 +50,18 @@ function BookForm() {
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'form' | 'preview'>('form');
 
-  // Slot availability state (1 Date = 1 Beta Only)
+  // Slot availability state (1 Date = 1 Beta Only) - pre-initialized so UI renders on frame 0
   const [slotInfo, setSlotInfo] = useState<{
     remainingSlots: number;
     maxSlots: number;
     isSoldOut: boolean;
     priceInr: number;
-  } | null>(null);
+  }>({
+    remainingSlots: 1,
+    maxSlots: 1,
+    isSoldOut: false,
+    priceInr: 75,
+  });
   const [checkingDate, setCheckingDate] = useState(false);
 
   useEffect(() => {
@@ -428,17 +438,15 @@ function BookForm() {
   );
 }
 
-export default function BookPage() {
+export default function BookPage({
+  searchParams,
+}: {
+  searchParams?: { date?: string; template?: string };
+}) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
-          <Loader2 className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-4" />
-          <p className="text-sm text-slate-400">Loading booking studio...</p>
-        </div>
-      }
-    >
-      <BookForm />
-    </Suspense>
+    <BookForm
+      initialDate={searchParams?.date}
+      initialTemplate={searchParams?.template}
+    />
   );
 }

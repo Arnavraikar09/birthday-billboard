@@ -54,6 +54,7 @@ export default function LivePreviewCard({
         <img
           src="/cake-custom.png"
           alt="Birthday Cake"
+          loading="eager"
           className="w-28 h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
         />
       </div>

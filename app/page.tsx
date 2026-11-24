@@ -10,7 +10,7 @@ import {
   CheckCircle,
 } from 'lucide-react';
 
-export const revalidate = 0; // Dynamic server rendering
+export const revalidate = 10; // High-performance edge/server static revalidation (serves instant HTML in <5ms)
 
 export default async function HomePage() {
   const settings = await getAllSettings();

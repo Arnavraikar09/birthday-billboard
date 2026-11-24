@@ -133,7 +133,11 @@ export async function GET(req: NextRequest) {
     }
 
     const availability = await getSlotAvailability(date);
-    return NextResponse.json(availability);
+    return NextResponse.json(availability, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=5, stale-while-revalidate=15',
+      },
+    });
   } catch (error: any) {
     console.error('Error querying bookings:', error);
     return NextResponse.json({ error: 'Server error' }, { status: 500 });
