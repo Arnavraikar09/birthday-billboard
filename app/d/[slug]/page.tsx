@@ -40,23 +40,23 @@ export default async function DedicationPage({ params }: { params: { slug: strin
     'the biggest beta';
 
   return (
-    <div className="min-h-screen bg-[#050409] text-white">
+    <div className="min-h-screen billboard-stage-bg text-white relative overflow-hidden">
+      {/* Subtle Grain Overlay spanning full scrollable page */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
+
       {/* 1. Confetti cannon on page load */}
       <ConfettiTrigger />
 
       {/* 2. THE DEDICATED FULL-SCREEN BILLBOARD (EXACT REFERENCE STYLING) */}
-      <div className="relative min-h-[92vh] flex flex-col justify-between billboard-stage-bg overflow-hidden px-4 sm:px-8 lg:px-14 pt-8 pb-12 select-none">
+      <div className="relative min-h-[92vh] flex flex-col justify-between bg-transparent overflow-hidden px-4 sm:px-8 lg:px-14 pt-8 pb-12 select-none">
         {/* Stage Glow Behind Cake */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] -z-10"
         />
 
-        {/* Vignette Overlay */}
-        <div className="pointer-events-none absolute inset-0 stage-vignette -z-10" />
-
-        {/* Subtle Grain Overlay */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
+        {/* Vignette Overlay (fading smoothly at bottom) */}
+        <div className="pointer-events-none absolute inset-0 stage-vignette -z-10 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]" />
 
         {/* Real Memetic Stickers, Balloons & Confetti */}
         <MemeticStickers />
@@ -124,8 +124,8 @@ export default async function DedicationPage({ params }: { params: { slug: strin
       </div>
 
       {/* 3. SOLID CTA BANNER */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <div className="bg-[#0b0817] border border-white/10 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-xl">
+      <section className="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-8 sm:p-10 text-center space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
           <h3 className="text-2xl sm:text-3xl font-bold text-white font-display">
             Want to Dedicate a Billboard for Your Beta?
           </h3>

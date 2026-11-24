@@ -41,18 +41,27 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="bg-[#010308]">
+    <div className="billboard-stage-bg relative overflow-hidden text-white min-h-screen">
+      {/* Film grain texture spanning the entire scrollable page */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
+
       {/* 1. FRONT SCREEN: FULL 100VH BILLBOARD (NO HEADER, SEAMLESS NIGHTLIFE GRADIENT) */}
       <BillboardHero dedication={todayDedication} priceInr={75} />
 
       {/* 2. CONTENT BELOW AFTER SCROLLING */}
-      <div id="explore-more" className="space-y-16 sm:space-y-24 pt-12">
+      <div id="explore-more" className="relative z-20 space-y-16 sm:space-y-24 pt-16 sm:pt-20 pb-20 sm:pb-28">
+        {/* Soft atmospheric lilac glow pool for the lower scrollable section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 w-[550px] sm:w-[700px] h-[350px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#c4b5ef]/20 via-[#7c54d5]/15 to-transparent blur-[120px] -z-10"
+        />
+
         {/* BOTTOM CALL TO ACTION */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
-          <div className="bg-[#060c21] border border-blue-500/30 rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-2xl space-y-6">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)] space-y-6">
             <div className="space-y-3 max-w-xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                <Lock className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-200 border border-purple-500/30">
+                <Lock className="w-3.5 h-3.5 text-purple-300" />
                 100% Exclusive Single Day Takeover
               </span>
               <h3 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">

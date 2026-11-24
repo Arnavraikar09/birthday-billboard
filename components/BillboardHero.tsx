@@ -101,7 +101,7 @@ export default function BillboardHero({
   const slug = dedication?.slug || 'today';
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between billboard-stage-bg overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
+    <section className="relative min-h-screen flex flex-col justify-between bg-transparent overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
       {/* Dynamic Font Controller from Top Constants */}
       {FONT_WEB_IMPORT_URL ? (
         <link rel="stylesheet" href={FONT_WEB_IMPORT_URL} />
@@ -130,8 +130,8 @@ export default function BillboardHero({
         className="pointer-events-none absolute right-[4%] sm:right-[10%] bottom-[8%] w-[360px] sm:w-[500px] h-[360px] sm:h-[480px] rounded-full bg-gradient-to-br from-[#c4b5ef]/35 via-[#9b82e3]/20 to-transparent blur-[85px] sm:blur-[120px] -z-10"
       />
 
-      {/* 3. VIGNETTE OVERLAY */}
-      <div className="pointer-events-none absolute inset-0 stage-vignette -z-10" />
+      {/* 3. VIGNETTE OVERLAY (Fades smoothly toward the bottom so scrolling flows seamlessly) */}
+      <div className="pointer-events-none absolute inset-0 stage-vignette -z-10 [mask-image:linear-gradient(to_bottom,black_60%,transparent_100%)]" />
 
       {/* 4. SUBTLE GRAIN OVERLAY */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />

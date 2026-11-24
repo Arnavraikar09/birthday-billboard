@@ -4,7 +4,7 @@ import { Cake, ShieldCheck, Heart, Sparkles } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#02040b] border-t border-blue-900/30 text-slate-400 text-xs mt-20">
+    <footer className="bg-[#02040b] border-t border-purple-900/30 text-slate-400 text-xs relative z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
           {/* Brand Col */}
