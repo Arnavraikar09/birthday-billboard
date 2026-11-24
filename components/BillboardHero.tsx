@@ -106,17 +106,21 @@ export default function BillboardHero({
       {FONT_WEB_IMPORT_URL ? (
         <link rel="stylesheet" href={FONT_WEB_IMPORT_URL} />
       ) : null}
-      <style>{`
-        :root, body, .font-helvetica, .font-sans {
-          font-family: ${FONT_BODY_AND_MESSAGE} !important;
-        }
-        .font-cabinet, .hero-main-title, .hero-name {
-          font-family: '${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE} !important;
-        }
-        .font-ui, button, .ui-font {
-          font-family: ${FONT_UI_AND_BUTTONS} !important;
-        }
-      `}</style>
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            :root, body, .font-helvetica, .font-sans {
+              font-family: ${FONT_BODY_AND_MESSAGE} !important;
+            }
+            .font-cabinet, .hero-main-title, .hero-name {
+              font-family: '${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE} !important;
+            }
+            .font-ui, button, .ui-font {
+              font-family: ${FONT_UI_AND_BUTTONS} !important;
+            }
+          `,
+        }}
+      />
 
       {/* 1. SEAMLESS AMBIENT SPOTLIGHT GLOW (Behind Cake) */}
       <div
