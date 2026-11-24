@@ -403,10 +403,7 @@ function BookForm({
                   )}
                 </button>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-slate-400 font-semibold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Direct UPI payment • 10-minute slot hold • No extra gateway fees</span>
-                </div>
+        
               </div>
             </form>
           </div>
@@ -434,15 +431,7 @@ function BookForm({
               birthdayDate={birthdayDate}
             />
 
-            <div className="bg-[#0a051d]/75 backdrop-blur-xl rounded-2xl p-4 border border-purple-500/25 text-xs text-slate-300 space-y-1.5 shadow-xl">
-              <p className="font-bold text-white flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-[#c4b5ef]" />
-                Dedicated Screen Takeover:
-              </p>
-              <p className="leading-relaxed text-[11px] text-slate-400">
-                When your payment is verified, your Beta takes over the entire homepage billboard for that full calendar day.
-              </p>
-            </div>
+            
           </div>
         </div>
       </div>

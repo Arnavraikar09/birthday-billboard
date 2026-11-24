@@ -208,19 +208,11 @@ export default function BillboardHero({
         <Link
           href="/book"
           prefetch={true}
-          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full max-w-xs sm:w-auto px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-base sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap -translate-y-2.5 sm:translate-y-0 min-h-[52px]"
+          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full max-w-xs sm:w-auto px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-base sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap min-h-[52px]"
         >
           <span className="tracking-wide text-gray-950 whitespace-nowrap">{DEFAULT_CTA_BUTTON_TEXT}</span>
           <ArrowRight className="w-5 h-5 shrink-0 text-gray-950 group-hover:translate-x-1.5 transition-transform" />
         </Link>
-
-        <a
-          href="#explore-more"
-          className="group flex flex-col items-center gap-1 rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-white/40 hover:text-white transition-colors pt-2"
-        >
-          <span>{DEFAULT_SCROLL_TEXT}</span>
-          <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
-        </a>
       </div>
 
       {/* Share Modal */}
