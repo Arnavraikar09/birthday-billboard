@@ -59,27 +59,29 @@ body {
 
     /* 7. Foundation atmosphere base */
     radial-gradient(ellipse 100% 100% at 50% 50%, #0c0528 0%, #02000c 100%);
-  background-attachment: fixed;
+  transform: translateZ(0);
 }
 
 /* Still Ambient Spotlight Glow Behind Cake (No motion) */
 .stage-glow-spot {
   background: radial-gradient(closest-side, rgba(128, 101, 203, 0.52), rgba(54, 32, 125, 0.38) 45%, rgba(17, 10, 52, 0.15) 75%, transparent);
+  transform: translateZ(0);
 }
 
 /* Deep Midnight Obsidian Vignette */
 .stage-vignette {
   background: radial-gradient(110% 85% at 50% 50%, transparent 0%, rgba(2, 0, 12, 0.48) 65%, rgba(2, 0, 10, 0.92) 100%);
+  transform: translateZ(0);
 }
 
-/* Subtle Film Grain Noise Texture (Matches reference image vibe) */
+/* Subtle Film Grain Noise Texture (Hardware-accelerated) */
 .grain-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
-  opacity: 0.85;
+  opacity: 0.35;
+  transform: translateZ(0);
 }
 
 /* Luminous Lilac-White to Royal Violet Gradient for Main Recipient Name */
@@ -132,15 +134,16 @@ body {
 
 @keyframes bob {
   0%, 100% {
-    transform: translateY(0) rotate(-3deg);
+    transform: translate3d(0, 0, 0) rotate(-3deg);
   }
   50% {
-    transform: translateY(-16px) rotate(3deg);
+    transform: translate3d(0, -16px, 0) rotate(3deg);
   }
 }
 
 .animate-bob {
   animation: bob 3.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes confetti-fall {
@@ -162,6 +165,7 @@ body {
 
 .animate-confetti-fall {
   animation: confetti-fall 12s linear infinite;
+  will-change: transform;
 }
 
 @keyframes cross-left {
@@ -175,6 +179,7 @@ body {
 
 .animate-cross-left {
   animation: cross-left 26s linear infinite;
+  will-change: transform;
 }
 
 @keyframes cross-right {
@@ -188,6 +193,7 @@ body {
 
 .animate-cross-right {
   animation: cross-right 28s linear infinite;
+  will-change: transform;
 }
 
 @keyframes float-balloon-up {
@@ -204,6 +210,7 @@ body {
 
 .animate-balloon-bob {
   animation: float-balloon-up 4.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes candle-flicker {

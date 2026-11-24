@@ -40,9 +40,14 @@ export default async function DedicationPage({ params }: { params: { slug: strin
     'the biggest beta';
 
   return (
-    <div className="min-h-screen billboard-stage-bg text-white relative overflow-hidden">
-      {/* Subtle Grain Overlay spanning full scrollable page */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
+    <div className="min-h-screen text-white relative">
+      {/* Hardware-accelerated fixed background */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none -z-10 billboard-stage-bg transform-gpu"
+      >
+        <div className="absolute inset-0 grain-overlay" />
+      </div>
 
       {/* 1. Confetti cannon on page load */}
       <ConfettiTrigger />
@@ -52,7 +57,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
         {/* Stage Glow Behind Cake */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] -z-10"
+          className="pointer-events-none absolute left-[12%] sm:left-[18%] top-[20%] w-[380px] sm:w-[500px] h-[380px] sm:h-[500px] rounded-[50%] stage-glow-spot blur-[70px] sm:blur-[100px] transform-gpu -z-10"
         />
 
         {/* Vignette Overlay (fading smoothly at bottom) */}
@@ -135,6 +140,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
           <div className="pt-2">
             <Link
               href="/book"
+              prefetch={true}
               className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 bg-white hover:bg-slate-100 text-gray-950 font-black rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-[0_10px_25px_rgba(0,0,0,0.7),0_0_25px_rgba(255,255,255,0.25)] border border-white transition-all whitespace-nowrap"
             >
               <Calendar className="w-4 h-4 text-gray-950 shrink-0" />

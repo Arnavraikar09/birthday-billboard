@@ -40,7 +40,16 @@ const DEFAULT_SETTINGS: SiteSettingsMap = {
   announcement_banner_enabled: true,
 };
 
+let cachedSettings: SiteSettingsMap | null = null;
+let cacheExpiry = 0;
+const CACHE_TTL_MS = 60 * 1000; // 60 seconds memory cache
+
 export async function getAllSettings(): Promise<SiteSettingsMap> {
+  const now = Date.now();
+  if (cachedSettings && now < cacheExpiry) {
+    return cachedSettings;
+  }
+
   try {
     const records = await prisma.siteSetting.findMany();
     const map = { ...DEFAULT_SETTINGS } as Record<string, any>;
@@ -69,7 +78,10 @@ export async function getAllSettings(): Promise<SiteSettingsMap> {
     map.max_slots_per_day = 1;
     map.price_inr = map.price_inr || 75;
 
-    return map as unknown as SiteSettingsMap;
+    const result = map as unknown as SiteSettingsMap;
+    cachedSettings = result;
+    cacheExpiry = now + CACHE_TTL_MS;
+    return result;
   } catch (error) {
     console.error('Error reading site settings, falling back to defaults:', error);
     return DEFAULT_SETTINGS;
@@ -77,6 +89,7 @@ export async function getAllSettings(): Promise<SiteSettingsMap> {
 }
 
 export async function updateSetting(key: string, value: string, description?: string): Promise<void> {
+  cachedSettings = null; // Invalidate cache immediately on update
   await prisma.siteSetting.upsert({
     where: { key },
     update: { value, ...(description ? { description } : {}) },

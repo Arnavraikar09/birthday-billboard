@@ -33,12 +33,12 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href="/" className="hover:text-blue-400 transition-colors">
+                <Link href="/" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Today's Billboard
                 </Link>
               </li>
               <li>
-                <Link href="/book" className="hover:text-blue-400 transition-colors">
+                <Link href="/book" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Book for Your Beta (₹75)
                 </Link>
               </li>
@@ -48,7 +48,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-blue-400 transition-colors">
+                <Link href="/faq" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Frequently Asked Questions
                 </Link>
               </li>
@@ -62,22 +62,22 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <Link href="/content-guidelines" className="hover:text-blue-400 transition-colors">
+                <Link href="/content-guidelines" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Content Moderation Guidelines
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-blue-400 transition-colors">
+                <Link href="/terms" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/privacy" className="hover:text-blue-400 transition-colors">
+                <Link href="/privacy" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" className="hover:text-blue-400 transition-colors">
+                <Link href="/refund-policy" prefetch={true} className="hover:text-blue-400 transition-colors">
                   Refund & Cancellation Policy
                 </Link>
               </li>
@@ -94,6 +94,7 @@ export default function Footer() {
             </p>
             <Link
               href="/contact"
+              prefetch={true}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300"
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -102,6 +103,7 @@ export default function Footer() {
             <div className="mt-4 pt-4 border-t border-slate-900">
               <Link
                 href="/admin"
+                prefetch={true}
                 className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-3 h-3 text-slate-400" />

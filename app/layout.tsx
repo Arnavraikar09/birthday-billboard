@@ -24,6 +24,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`dark scroll-smooth ${font.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#030611] text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white">
         <Navbar />
         <main className="flex-1">{children}</main>

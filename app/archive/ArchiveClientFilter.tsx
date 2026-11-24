@@ -106,7 +106,6 @@ export default function ArchiveClientFilter({
                     alt={item.recipientName}
                     className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-md"
                   />
-                </div>
 
                   {/* Rank tag */}
                   <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-950/85 backdrop-blur-md text-[10px] font-black text-amber-300">

@@ -21,6 +21,7 @@ export default function BirthdayCakeGraphic() {
       <img
         src="/cake-custom.png"
         alt="Birthday Cake"
+        loading="eager"
         className="relative z-10 w-full h-auto object-contain drop-shadow-[0_15px_35px_rgba(0,0,0,0.65)] hover:scale-105 transition-transform duration-300"
       />
     </div>

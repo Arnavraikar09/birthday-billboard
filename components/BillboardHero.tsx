@@ -102,10 +102,6 @@ export default function BillboardHero({
 
   return (
     <section className="relative min-h-screen flex flex-col justify-between bg-transparent overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
-      {/* Dynamic Font Controller from Top Constants */}
-      {FONT_WEB_IMPORT_URL ? (
-        <link rel="stylesheet" href={FONT_WEB_IMPORT_URL} />
-      ) : null}
       <style
         dangerouslySetInnerHTML={{
           __html: `
@@ -125,13 +121,13 @@ export default function BillboardHero({
       {/* 1. SEAMLESS AMBIENT SPOTLIGHT GLOW (Behind Cake) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[10%] sm:left-[16%] top-[18%] w-[420px] sm:w-[540px] h-[420px] sm:h-[540px] rounded-full stage-glow-spot blur-[80px] sm:blur-[115px] -z-10"
+        className="pointer-events-none absolute left-[10%] sm:left-[16%] top-[18%] w-[420px] sm:w-[540px] h-[420px] sm:h-[540px] rounded-full stage-glow-spot blur-[80px] sm:blur-[115px] transform-gpu -z-10"
       />
 
       {/* 2. LUMINOUS LIGHT POOL (Lower Right) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] sm:right-[10%] bottom-[8%] w-[360px] sm:w-[500px] h-[360px] sm:h-[480px] rounded-full bg-gradient-to-br from-[#c4b5ef]/35 via-[#9b82e3]/20 to-transparent blur-[85px] sm:blur-[120px] -z-10"
+        className="pointer-events-none absolute right-[4%] sm:right-[10%] bottom-[8%] w-[360px] sm:w-[500px] h-[360px] sm:h-[480px] rounded-full bg-gradient-to-br from-[#c4b5ef]/35 via-[#9b82e3]/20 to-transparent blur-[85px] sm:blur-[120px] transform-gpu -z-10"
       />
 
       {/* 3. VIGNETTE OVERLAY (Fades smoothly toward the bottom so scrolling flows seamlessly) */}
@@ -211,6 +207,7 @@ export default function BillboardHero({
         {/* Crisp White Booking Button with Black Text */}
         <Link
           href="/book"
+          prefetch={true}
           className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-8 sm:px-12 py-3.5 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap -translate-y-2.5 sm:translate-y-0"
         >
           <span className="tracking-wide text-gray-950 whitespace-nowrap">{DEFAULT_CTA_BUTTON_TEXT}</span>

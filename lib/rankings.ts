@@ -15,6 +15,12 @@ export async function expireOverdueReservations(date?: string): Promise<number> 
     whereClause.birthdayDate = date;
   }
 
+  // Fast read check first to avoid unnecessary SQLite write locks when nothing is overdue
+  const count = await prisma.booking.count({ where: whereClause });
+  if (count === 0) {
+    return 0;
+  }
+
   const expired = await prisma.booking.updateMany({
     where: whereClause,
     data: {

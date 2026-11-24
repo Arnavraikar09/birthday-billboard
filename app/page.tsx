@@ -41,9 +41,14 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="billboard-stage-bg relative overflow-hidden text-white min-h-screen">
-      {/* Film grain texture spanning the entire scrollable page */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 grain-overlay -z-10" />
+    <div className="relative text-white min-h-screen">
+      {/* Hardware-accelerated fixed background: stays pinned on GPU with 0 scroll repaints */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none -z-10 billboard-stage-bg transform-gpu"
+      >
+        <div className="absolute inset-0 grain-overlay" />
+      </div>
 
       {/* 1. FRONT SCREEN: FULL 100VH BILLBOARD (NO HEADER, SEAMLESS NIGHTLIFE GRADIENT) */}
       <BillboardHero dedication={todayDedication} priceInr={75} />
@@ -53,7 +58,7 @@ export default async function HomePage() {
         {/* Soft atmospheric lilac glow pool for the lower scrollable section */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 w-[550px] sm:w-[700px] h-[350px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#c4b5ef]/20 via-[#7c54d5]/15 to-transparent blur-[120px] -z-10"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 w-[550px] sm:w-[700px] h-[350px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#c4b5ef]/20 via-[#7c54d5]/15 to-transparent blur-[120px] transform-gpu -z-10"
         />
 
         {/* BOTTOM CALL TO ACTION */}
@@ -75,6 +80,7 @@ export default async function HomePage() {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/book"
+                prefetch={true}
                 className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-8 sm:px-12 py-3.5 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap"
               >
                 <Calendar className="w-5 h-5 text-gray-950 shrink-0" />
