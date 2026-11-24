@@ -541,7 +541,7 @@ export default function AdminDashboardPage() {
                         <span className="text-[10px] text-gray-400">₹{b.amount}</span>
                       </td>
 
-                      {/* Recipient info & photos */}
+                      {/* Recipient info */}
                       <td className="py-3 px-4 max-w-xs">
                         <div className="font-bold text-white line-clamp-1">{b.recipientName}</div>
                         <div className="text-[10px] font-semibold text-rose-300 line-clamp-1">
@@ -550,21 +550,6 @@ export default function AdminDashboardPage() {
                         <div className="text-[11px] text-gray-400 line-clamp-2 italic mt-0.5">
                           "{b.message}"
                         </div>
-                        {b.photos?.length > 0 && (
-                          <div className="flex gap-1 mt-1.5">
-                            {b.photos.map((p: string, i: number) => (
-                              <a
-                                key={i}
-                                href={p}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="w-7 h-7 rounded border border-gray-700 overflow-hidden hover:opacity-80"
-                              >
-                                <img src={p} alt="" className="w-full h-full object-cover" />
-                              </a>
-                            ))}
-                          </div>
-                        )}
                       </td>
 
                       {/* Payment & UTR */}

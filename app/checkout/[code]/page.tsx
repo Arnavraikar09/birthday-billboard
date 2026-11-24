@@ -255,7 +255,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Content moderation team approves the message and photos.</span>
+                <span>Content moderation team approves the dedication message.</span>
               </div>
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />

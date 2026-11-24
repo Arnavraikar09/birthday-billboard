@@ -14,7 +14,7 @@ const font = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: 'Happy Birthday Beta - The Digital Birthday Billboard',
   description:
-    '1 Date = 1 Exclusive Billboard. Dedicate the entire website screen for your beta on their birthday with custom titles, quotes, and photos.',
+    '1 Date = 1 Exclusive Billboard. Dedicate the entire website screen for your beta on their birthday with custom titles, quotes, and wishes.',
 };
 
 export default function RootLayout({

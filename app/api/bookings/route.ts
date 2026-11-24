@@ -53,13 +53,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const parsedPhotos = Array.isArray(photos) ? photos : [];
-    if (parsedPhotos.length > settings.max_photos_per_booking) {
-      return NextResponse.json(
-        { error: `Maximum ${settings.max_photos_per_booking} photos allowed.` },
-        { status: 400 }
-      );
-    }
+    const parsedPhotos: string[] = [];
 
     // 2. Date capacity check
     const availability = await getSlotAvailability(birthdayDate);

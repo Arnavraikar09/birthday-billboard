@@ -28,10 +28,6 @@ const FAQS = [
     a: 'Yes! When booking, check "Keep my identity anonymous". The billboard will display: "WISHED BY A SECRET ADMIRER".',
   },
   {
-    q: 'Can I upload photos of my beta?',
-    a: 'Photos are completely optional! If you upload a photo, it is displayed in an authentic billboard frame. If left empty, our clean animated birthday cake is rendered.',
-  },
-  {
     q: 'Can I share the published dedication on WhatsApp?',
     a: 'Yes! Every approved dedication gets a unique permanent link (e.g. /d/rahul-patil-birthday-beta) with one-click WhatsApp sharing, native mobile share, and copy link tools.',
   },

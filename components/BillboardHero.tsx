@@ -57,11 +57,8 @@ export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
 export const DEFAULT_TAG_PAYMENT = 'Direct UPI';
 export const DEFAULT_TAG_SHARE = 'Permanent Link';
 
-// 12. SCROLL PROMPT TEXT (Bottom arrow link to How It Works & FAQs)
+// 12. SCROLL PROMPT TEXT (Bottom arrow link to details)
 export const DEFAULT_SCROLL_TEXT = 'Book this screen & details';
-
-// 13. OPTIONAL RECIPIENT PHOTO (Leave empty '' to display our 3D animated cake)
-export const DEFAULT_PHOTO_URL = '';
 
 /* ==================================================================================
    END OF CONFIGURATION — Component logic below uses these settings automatically
@@ -78,7 +75,6 @@ interface BillboardHeroProps {
     message: string;
     senderName?: string | null;
     isAnonymous: boolean;
-    photos: string[];
   } | null;
   priceInr?: number;
 }
@@ -102,7 +98,6 @@ export default function BillboardHero({
     ? 'A Secret Admirer'
     : (dedication?.senderName || DEFAULT_WISHED_BY);
 
-  const photos = dedication?.photos?.length ? dedication.photos : (DEFAULT_PHOTO_URL ? [DEFAULT_PHOTO_URL] : []);
   const slug = dedication?.slug || 'today';
 
   return (
@@ -147,32 +142,10 @@ export default function BillboardHero({
       {/* 4. MAIN BILLBOARD STAGE */}
       <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center my-auto">
         
-        {/* LEFT COLUMN: 3D CAKE OR USER REAL UPLOAD */}
+        {/* LEFT COLUMN: 3D ANIMATED BIRTHDAY CAKE */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center text-center">
-          <div className="relative group">
-            {photos.length > 0 ? (
-              <div className="relative w-64 sm:w-80 aspect-[4/5] bg-white p-3.5 pb-8 rounded-3xl shadow-2xl rotate-[-2deg] border border-white/20">
-                <div className="w-full h-[82%] rounded-2xl overflow-hidden bg-gray-900 border border-gray-200">
-                  <img
-                    src={photos[0]}
-                    alt={recipientName}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="mt-3 text-center">
-                  <span
-                    style={{ fontFamily: FONT_UI_AND_BUTTONS }}
-                    className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-display"
-                  >
-                    Happy Birthday {recipientName}!
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center">
-                <BirthdayCakeGraphic />
-              </div>
-            )}
+          <div className="relative group flex flex-col items-center">
+            <BirthdayCakeGraphic />
           </div>
         </div>
 

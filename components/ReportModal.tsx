@@ -16,7 +16,7 @@ export default function ReportModal({
   bookingId,
   recipientName,
 }: ReportModalProps) {
-  const [reason, setReason] = useState('Non-consensual personal photos');
+  const [reason, setReason] = useState('Harassment or excessive bullying');
   const [details, setDetails] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -105,7 +105,7 @@ export default function ReportModal({
                 onChange={(e) => setReason(e.target.value)}
                 className="w-full bg-gray-800 border border-gray-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
               >
-                <option value="Non-consensual personal photos">Non-consensual personal photos</option>
+                <option value="Non-consensual dedication / Privacy violation">Non-consensual dedication / Privacy violation</option>
                 <option value="Harassment or hate speech">Harassment or excessive bullying</option>
                 <option value="Explicit or inappropriate content">Explicit or inappropriate content</option>
                 <option value="Copyright infringement">Copyright infringement</option>

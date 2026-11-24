@@ -14,7 +14,6 @@ interface DedicationSummary {
   message: string;
   senderName?: string | null;
   isAnonymous: boolean;
-  photos: string[];
   ranking?: number | null;
 }
 
@@ -100,16 +99,14 @@ export default function ArchiveClientFilter({
               className="bg-[#121522] border border-gray-800 hover:border-gray-700 rounded-2xl p-5 card-shadow flex flex-col justify-between group transition-all"
             >
               <div>
-                {/* Photo Thumbnail */}
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-900 border border-gray-800 mb-4">
+                {/* Cake Thumbnail */}
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-gray-950/80 border border-gray-800 mb-4 flex items-center justify-center p-4">
                   <img
-                    src={
-                      item.photos?.[0] ||
-                      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80'
-                    }
+                    src="/cake-custom.png"
                     alt={item.recipientName}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="h-28 w-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-md"
                   />
+                </div>
 
                   {/* Rank tag */}
                   <div className="absolute top-2.5 left-2.5 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-950/85 backdrop-blur-md text-[10px] font-black text-amber-300">

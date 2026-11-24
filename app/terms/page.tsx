@@ -23,7 +23,7 @@ export default function TermsPage() {
 
         <h2 className="text-base font-bold text-white">3. Content Representation & Consent</h2>
         <p>
-          You represent that any photos, names, or statements submitted by you are shared with the consent of the subject. Submitting defamatory, non-consensual, or malicious content is grounds for immediate rejection with no entitlement to refund.
+          You represent that any names, nicknames, or statements submitted by you are shared with the consent of the subject. Submitting defamatory, non-consensual, or malicious content is grounds for immediate rejection with no entitlement to refund.
         </p>
 
         <h2 className="text-base font-bold text-white">4. Payment & Verification</h2>

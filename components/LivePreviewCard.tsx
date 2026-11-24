@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Sparkles, Calendar, Cake } from 'lucide-react';
+import { Sparkles, Calendar } from 'lucide-react';
 
 interface LivePreviewCardProps {
   recipientName: string;
@@ -9,7 +9,6 @@ interface LivePreviewCardProps {
   message: string;
   senderName: string;
   isAnonymous: boolean;
-  photos: string[];
   birthdayDate: string;
 }
 
@@ -19,11 +18,8 @@ export default function LivePreviewCard({
   message,
   senderName,
   isAnonymous,
-  photos,
   birthdayDate,
 }: LivePreviewCardProps) {
-  const displayPhotos = photos.length > 0 ? photos : [];
-
   const displayHeading =
     heading || 'birthday of my beta';
 
@@ -53,39 +49,14 @@ export default function LivePreviewCard({
         </span>
       </div>
 
-      {/* Photo or Cake Display (NO STOCK PHOTOS!) */}
-      {displayPhotos.length > 0 ? (
-        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900 border border-slate-700 mb-4">
-          <img
-            src={displayPhotos[0]}
-            alt={recipientName || 'Recipient'}
-            className="w-full h-full object-cover"
-          />
-          {displayPhotos.length > 1 && (
-            <div className="absolute bottom-2 right-2 bg-black/80 px-2 py-0.5 rounded text-[10px] font-bold text-white">
-              +{displayPhotos.length - 1} more
-            </div>
-          )}
-        </div>
-      ) : (
-        <div className="py-2 flex flex-col items-center justify-center">
-          <svg viewBox="0 0 200 200" className="w-24 h-24 drop-shadow-[0_10px_20px_rgba(37,99,235,0.3)]">
-            <rect x="70" y="58" width="6" height="28" rx="2" fill="#38bdf8" />
-            <ellipse cx="73" cy="52" rx="4" ry="7" fill="#facc15" />
-            <rect x="97" y="50" width="6" height="36" rx="2" fill="#60a5fa" />
-            <ellipse cx="100" cy="43" rx="4.5" ry="8" fill="#facc15" />
-            <rect x="124" y="58" width="6" height="28" rx="2" fill="#38bdf8" />
-            <ellipse cx="127" cy="52" rx="4" ry="7" fill="#facc15" />
-            <rect x="50" y="86" width="100" height="28" rx="6" fill="#bfdbfe" />
-            <rect x="46" y="112" width="108" height="10" fill="#2563eb" />
-            <rect x="44" y="122" width="112" height="36" rx="8" fill="#fed7aa" />
-            <ellipse cx="100" cy="162" rx="68" ry="8" fill="#cbd5e1" opacity="0.9" />
-          </svg>
-          <span className="text-[10px] text-slate-400 font-medium">
-            (No photo uploaded • Showing animated cake)
-          </span>
-        </div>
-      )}
+      {/* Cake Display */}
+      <div className="py-2 flex flex-col items-center justify-center">
+        <img
+          src="/cake-custom.png"
+          alt="Birthday Cake"
+          className="w-28 h-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
+        />
+      </div>
 
       {/* Subtitle / Heading */}
       <p className="text-xs font-bold text-blue-300 mb-0.5">

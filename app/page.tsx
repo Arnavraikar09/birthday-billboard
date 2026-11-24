@@ -27,10 +27,6 @@ export default async function HomePage() {
 
   let todayDedication = null;
   if (todayDedicationRaw) {
-    let photos: string[] = [];
-    try {
-      photos = JSON.parse(todayDedicationRaw.photos);
-    } catch {}
     todayDedication = {
       id: todayDedicationRaw.id,
       slug: todayDedicationRaw.slug,
@@ -41,7 +37,6 @@ export default async function HomePage() {
       message: todayDedicationRaw.message,
       senderName: todayDedicationRaw.senderName,
       isAnonymous: todayDedicationRaw.isAnonymous,
-      photos,
     };
   }
 

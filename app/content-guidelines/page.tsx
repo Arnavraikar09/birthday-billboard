@@ -29,7 +29,6 @@ export default function ContentGuidelinesPage() {
             <li>Funny (consensual) memories and comical friend stories.</li>
             <li>Playful roasts about sleep habits, food obsessions, replying late, or aging.</li>
             <li>Warm, genuine birthday wishes, appreciation, and heartfelt messages.</li>
-            <li>Group photos, casual selfies, and fun candid pictures.</li>
           </ul>
         </div>
 

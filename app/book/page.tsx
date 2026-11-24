@@ -5,8 +5,6 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Calendar,
   Sparkles,
-  Upload,
-  X,
   AlertCircle,
   CheckCircle,
   Eye,
@@ -17,7 +15,6 @@ import {
   User,
   Type,
   MessageSquare,
-  Image as ImageIcon,
   HelpCircle,
 } from 'lucide-react';
 import { HEADING_TEMPLATES } from '@/lib/templates';
@@ -41,11 +38,9 @@ function BookForm() {
   const [message, setMessage] = useState('');
   const [senderName, setSenderName] = useState('');
   const [isAnonymous, setIsAnonymous] = useState(false);
-  const [photos, setPhotos] = useState<string[]>([]);
 
   // UI state
   const [isCustomTemplate, setIsCustomTemplate] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'form' | 'preview'>('form');
@@ -93,48 +88,6 @@ function BookForm() {
     setIsCustomTemplate(val.includes('Custom') || val.includes('Write your own'));
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    if (photos.length + files.length > 4) {
-      setError('You can upload a maximum of 4 photos.');
-      return;
-    }
-
-    setUploading(true);
-    setError('');
-
-    try {
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const formData = new FormData();
-        formData.append('file', file);
-
-        const res = await fetch('/api/upload', {
-          method: 'POST',
-          body: formData,
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Failed to upload image');
-        }
-
-        setPhotos((prev) => [...prev, data.url]);
-      }
-    } catch (err: any) {
-      setError(err.message || 'Error uploading photo');
-    } finally {
-      setUploading(false);
-      e.target.value = '';
-    }
-  };
-
-  const removePhoto = (index: number) => {
-    setPhotos((prev) => prev.filter((_, i) => i !== index));
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -178,7 +131,7 @@ function BookForm() {
           message,
           senderName,
           isAnonymous,
-          photos,
+          photos: [],
         }),
       });
 
@@ -364,67 +317,10 @@ function BookForm() {
               />
             </div>
 
-            {/* Step 5: Optional Real Photo (NO STOCK / AI IMAGES) */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
-                  <ImageIcon className="w-3.5 h-3.5 text-blue-400" />
-                  <span>5. Photos</span>
-                  <span className="text-slate-400 text-[10px] uppercase font-bold">(Optional)</span>
-                </label>
-                <span className="text-[11px] text-slate-400">Up to 4 images</span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                Upload real photos of your friend or leave blank to display our animated 3D birthday cake graphic.
-              </p>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-                {photos.map((url, idx) => (
-                  <div
-                    key={idx}
-                    className="relative aspect-square rounded-xl overflow-hidden border border-slate-700 bg-slate-900"
-                  >
-                    <img src={url} alt={`Upload ${idx + 1}`} className="w-full h-full object-cover" />
-                    <button
-                      type="button"
-                      onClick={() => removePhoto(idx)}
-                      className="absolute top-1.5 right-1.5 p-1 bg-black/80 hover:bg-rose-600 rounded-lg text-white transition-colors"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                ))}
-
-                {photos.length < 4 && (
-                  <label className="relative aspect-square rounded-xl border-2 border-dashed border-slate-700 hover:border-blue-400 bg-[#060b1a] flex flex-col items-center justify-center cursor-pointer transition-colors p-3 text-center group">
-                    {uploading ? (
-                      <Loader2 className="w-5 h-5 text-blue-400 animate-spin" />
-                    ) : (
-                      <>
-                        <Upload className="w-5 h-5 text-slate-400 group-hover:text-blue-400 mb-1 transition-colors" />
-                        <span className="text-[11px] font-bold text-slate-300">
-                          Add Photo
-                        </span>
-                        <span className="text-[9px] text-slate-500">Optional</span>
-                      </>
-                    )}
-                    <input
-                      type="file"
-                      accept="image/*"
-                      multiple
-                      disabled={uploading}
-                      onChange={handleFileUpload}
-                      className="hidden"
-                    />
-                  </label>
-                )}
-              </div>
-            </div>
-
-            {/* Step 6: Wished By */}
+            {/* Step 5: Wished By */}
             <div className="space-y-3 pt-1">
               <label className="text-xs font-black uppercase tracking-wider text-slate-200 block">
-                6. Wished By / Sender Credit
+                5. Wished By / Sender Credit
               </label>
 
               <div className="flex items-center gap-2 mb-2">
@@ -514,7 +410,6 @@ function BookForm() {
             message={message}
             senderName={senderName}
             isAnonymous={isAnonymous}
-            photos={photos}
             birthdayDate={birthdayDate}
           />
 

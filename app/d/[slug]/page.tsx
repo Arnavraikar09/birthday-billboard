@@ -24,13 +24,6 @@ export default async function DedicationPage({ params }: { params: { slug: strin
     notFound();
   }
 
-  let photos: string[] = [];
-  try {
-    photos = JSON.parse(dedication.photos);
-  } catch {
-    photos = [];
-  }
-
   const displayDate = new Date(dedication.birthdayDate).toLocaleDateString('en-IN', {
     day: 'numeric',
     month: 'long',
@@ -71,28 +64,11 @@ export default async function DedicationPage({ params }: { params: { slug: strin
         {/* Billboard Container */}
         <div className="relative z-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center my-auto">
           
-          {/* Photo / Cake Column */}
+          {/* 3D Animated Birthday Cake Column */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center text-center">
-            {photos.length > 0 ? (
-              <div className="relative w-64 sm:w-80 aspect-[4/5] bg-white p-3.5 pb-8 rounded-3xl shadow-2xl rotate-[-2deg] border border-white/20">
-                <div className="w-full h-[82%] rounded-2xl overflow-hidden bg-gray-900 border border-gray-200">
-                  <img
-                    src={photos[0]}
-                    alt={dedication.recipientName}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="mt-3 text-center">
-                  <span className="text-xs font-semibold text-gray-900 tracking-wider uppercase font-display">
-                    Happy Birthday {dedication.recipientName}!
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="flex flex-col items-center">
-                <BirthdayCakeGraphic />
-              </div>
-            )}
+            <div className="flex flex-col items-center">
+              <BirthdayCakeGraphic />
+            </div>
           </div>
 
           {/* Copy Column */}
