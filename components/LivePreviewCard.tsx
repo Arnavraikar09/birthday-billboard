@@ -50,13 +50,13 @@ export default function LivePreviewCard({
         </span>
       </div>
 
-      {/* Cake Display */}
+      {/* Cake Display (Stable, no movement) */}
       <div className="py-2 flex flex-col items-center justify-center relative z-10">
         <img
           src="/cake-custom.png"
           alt="Birthday Cake"
           loading="eager"
-          className="w-28 h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)] animate-bob"
+          className="w-28 h-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)]"
         />
       </div>
 

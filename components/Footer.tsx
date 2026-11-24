@@ -18,7 +18,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-xs text-slate-400 leading-relaxed">
-              1 Date = 1 Exclusive Billboard. The public screen dedicated to celebrating your best friends with affectionate banter and sweet memories.
+              The public screen dedicated to celebrating your best friends with affectionate banter and sweet memories.
             </p>
             <div className="flex items-center gap-2 text-[11px] text-emerald-400 font-semibold">
               <ShieldCheck className="w-4 h-4" />

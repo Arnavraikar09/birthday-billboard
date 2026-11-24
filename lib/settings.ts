@@ -36,7 +36,7 @@ const DEFAULT_SETTINGS: SiteSettingsMap = {
   max_message_length: 600,
   archive_enabled: false,
   auto_publish_on_date: true,
-  announcement_banner: "🎉 Today's Billboard is live! 1 Date = 1 Beta Only. Book a screen for ₹75.",
+  announcement_banner: "🎉 Today's Billboard is live! Book a screen for ₹75.",
   announcement_banner_enabled: true,
 };
 

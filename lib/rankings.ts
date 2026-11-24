@@ -32,7 +32,7 @@ export async function expireOverdueReservations(date?: string): Promise<number> 
 }
 
 /**
- * 1 Date = 1 Beta Only.
+ * Single day dedication takeover.
  * Assigns rank 1 to the single verified/active booking of that date.
  */
 export async function recalculateRankingsForDate(birthdayDate: string): Promise<void> {

@@ -53,7 +53,7 @@ export const DEFAULT_PRICE_INR = 75;
 export const DEFAULT_CTA_BUTTON_TEXT = 'Put Your Beta';
 
 // 11. VALUE PROPOSITION TAGS (Shown under the CTA button)
-export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
+export const DEFAULT_TAG_EXCLUSIVE = 'Dedicated Screen';
 export const DEFAULT_TAG_PAYMENT = 'Direct UPI';
 export const DEFAULT_TAG_SHARE = 'Permanent Link';
 

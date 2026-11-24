@@ -50,7 +50,7 @@ function BookForm({
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'form' | 'preview'>('form');
 
-  // Slot availability state (1 Date = 1 Beta Only) - pre-initialized so UI renders on frame 0
+  // Slot availability state - pre-initialized so UI renders on frame 0
   const [slotInfo, setSlotInfo] = useState<{
     remainingSlots: number;
     maxSlots: number;
@@ -177,7 +177,7 @@ function BookForm({
         <div className="max-w-2xl mb-8 sm:mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-200 border border-purple-500/30">
             <Sparkles className="w-3.5 h-3.5 text-[#c4b5ef]" />
-            1 Date = 1 Exclusive Beta • ₹75
+            Birthday Billboard Dedication • ₹75
           </div>
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
             Dedicate the Birthday Billboard
@@ -437,7 +437,7 @@ function BookForm({
             <div className="bg-[#0a051d]/75 backdrop-blur-xl rounded-2xl p-4 border border-purple-500/25 text-xs text-slate-300 space-y-1.5 shadow-xl">
               <p className="font-bold text-white flex items-center gap-1.5">
                 <Lock className="w-4 h-4 text-[#c4b5ef]" />
-                1 Date = 1 Beta Only:
+                Dedicated Screen Takeover:
               </p>
               <p className="leading-relaxed text-[11px] text-slate-400">
                 When your payment is verified, your Beta takes over the entire homepage billboard for that full calendar day.
