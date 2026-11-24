@@ -41,7 +41,7 @@ export default async function HomePage() {
   }
 
   return (
-    <div className="relative text-white min-h-screen">
+    <div className="relative text-white min-h-screen w-full max-w-full overflow-x-hidden">
       {/* Hardware-accelerated fixed background: stays pinned on GPU with 0 scroll repaints */}
       <div
         aria-hidden="true"
@@ -54,11 +54,11 @@ export default async function HomePage() {
       <BillboardHero dedication={todayDedication} priceInr={75} />
 
       {/* 2. CONTENT BELOW AFTER SCROLLING */}
-      <div id="explore-more" className="relative z-20 space-y-16 sm:space-y-24 pt-16 sm:pt-20 pb-20 sm:pb-28">
+      <div id="explore-more" className="relative z-20 space-y-16 sm:space-y-24 pt-16 sm:pt-20 pb-20 sm:pb-28 overflow-hidden max-w-full">
         {/* Soft atmospheric lilac glow pool for the lower scrollable section */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 w-[550px] sm:w-[700px] h-[350px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#c4b5ef]/20 via-[#7c54d5]/15 to-transparent blur-[120px] transform-gpu -z-10"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-10 w-[280px] sm:w-[500px] lg:w-[700px] h-[350px] sm:h-[450px] rounded-full bg-gradient-to-br from-[#c4b5ef]/20 via-[#7c54d5]/15 to-transparent blur-[120px] transform-gpu -z-10"
         />
 
         {/* BOTTOM CALL TO ACTION */}
@@ -81,7 +81,7 @@ export default async function HomePage() {
               <Link
                 href="/book"
                 prefetch={true}
-                className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-8 sm:px-12 py-3.5 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto min-h-[52px] px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap"
               >
                 <Calendar className="w-5 h-5 text-gray-950 shrink-0" />
                 <span className="tracking-wide text-gray-950 whitespace-nowrap">Put Your Beta — ₹75</span>

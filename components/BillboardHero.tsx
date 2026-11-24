@@ -101,7 +101,7 @@ export default function BillboardHero({
   const slug = dedication?.slug || 'today';
 
   return (
-    <section className="relative min-h-screen flex flex-col justify-between bg-transparent overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none">
+    <section className="relative min-h-screen flex flex-col justify-between bg-transparent overflow-hidden text-white px-4 sm:px-8 lg:px-14 pt-8 pb-6 select-none w-full max-w-full">
       <style
         dangerouslySetInnerHTML={{
           __html: `
@@ -121,13 +121,13 @@ export default function BillboardHero({
       {/* 1. SEAMLESS AMBIENT SPOTLIGHT GLOW (Behind Cake) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[10%] sm:left-[16%] top-[18%] w-[420px] sm:w-[540px] h-[420px] sm:h-[540px] rounded-full stage-glow-spot blur-[80px] sm:blur-[115px] transform-gpu -z-10"
+        className="pointer-events-none absolute left-[8%] sm:left-[16%] top-[18%] w-[260px] sm:w-[420px] lg:w-[540px] h-[260px] sm:h-[420px] lg:h-[540px] rounded-full stage-glow-spot blur-[60px] sm:blur-[115px] transform-gpu -z-10"
       />
 
       {/* 2. LUMINOUS LIGHT POOL (Lower Right) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[4%] sm:right-[10%] bottom-[8%] w-[360px] sm:w-[500px] h-[360px] sm:h-[480px] rounded-full bg-gradient-to-br from-[#c4b5ef]/35 via-[#9b82e3]/20 to-transparent blur-[85px] sm:blur-[120px] transform-gpu -z-10"
+        className="pointer-events-none absolute right-[2%] sm:right-[10%] bottom-[8%] w-[240px] sm:w-[360px] lg:w-[500px] h-[240px] sm:h-[360px] lg:h-[480px] rounded-full bg-gradient-to-br from-[#c4b5ef]/35 via-[#9b82e3]/20 to-transparent blur-[60px] sm:blur-[120px] transform-gpu -z-10"
       />
 
       {/* 3. VIGNETTE OVERLAY (Fades smoothly toward the bottom so scrolling flows seamlessly) */}
@@ -155,7 +155,7 @@ export default function BillboardHero({
           {/* Headline */}
           <p
             style={{ fontFamily: `'${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE}` }}
-            className="font-cabinet text-[clamp(2.1rem,7.2vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] headline-lodu-gradient"
+            className="font-cabinet text-[clamp(1.9rem,6.8vw,3.4rem)] lg:text-[clamp(2.8rem,4.8vw,5rem)] font-extrabold leading-[1.05] tracking-tight uppercase drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] headline-lodu-gradient break-words max-w-full"
           >
             {headline}
           </p>
@@ -163,7 +163,7 @@ export default function BillboardHero({
           {/* Recipient Name */}
           <p
             style={{ fontFamily: `'${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE}` }}
-            className="font-cabinet text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase"
+            className="font-cabinet text-[clamp(2.5rem,11.5vw,4.5rem)] sm:text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase break-words max-w-full"
           >
             {recipientName}
           </p>
@@ -183,17 +183,17 @@ export default function BillboardHero({
             style={{ fontFamily: FONT_UI_AND_BUTTONS }}
             className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 -mt-3.5 sm:-mt-1.5"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
-              <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef]" />
-              WISHED BY {senderText}
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70 whitespace-nowrap min-h-[36px]">
+              <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef] shrink-0" />
+              <span className="whitespace-nowrap">WISHED BY {senderText}</span>
             </span>
 
             <button
               onClick={() => setShareOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] hover:bg-white/10 px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium text-white/70 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] hover:bg-white/10 px-4 py-2 text-[10px] sm:text-[11px] font-medium text-white/70 hover:text-white transition-colors whitespace-nowrap cursor-pointer min-h-[36px]"
             >
-              <Share2 className="w-3.5 h-3.5 text-[#c4b5ef]" />
-              <span>Share Billboard</span>
+              <Share2 className="w-3.5 h-3.5 text-[#c4b5ef] shrink-0" />
+              <span className="whitespace-nowrap">Share Billboard</span>
             </button>
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function BillboardHero({
         <Link
           href="/book"
           prefetch={true}
-          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-8 sm:px-12 py-3.5 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap -translate-y-2.5 sm:translate-y-0"
+          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full max-w-xs sm:w-auto px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-base sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap -translate-y-2.5 sm:translate-y-0 min-h-[52px]"
         >
           <span className="tracking-wide text-gray-950 whitespace-nowrap">{DEFAULT_CTA_BUTTON_TEXT}</span>
           <ArrowRight className="w-5 h-5 shrink-0 text-gray-950 group-hover:translate-x-1.5 transition-transform" />

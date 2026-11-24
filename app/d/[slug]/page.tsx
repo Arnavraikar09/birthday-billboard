@@ -40,7 +40,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
     'the biggest beta';
 
   return (
-    <div className="min-h-screen text-white relative">
+    <div className="min-h-screen text-white relative w-full max-w-full overflow-x-hidden">
       {/* Hardware-accelerated fixed background */}
       <div
         aria-hidden="true"
@@ -141,7 +141,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
             <Link
               href="/book"
               prefetch={true}
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 bg-white hover:bg-slate-100 text-gray-950 font-black rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-[0_10px_25px_rgba(0,0,0,0.7),0_0_25px_rgba(255,255,255,0.25)] border border-white transition-all whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 sm:px-9 py-4 bg-white hover:bg-slate-100 text-gray-950 font-black rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-[0_10px_25px_rgba(0,0,0,0.7),0_0_25px_rgba(255,255,255,0.25)] border border-white transition-all whitespace-nowrap min-h-[50px]"
             >
               <Calendar className="w-4 h-4 text-gray-950 shrink-0" />
               <span className="whitespace-nowrap">Book a Billboard Date (₹75)</span>

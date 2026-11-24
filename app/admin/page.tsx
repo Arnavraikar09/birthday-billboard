@@ -283,7 +283,16 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="relative text-white min-h-screen py-8">
+      {/* Hardware-accelerated fixed background */}
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none -z-10 billboard-stage-bg transform-gpu"
+      >
+        <div className="absolute inset-0 grain-overlay" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       {/* Top Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-800">
         <div className="flex items-center gap-3">
@@ -975,6 +984,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
