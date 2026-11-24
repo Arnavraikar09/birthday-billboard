@@ -117,7 +117,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
               <span aria-hidden="true" className="ml-0.5 text-white/25">”</span>
             </blockquote>
 
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 -mt-3.5 sm:-mt-1.5">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
                 <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef]" />
                 WISHED BY {senderText}
@@ -125,7 +125,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
             </div>
 
             {/* Social Share & Report Toolbar */}
-            <div className="pt-2 max-w-xl">
+            <div className="pt-1 max-w-xl">
               <ShareModalClientWrapper
                 bookingId={dedication.id}
                 recipientName={dedication.recipientName}
@@ -159,11 +159,11 @@ export default async function DedicationPage({ params }: { params: { slug: strin
           <div className="pt-2">
             <Link
               href="/book"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-[#5345ed] hover:bg-[#4536df] text-white font-black rounded-2xl text-sm shadow-[0_0_25px_rgba(83,69,237,0.55)] border border-[#9388ff]/40 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 bg-white hover:bg-slate-100 text-gray-950 font-black rounded-xl sm:rounded-2xl text-xs sm:text-sm shadow-[0_10px_25px_rgba(0,0,0,0.7),0_0_25px_rgba(255,255,255,0.25)] border border-white transition-all whitespace-nowrap"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Book a Billboard Date (₹75)</span>
-              <ArrowRight className="w-4 h-4" />
+              <Calendar className="w-4 h-4 text-gray-950 shrink-0" />
+              <span className="whitespace-nowrap">Book a Billboard Date (₹75)</span>
+              <ArrowRight className="w-4 h-4 text-gray-950 shrink-0" />
             </Link>
           </div>
         </div>

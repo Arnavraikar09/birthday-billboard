@@ -173,11 +173,11 @@ export default async function HomePage() {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/book"
-                className="w-full sm:w-auto px-10 py-5 bg-[#5345ed] hover:bg-[#4536df] active:bg-[#3b2ec9] text-white font-black text-lg rounded-2xl shadow-[0_0_35px_rgba(83,69,237,0.65)] hover:shadow-[0_0_55px_rgba(83,69,237,0.85)] transition-all flex items-center justify-center gap-3 border border-[#9388ff]/40"
+                className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-8 sm:px-12 py-3.5 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap"
               >
-                <Calendar className="w-6 h-6" />
-                <span>BOOK THIS BILLBOARD FOR YOUR BETA — ₹75</span>
-                <ArrowRight className="w-5 h-5" />
+                <Calendar className="w-5 h-5 text-gray-950 shrink-0" />
+                <span className="tracking-wide text-gray-950 whitespace-nowrap">Put Your Beta — ₹75</span>
+                <ArrowRight className="w-5 h-5 text-gray-950 shrink-0 group-hover:translate-x-1.5 transition-transform" />
               </Link>
             </div>
 

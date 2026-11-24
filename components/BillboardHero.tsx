@@ -49,8 +49,8 @@ export const DEFAULT_WISHED_BY = 'Vijay';
 // 9. BILLBOARD PRICE (In INR)
 export const DEFAULT_PRICE_INR = 75;
 
-// 10. MAIN CTA BUTTON TEXT (The big solid blue booking button at the bottom)
-export const DEFAULT_CTA_BUTTON_TEXT = 'BOOK THIS BILLBOARD FOR YOUR BETA';
+// 10. MAIN CTA BUTTON TEXT (The big booking button at the bottom)
+export const DEFAULT_CTA_BUTTON_TEXT = 'Put Your Beta';
 
 // 11. VALUE PROPOSITION TAGS (Shown under the CTA button)
 export const DEFAULT_TAG_EXCLUSIVE = '1 Date = 1 Beta Only';
@@ -208,7 +208,7 @@ export default function BillboardHero({
           {/* Wished By Badge & Share */}
           <div
             style={{ fontFamily: FONT_UI_AND_BUTTONS }}
-            className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5"
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 -mt-3.5 sm:-mt-1.5"
           >
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
               <PartyPopper className="w-3.5 h-3.5 text-[#c4b5ef]" />
@@ -229,28 +229,16 @@ export default function BillboardHero({
       {/* 5. FOOTER OF THE BILLBOARD SCREEN */}
       <div
         style={{ fontFamily: FONT_UI_AND_BUTTONS }}
-        className="relative z-20 w-full flex flex-col items-center justify-center pt-6 pb-2 space-y-3"
+        className="relative z-20 w-full flex flex-col items-center justify-center pt-2 sm:pt-6 pb-2 space-y-2.5 sm:space-y-3 -mt-3 sm:mt-0"
       >
-        {/* Violet-Bluish Solid Booking Button */}
+        {/* Crisp White Booking Button with Black Text */}
         <Link
           href="/book"
-          className="w-full sm:w-auto px-10 sm:px-14 py-4 sm:py-5 bg-[#5345ed] hover:bg-[#4536df] active:bg-[#3b2ec9] text-white font-black text-base sm:text-xl rounded-2xl shadow-[0_0_35px_rgba(83,69,237,0.65)] hover:shadow-[0_0_55px_rgba(83,69,237,0.85)] transition-all flex items-center justify-center gap-3 border border-[#9388ff]/40"
+          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 px-8 sm:px-12 py-3.5 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap -translate-y-2.5 sm:translate-y-0"
         >
-          <span>{DEFAULT_CTA_BUTTON_TEXT}</span>
-          <ArrowRight className="w-6 h-6 shrink-0" />
+          <span className="tracking-wide text-gray-950 whitespace-nowrap">{DEFAULT_CTA_BUTTON_TEXT}</span>
+          <ArrowRight className="w-5 h-5 shrink-0 text-gray-950 group-hover:translate-x-1.5 transition-transform" />
         </Link>
-
-        {/* Value Props & Subtle Book This Screen Indicator */}
-        <div className="flex items-center gap-3 text-xs text-white/50 font-semibold">
-          <span className="flex items-center gap-1 text-emerald-400">
-            <Lock className="w-3.5 h-3.5" />
-            {DEFAULT_TAG_EXCLUSIVE}
-          </span>
-          <span>•</span>
-          <span>{DEFAULT_TAG_PAYMENT}</span>
-          <span>•</span>
-          <span>{DEFAULT_TAG_SHARE}</span>
-        </div>
 
         <a
           href="#explore-more"
