@@ -88,7 +88,7 @@ export default async function DedicationPage({ params }: { params: { slug: strin
               </p>
             </div>
 
-            <p className="font-cabinet text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase">
+            <p className="font-cabinet text-[clamp(2.625rem,12.075vw,4.725rem)] sm:text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase break-words max-w-full">
               {dedication.recipientName}
             </p>
 

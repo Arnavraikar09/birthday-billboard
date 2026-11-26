@@ -163,7 +163,7 @@ export default function BillboardHero({
           {/* Recipient Name */}
           <p
             style={{ fontFamily: `'${FONT_MAIN_HEADLINE_AND_NAME}', ${FONT_BODY_AND_MESSAGE}` }}
-            className="font-cabinet text-[clamp(2.5rem,11.5vw,4.5rem)] sm:text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase break-words max-w-full"
+            className="font-cabinet text-[clamp(2.625rem,12.075vw,4.725rem)] sm:text-[clamp(3.4rem,13vw,5.6rem)] lg:text-[clamp(4.8rem,8.8vw,9.5rem)] font-black leading-[0.98] tracking-tight name-lodu-gradient py-1 uppercase break-words max-w-full"
           >
             {recipientName}
           </p>
@@ -208,7 +208,7 @@ export default function BillboardHero({
         <Link
           href="/book"
           prefetch={true}
-          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full max-w-xs sm:w-auto px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-base sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap min-h-[52px]"
+          className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full max-w-xs sm:w-auto px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-base sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap min-h-[52px] -translate-y-[5vh] sm:translate-y-0"
         >
           <span className="tracking-wide text-gray-950 whitespace-nowrap">{DEFAULT_CTA_BUTTON_TEXT}</span>
           <ArrowRight className="w-5 h-5 shrink-0 text-gray-950 group-hover:translate-x-1.5 transition-transform" />
