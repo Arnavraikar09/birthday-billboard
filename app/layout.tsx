@@ -15,6 +15,15 @@ export const metadata: Metadata = {
   title: 'Happy Birthday Beta - The Digital Birthday Billboard',
   description:
     'Dedicate the entire website screen for your beta on their birthday with custom titles, quotes, and wishes.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: [
+      { url: '/apple-icon.png', sizes: '512x512' },
+    ],
+  },
 };
 
 export default function RootLayout({
