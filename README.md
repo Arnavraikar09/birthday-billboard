@@ -15,7 +15,7 @@ A complete, production-ready birthday dedication web platform built with **₹0 
   - Multi-photo upload (up to 4 images with preview and remove controls).
   - Anonymous dedication toggle ("A Secret Admirer").
 - **Live Preview:** Side-by-side (desktop) and tabbed (mobile) live billboard preview that updates in real time as the user types.
-- **Pay:** Direct bank-to-bank UPI payment without payment gateway intermediaries:
+- **Pay:** Direct UPI payment without payment gateway intermediaries:
   - Generates dynamic scannable QR code (`upi://pay`).
   - Mobile "Tap to Pay via UPI App" intent launcher (Google Pay, PhonePe, Paytm, BHIM).
   - 5-minute slot reservation countdown hold with real-time expiry.
@@ -62,7 +62,7 @@ A complete, production-ready birthday dedication web platform built with **₹0 
 | **Styling** | **Tailwind CSS + Lucide Icons + Canvas Confetti** | Mobile-first responsive UI with zero external UI subscription fees. |
 | **Database** | **SQLite with Prisma ORM** (swappable to PostgreSQL) | Zero setup fee, runs out of the box locally or with persistent volume; easily switch to Neon/Supabase free-tier PostgreSQL via `DATABASE_URL`. |
 | **Authentication** | **HTTP-Only JWT Cookie + Bcrypt** | No third-party SaaS limits (Clerk/Auth0 paywalls avoided). |
-| **Payment Flow** | **Dynamic UPI QR (`upi://pay`)** | 0% gateway fees, 100% direct bank-to-bank settlement. |
+| **Payment Flow** | **Dynamic UPI QR (`upi://pay`)** | Direct UPI settlement. |
 
 ---
 
