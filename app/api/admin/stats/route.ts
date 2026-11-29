@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
+import { getTodayIST } from '@/lib/date-utils';
+import { cleanupExpiredReservations } from '@/lib/booking-service';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,62 +13,56 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const today = new Date().toISOString().split('T')[0];
+    // Clean up overdue 10-minute holds
+    await cleanupExpiredReservations();
 
-    // Total bookings count
-    const totalBookings = await prisma.booking.count();
+    const todayIST = getTodayIST();
 
-    // Pending payment review
-    const pendingPaymentReview = await prisma.booking.count({
-      where: {
-        paymentStatus: 'SUBMITTED',
-        status: 'PENDING_APPROVAL',
-      },
-    });
+    const [
+      totalBookings,
+      pendingPaymentCount,
+      pendingVerificationCount,
+      confirmedCount,
+      publishedCount,
+      cancelledCount,
+      expiredCount,
+      verifiedBookings,
+      todayDedication,
+    ] = await Promise.all([
+      prisma.booking.count(),
+      prisma.booking.count({ where: { status: 'PENDING_PAYMENT' } }),
+      prisma.booking.count({ where: { status: 'PENDING_VERIFICATION' } }),
+      prisma.booking.count({ where: { status: 'CONFIRMED' } }),
+      prisma.booking.count({ where: { status: 'PUBLISHED' } }),
+      prisma.booking.count({ where: { status: 'CANCELLED' } }),
+      prisma.booking.count({ where: { status: 'EXPIRED' } }),
+      prisma.booking.findMany({
+        where: { paymentStatus: 'VERIFIED' },
+        select: { amount: true },
+      }),
+      prisma.booking.findFirst({
+        where: {
+          birthdayDate: todayIST,
+          status: { in: ['CONFIRMED', 'PUBLISHED'] },
+        },
+      }),
+    ]);
 
-    // Pending content approval
-    const pendingContentApproval = await prisma.booking.count({
-      where: {
-        approvalStatus: 'PENDING',
-        status: { in: ['PENDING_APPROVAL', 'PENDING_PAYMENT'] },
-      },
-    });
-
-    // Approved & live
-    const approvedCount = await prisma.booking.count({
-      where: { status: 'APPROVED' },
-    });
-
-    // Verified revenue
-    const paidBookings = await prisma.booking.findMany({
-      where: { paymentStatus: 'VERIFIED' },
-      select: { amount: true },
-    });
-    const totalRevenue = paidBookings.reduce((sum, b) => sum + b.amount, 0);
-
-    // Today's billboard slots
-    const todaySlots = await prisma.booking.findMany({
-      where: {
-        birthdayDate: today,
-        status: { in: ['APPROVED', 'PENDING_APPROVAL', 'PENDING_PAYMENT'] },
-      },
-      orderBy: { ranking: 'asc' },
-    });
-
-    // Pending reports
-    const pendingReportsCount = await prisma.report.count({
-      where: { status: 'PENDING' },
-    });
+    const totalRevenue = verifiedBookings.reduce((acc, b) => acc + (b.amount || 75), 0);
 
     return NextResponse.json({
-      totalBookings,
-      totalRevenue,
-      pendingPaymentReview,
-      pendingContentApproval,
-      approvedCount,
-      todaySlotsCount: todaySlots.length,
-      todaySlots,
-      pendingReportsCount,
+      stats: {
+        totalBookings,
+        pendingPaymentCount,
+        pendingVerificationCount,
+        confirmedCount,
+        publishedCount,
+        cancelledOrExpiredCount: cancelledCount + expiredCount,
+        cancelledCount,
+        expiredCount,
+        totalRevenue,
+      },
+      todayDedication,
     });
   } catch (error: any) {
     console.error('Stats error:', error);

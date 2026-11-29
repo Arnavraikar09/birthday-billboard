@@ -1,24 +1,23 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   Calendar,
   Sparkles,
   AlertCircle,
-  CheckCircle,
   Eye,
   ArrowRight,
-  ShieldCheck,
   Loader2,
-  Lock,
   User,
   Type,
   MessageSquare,
-  HelpCircle,
+  Mail,
+  ShieldCheck,
 } from 'lucide-react';
 import { HEADING_TEMPLATES } from '@/lib/templates';
 import LivePreviewCard from '@/components/LivePreviewCard';
+import DateAvailabilityPicker from '@/components/DateAvailabilityPicker';
 
 function BookForm({
   initialDate,
@@ -31,9 +30,8 @@ function BookForm({
 
   // Form State
   const [recipientName, setRecipientName] = useState('');
-  const [birthdayDate, setBirthdayDate] = useState(
-    initialDate || new Date().toISOString().split('T')[0]
-  );
+  const [birthdayDate, setBirthdayDate] = useState(initialDate || '');
+  const [customerEmail, setCustomerEmail] = useState('');
   const [headingTemplate, setHeadingTemplate] = useState(
     initialTemplate
       ? HEADING_TEMPLATES.find((t) => t.id === initialTemplate)?.label || HEADING_TEMPLATES[0].label
@@ -50,49 +48,6 @@ function BookForm({
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'form' | 'preview'>('form');
 
-  // Slot availability state - pre-initialized so UI renders on frame 0
-  const [slotInfo, setSlotInfo] = useState<{
-    remainingSlots: number;
-    maxSlots: number;
-    isSoldOut: boolean;
-    priceInr: number;
-  }>({
-    remainingSlots: 1,
-    maxSlots: 1,
-    isSoldOut: false,
-    priceInr: 75,
-  });
-  const [checkingDate, setCheckingDate] = useState(false);
-
-  useEffect(() => {
-    if (!birthdayDate) return;
-
-    let isMounted = true;
-    setCheckingDate(true);
-
-    fetch(`/api/bookings?date=${birthdayDate}`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (isMounted) {
-          setSlotInfo({
-            remainingSlots: data.remainingSlots ?? 1,
-            maxSlots: 1,
-            isSoldOut: Boolean(data.isSoldOut),
-            priceInr: 75,
-          });
-          setCheckingDate(false);
-        }
-      })
-      .catch((err) => {
-        console.error('Error checking date:', err);
-        if (isMounted) setCheckingDate(false);
-      });
-
-    return () => {
-      isMounted = false;
-    };
-  }, [birthdayDate]);
-
   const handleTemplateChange = (val: string) => {
     setHeadingTemplate(val);
     setIsCustomTemplate(val.includes('Custom') || val.includes('Write your own'));
@@ -102,28 +57,38 @@ function BookForm({
     e.preventDefault();
     setError('');
 
-    if (!recipientName.trim()) {
-      setError('Please enter your beta’s name.');
-      return;
-    }
-
     if (!birthdayDate) {
-      setError('Please select a birthday date.');
+      setError('Please select a birthday date (Tomorrow or the Day After Tomorrow).');
       return;
     }
 
-    if (slotInfo?.isSoldOut) {
-      setError('This date is already taken by another beta! Please pick another date.');
+    if (!recipientName.trim() || recipientName.trim().length < 2) {
+      setError('Please enter your recipient’s name (at least 2 characters).');
       return;
     }
 
-    if (!message.trim() || message.length < 10) {
-      setError('Please write a message with at least 10 characters.');
+    if (recipientName.trim().length > 70) {
+      setError('Recipient’s name cannot exceed 70 characters.');
+      return;
+    }
+
+    if (!customerEmail.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail.trim())) {
+      setError('Please enter a valid email address for booking updates and confirmation.');
+      return;
+    }
+
+    if (!message.trim() || message.trim().length < 10) {
+      setError('Please write a dedication message with at least 10 characters.');
+      return;
+    }
+
+    if (message.trim().length > 400) {
+      setError('Dedication message exceeds the maximum limit of 400 characters.');
       return;
     }
 
     if (!isAnonymous && !senderName.trim()) {
-      setError('Please enter your name, or toggle "Keep my name anonymous".');
+      setError('Please enter your name, or check "Keep my name anonymous".');
       return;
     }
 
@@ -134,26 +99,26 @@ function BookForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          recipientName,
+          recipientName: recipientName.trim(),
           birthdayDate,
+          customerEmail: customerEmail.trim().toLowerCase(),
           headingTemplate: isCustomTemplate ? 'Custom Title' : headingTemplate,
           customHeading: isCustomTemplate ? customHeading : null,
-          message,
-          senderName,
-          isAnonymous,
-          photos: [],
+          message: message.trim(),
+          senderName: isAnonymous ? null : senderName.trim(),
+          isAnonymous: Boolean(isAnonymous),
         }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || 'Failed to create booking');
+        throw new Error(data.error || 'Failed to create reservation.');
       }
 
       router.push(data.redirectUrl);
     } catch (err: any) {
-      setError(err.message || 'Error creating booking');
+      setError(err.message || 'Error creating reservation.');
       setSubmitting(false);
     }
   };
@@ -183,7 +148,7 @@ function BookForm({
             Dedicate the Birthday Billboard
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-            Put your friend on the front page of the internet for their birthday. Only 1 person takes over the entire website on that date.
+            Celebrate your friend with the official billboard takeover. Only 1 person takes over the entire website on that calendar date.
           </p>
         </div>
 
@@ -224,57 +189,26 @@ function BookForm({
                 </div>
               )}
 
-              {/* Step 1: Birthday Date */}
+              {/* Step 1: Date Selection */}
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#c4b5ef]" />
-                    <span>1. Select Birthday Date</span>
-                    <span className="text-[#c4b5ef]">*</span>
-                  </label>
-                  <span className="text-[11px] text-slate-400">Strictly 1 person per date</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="date"
-                    required
-                    value={birthdayDate}
-                    min={new Date().toISOString().split('T')[0]}
-                    onChange={(e) => setBirthdayDate(e.target.value)}
-                    className="bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white focus:outline-none flex-1 transition-colors"
-                  />
-
-                  <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#050212]/90 border border-white/10 text-xs">
-                    {checkingDate ? (
-                      <span className="text-slate-400 flex items-center gap-1.5">
-                        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#c4b5ef]" /> Checking slot...
-                      </span>
-                    ) : slotInfo?.isSoldOut ? (
-                      <span className="text-rose-400 font-bold flex items-center gap-1.5">
-                        <Lock className="w-3.5 h-3.5" /> Booked by Another Beta
-                      </span>
-                    ) : (
-                      <span className="text-emerald-400 font-bold flex items-center gap-1.5">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                        Date is Available!
-                      </span>
-                    )}
-                  </div>
-                </div>
+                <DateAvailabilityPicker
+                  isInlineForm={true}
+                  selectedDate={birthdayDate}
+                  onDateSelected={(d) => setBirthdayDate(d)}
+                />
               </div>
 
               {/* Step 2: Recipient Name */}
               <div className="space-y-2">
                 <label className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
                   <User className="w-3.5 h-3.5 text-[#c4b5ef]" />
-                  <span>2. Beta's Full Name or Nickname</span>
+                  <span>Recipient's Name or Nickname</span>
                   <span className="text-[#c4b5ef]">*</span>
                 </label>
                 <input
                   type="text"
                   required
-                  maxLength={60}
+                  maxLength={70}
                   placeholder="e.g. Rahul Patil"
                   value={recipientName}
                   onChange={(e) => setRecipientName(e.target.value)}
@@ -282,11 +216,31 @@ function BookForm({
                 />
               </div>
 
-              {/* Step 3: Billboard Headline */}
+              {/* Step 3: Customer Email (Required for updates) */}
+              <div className="space-y-2">
+                <label className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-[#c4b5ef]" />
+                  <span>Your Email Address</span>
+                  <span className="text-[#c4b5ef]">*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="name@example.com"
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                  className="w-full bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white focus:outline-none transition-colors placeholder:text-slate-500"
+                />
+                <span className="text-[11px] text-slate-400 block">
+                  Required for booking updates, payment instructions, and verification confirmation.
+                </span>
+              </div>
+
+              {/* Step 4: Billboard Heading */}
               <div className="space-y-2">
                 <label className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
                   <Type className="w-3.5 h-3.5 text-[#c4b5ef]" />
-                  <span>3. Billboard Heading</span>
+                  <span>Billboard Heading</span>
                   <span className="text-[#c4b5ef]">*</span>
                 </label>
                 <select
@@ -315,33 +269,33 @@ function BookForm({
                 )}
               </div>
 
-              {/* Step 4: Birthday Message */}
+              {/* Step 5: Birthday Dedication Message */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-black uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
                     <MessageSquare className="w-3.5 h-3.5 text-[#c4b5ef]" />
-                    <span>4. Personal Message</span>
+                    <span>Dedication Message</span>
                     <span className="text-[#c4b5ef]">*</span>
                   </label>
                   <span className="text-[11px] text-slate-400">
-                    {message.length} / 600 characters
+                    {message.length} / 400 characters
                   </span>
                 </div>
                 <textarea
                   required
                   rows={4}
-                  maxLength={600}
-                  placeholder="Happy Birthday Rahul! Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately."
+                  maxLength={400}
+                  placeholder="Happy Birthday Rahul! Another year older, yet somehow absolutely no wiser. May this year bring you money, health, happiness, and most importantly... a personality. Love you bhai. Unfortunately. 😂"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl p-4 text-sm text-white focus:outline-none resize-none leading-relaxed transition-colors placeholder:text-slate-500 font-helvetica"
                 />
               </div>
 
-              {/* Step 5: Wished By */}
+              {/* Step 6: Sender Credit */}
               <div className="space-y-3 pt-1">
                 <label className="text-xs font-black uppercase tracking-wider text-slate-200 block">
-                  5. Wished By / Sender Credit
+                  Sender Credit
                 </label>
 
                 <div className="flex items-center gap-2 mb-2">
@@ -369,12 +323,12 @@ function BookForm({
                 )}
               </div>
 
-              {/* Pricing Summary & Solid CTA Button */}
+              {/* Pricing & Proceed to Payment Button */}
               <div className="pt-4 border-t border-white/10 space-y-4">
                 <div className="bg-[#050212]/80 rounded-2xl p-4 border border-white/10 flex items-center justify-between">
                   <div>
                     <span className="text-xs text-slate-400 block font-semibold">24-Hour Digital Billboard Takeover</span>
-                    <span className="text-[11px] text-emerald-400 font-bold">100% Exclusive Date Reserved</span>
+                    <span className="text-[11px] text-emerald-400 font-bold">100% Exclusive Single Day Takeover</span>
                   </div>
                   <div className="text-right">
                     <span className="text-2xl sm:text-3xl font-black text-white">
@@ -385,16 +339,14 @@ function BookForm({
 
                 <button
                   type="submit"
-                  disabled={submitting || Boolean(slotInfo?.isSoldOut)}
+                  disabled={submitting}
                   className="w-full py-4 sm:py-4.5 px-4 sm:px-6 bg-white hover:bg-slate-100 active:scale-[0.99] text-gray-950 font-black text-sm sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all flex items-center justify-center gap-2 sm:gap-2.5 disabled:opacity-50 disabled:cursor-not-allowed border border-white cursor-pointer min-h-[54px] whitespace-nowrap"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin text-gray-950 shrink-0" />
-                      <span className="text-gray-950 whitespace-nowrap">Reserving Slot (10m Hold)...</span>
+                      <span className="text-gray-950 whitespace-nowrap">Reserving Date (10m Hold)...</span>
                     </>
-                  ) : slotInfo?.isSoldOut ? (
-                    <span className="whitespace-nowrap">Date Already Taken</span>
                   ) : (
                     <>
                       <span className="text-gray-950 whitespace-nowrap">PROCEED TO PAYMENT — ₹75</span>
@@ -402,8 +354,6 @@ function BookForm({
                     </>
                   )}
                 </button>
-
-        
               </div>
             </form>
           </div>
@@ -430,8 +380,6 @@ function BookForm({
               isAnonymous={isAnonymous}
               birthdayDate={birthdayDate}
             />
-
-            
           </div>
         </div>
       </div>

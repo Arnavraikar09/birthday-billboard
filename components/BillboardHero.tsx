@@ -205,14 +205,13 @@ export default function BillboardHero({
         className="relative z-20 w-full flex flex-col items-center justify-center pt-2 sm:pt-6 pb-2 space-y-2.5 sm:space-y-3 -mt-3 sm:mt-0"
       >
         {/* Crisp White Booking Button with Black Text */}
-        <Link
-          href="/book"
-          prefetch={true}
+        <a
+          href="#select-date"
           className="group inline-flex items-center justify-center gap-2.5 sm:gap-3.5 w-full max-w-xs sm:w-auto px-8 sm:px-12 py-4 sm:py-4.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-gray-950 font-black text-base sm:text-base md:text-lg rounded-2xl shadow-[0_12px_35px_rgba(0,0,0,0.75),0_0_30px_rgba(255,255,255,0.28)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.85),0_0_45px_rgba(255,255,255,0.45)] transition-all border border-white whitespace-nowrap min-h-[52px] -translate-y-[5vh] sm:translate-y-0"
         >
           <span className="tracking-wide text-gray-950 whitespace-nowrap">{DEFAULT_CTA_BUTTON_TEXT}</span>
           <ArrowRight className="w-5 h-5 shrink-0 text-gray-950 group-hover:translate-x-1.5 transition-transform" />
-        </Link>
+        </a>
       </div>
 
       {/* Share Modal */}
@@ -220,7 +219,7 @@ export default function BillboardHero({
         <ShareModal
           isOpen={shareOpen}
           onClose={() => setShareOpen(false)}
-          url={`/d/${slug}`}
+          url="/"
           recipientName={recipientName}
           heading={headline}
         />

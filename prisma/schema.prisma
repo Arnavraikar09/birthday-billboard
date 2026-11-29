@@ -14,23 +14,24 @@ model Booking {
   bookingCode           String    @unique // e.g. BDAY-71024
   slug                  String    @unique // e.g. rahul-sharma-bday-a7c2
   recipientName         String
-  birthdayDate          String    // YYYY-MM-DD
+  birthdayDate          String    // YYYY-MM-DD (IST)
   headingTemplate       String
   customHeading         String?
   message               String
   senderName            String?
   isAnonymous           Boolean   @default(false)
+  customerEmail         String    @default("")
   photos                String    @default("[]") // JSON string of photo paths
-  amount                Int       @default(99)
+  amount                Int       @default(75)
   
-  // Status lifecycle: PENDING_PAYMENT -> PENDING_APPROVAL -> APPROVED -> EXPIRED / REJECTED / CANCELLED
+  // Status lifecycle: PENDING_PAYMENT -> PENDING_VERIFICATION -> CONFIRMED -> PUBLISHED / EXPIRED / CANCELLED
   status                String    @default("PENDING_PAYMENT")
   reservationExpiresAt DateTime
   
-  // Payment tracking
-  paymentStatus         String    @default("UNPAID") // UNPAID, SUBMITTED, VERIFIED, REJECTED
-  paymentUtr            String?   // Unique Transaction Reference
-  paymentScreenshot     String?   // Screenshot file path
+  // Payment tracking: UNPAID, SUBMITTED, VERIFIED, FAILED
+  paymentStatus         String    @default("UNPAID")
+  paymentUtr            String?   // Optional legacy reference
+  paymentScreenshot     String?   // Optional legacy reference
   paymentSubmittedAt    DateTime?
   paymentVerifiedAt     DateTime?
   
@@ -39,9 +40,11 @@ model Booking {
   rejectionReason       String?
   approvedAt            DateTime?
   
-  // Ranking on the billboard for the day (1 = Crown Spotlight, 2-5 = Billboard Cards)
+  // Publication and cancellation tracking
   ranking               Int?
   isPublished           Boolean   @default(false)
+  publishedAt           DateTime?
+  cancelledAt           DateTime?
   
   // Safety & reporting
   isReported            Boolean   @default(false)

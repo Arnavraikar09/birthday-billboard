@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { getAdminSession } from '@/lib/auth';
-import { expireOverdueReservations } from '@/lib/rankings';
+import { cleanupExpiredReservations } from '@/lib/booking-service';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,8 +12,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Auto expire any overdue reservations
-    await expireOverdueReservations();
+    // Auto-expire any overdue 10-minute holds
+    await cleanupExpiredReservations();
 
     const { searchParams } = new URL(req.url);
     const date = searchParams.get('date');
@@ -35,28 +35,18 @@ export async function GET(req: NextRequest) {
       where.OR = [
         { recipientName: { contains: q } },
         { bookingCode: { contains: q } },
-        { paymentUtr: { contains: q } },
+        { customerEmail: { contains: q } },
         { senderName: { contains: q } },
+        { message: { contains: q } },
       ];
     }
 
     const bookings = await prisma.booking.findMany({
       where,
-      orderBy: [{ birthdayDate: 'desc' }, { ranking: 'asc' }, { createdAt: 'desc' }],
-      include: {
-        reports: true,
-      },
+      orderBy: [{ birthdayDate: 'desc' }, { createdAt: 'desc' }],
     });
 
-    const parsed = bookings.map((b) => {
-      let photos: string[] = [];
-      try {
-        photos = JSON.parse(b.photos);
-      } catch {}
-      return { ...b, photos };
-    });
-
-    return NextResponse.json({ bookings: parsed });
+    return NextResponse.json({ bookings });
   } catch (error: any) {
     console.error('Admin bookings fetch error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
