@@ -32,7 +32,7 @@ export default function ContentGuidelinesPage() {
             <ul className="text-xs text-slate-300 space-y-2.5 leading-relaxed list-disc pl-4">
               <li>Lighthearted teasing, inside jokes, and silly nicknames.</li>
               <li>Funny (consensual) memories and comical friend stories.</li>
-              <li>Playful roasts about sleep habits, food obsessions, replying late, or aging.</li>
+              <li>Playful roasts.</li>
               <li>Warm, genuine birthday wishes, appreciation, and heartfelt messages.</li>
             </ul>
           </div>
@@ -59,7 +59,7 @@ export default function ContentGuidelinesPage() {
             Every dedication is reviewed by our content team before it goes live. If a dedication is found to violate these guidelines, it will be immediately rejected and cancelled.
           </p>
           <p className="leading-relaxed">
-            If you see a published dedication featuring your likeness or name that you wish to have removed, you can click the "Report" button on the dedication page or contact our team directly at support@happybirthdaybeta.in. We take down non-consensual posts within 2 hours.
+            If you see a published billboard featuring your likeness or name that you wish to have removed, contact our team directly at happybirthdaymybeta@gamil.com. We take down non-consensual posts.
           </p>
         </div>
       </div>
