@@ -59,7 +59,7 @@ export default function ContentGuidelinesPage() {
             Every dedication is reviewed by our content team before it goes live. If a dedication is found to violate these guidelines, it will be immediately rejected and cancelled.
           </p>
           <p className="leading-relaxed">
-            If you see a published billboard featuring your likeness or name that you wish to have removed, contact our team directly at happybirthdaymybeta@gamil.com. We take down non-consensual posts.
+            If you see a published billboard featuring your likeness or name that you wish to have removed, contact our team directly at happybirthdaymybeta@gmail.com. We take down non-consensual posts.
           </p>
         </div>
       </div>
