@@ -52,8 +52,8 @@ export default function ContactPage() {
             <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
               <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Desk
             </div>
-            <div className="text-sm font-semibold text-white">+91 98765 43210</div>
-            <p className="text-[11px] text-slate-400">Available 9 AM - 10 PM IST</p>
+            <div className="text-sm font-semibold text-white">+91 8767817794</div>
+           
           </div>
         </div>
 
