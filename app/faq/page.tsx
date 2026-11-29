@@ -29,7 +29,7 @@ const FAQS = [
   },
   {
     q: 'Can I share the published dedication on WhatsApp?',
-    a: 'Yes! Every approved dedication gets a unique permanent link (e.g. /d/rahul-patil-birthday-beta) with one-click WhatsApp sharing, native mobile share, and copy link tools.',
+    a: 'Yes! When live on the homepage billboard on the reserved date, you and your friends can easily share the celebration directly to WhatsApp or social platforms using our one-click share button.',
   },
 ];
 
