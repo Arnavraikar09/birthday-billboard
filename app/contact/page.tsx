@@ -146,12 +146,9 @@ export default function ContactPage() {
             <span>Support & Assistance Guidelines</span>
           </div>
           <ul className="space-y-2 list-disc pl-5 text-slate-300">
-            <li>
-              <strong>Payment Verification:</strong> If inquiring about an existing reservation or UPI transfer, please mention your <strong>Booking Code</strong> (e.g. <span className="text-purple-300 font-mono">BDAY-XXXX</span>).
-            </li>
-            <li>
+            
               <strong>Content Moderation & Takedowns:</strong> If your name or image was posted without consent, reach out to us with the dedication link for prompt takedown.
-            </li>
+            
           </ul>
         </div>
       </div>
