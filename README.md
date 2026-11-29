@@ -18,7 +18,7 @@ A complete, production-ready birthday dedication web platform built with **₹0 
   - Generates dynamic scannable QR code (`upi://pay`).
   - Mobile "Tap to Pay via UPI App" intent launcher (Google Pay, PhonePe, Paytm, BHIM).
   - 5-minute slot reservation countdown hold with real-time expiry.
-  - 12-digit transaction reference (UTR) submission and duplicate payment prevention.
+  - Zero payment proof required from customers (one-click "I've Paid" workflow).
 - **Publish & Viral Sharing:** Unique permanent shareable URL (`/d/[slug]`) with:
   - Animated multi-cannon confetti explosion on page load.
   - One-click WhatsApp sharing with pre-filled message and link.
@@ -35,14 +35,14 @@ A complete, production-ready birthday dedication web platform built with **₹0 
 - **#1 Crown Spotlight:** Rank 1 gets the prime golden spotlight card on the homepage.
 - **Automatic Cascade Promotion:** If a reservation expires, is rejected, or cancelled, subsequent bookings automatically move up in ranking.
 - **Ranking Lock:** Rankings lock at 00:00 when the birthday date begins.
-- **Dual Verification Gate:** Requires both **Payment Verification** (UTR checked against bank credits) and **Content Approval** before publishing.
+- **Verification Gate:** Requires **Payment Verification** (confirmed against bank records) and **Content Approval** before publishing.
 
 ---
 
 ### 3. Master Admin Dashboard (`/admin`)
 - **Protected Authentication:** Secure JWT cookie session with bcrypt password hashing.
 - **KPI Metrics:** Total Revenue (₹), Total Bookings, Pending Payment Reviews, Pending Content Approvals, Active Live Slots, and Flagged Reports.
-- **Bookings Management:** Filter by date, status (`PENDING_APPROVAL`, `APPROVED`, `PENDING_PAYMENT`, `EXPIRED`, `CANCELLED`), or search by name, UTR, or booking code.
+- **Bookings Management:** Filter by date, status, or search by recipient name or booking code.
   - One-click **Verify Payment** / **Reject Payment**.
   - One-click **Approve Content** / **Reject Content** (with feedback reason).
   - Manual **Rank Adjustment** (1–5) and **Cancel / Release Slot**.
@@ -130,9 +130,8 @@ Tests cover:
 2. Date slot availability calculation
 3. Booking creation with 5-minute reservation hold
 4. Dynamic QR code & UPI intent generation
-5. UTR submission & status transition
-6. Duplicate UTR protection
-7. Admin authentication & session security
+5. "I've Paid" reservation submission & status transition
+6. Admin authentication & session security
 8. Admin payment verification
 9. Admin content approval & publication
 10. Public dedication page with confetti & WhatsApp viral share tools

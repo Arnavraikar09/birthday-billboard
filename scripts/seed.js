@@ -9,13 +9,13 @@ async function main() {
   const defaultSettings = [
     { key: 'price_inr', value: '75', description: 'Price in INR per dedication slot' },
     { key: 'max_slots_per_day', value: '1', description: 'Strictly 1 dedication per date' },
-    { key: 'reservation_timeout_minutes', value: '5', description: 'Minutes to pay and submit UTR' },
+    { key: 'reservation_timeout_minutes', value: '5', description: 'Minutes to pay and click Ive Paid' },
     { key: 'upi_vpa', value: 'happybirthdaybeta@upi', description: 'UPI ID for payments' },
     { key: 'upi_payee_name', value: 'Happy Birthday Beta', description: 'Payee Name' },
     { key: 'upi_qr_image', value: '', description: 'Custom static QR URL' },
     {
       key: 'upi_instructions',
-      value: '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹75.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
+      value: '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Complete the payment of ₹75.\n3. Click "I\'ve Paid" below to lock your date reservation.',
       description: 'Instructions shown to users on checkout'
     },
     { key: 'site_title', value: 'Happy Birthday Beta - The Digital Birthday Billboard', description: 'Website title' },

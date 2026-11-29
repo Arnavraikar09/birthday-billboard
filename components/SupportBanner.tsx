@@ -21,7 +21,7 @@ export default function SupportBanner() {
             <span>Need Help or Have Questions?</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Reach out directly for booking assistance, payment verification, or takedown requests via Instagram{' '}
+            Reach out directly for booking assistance, questions, or takedown requests via Instagram{' '}
             <a
               href="https://instagram.com/happybirthdaymybeta"
               target="_blank"

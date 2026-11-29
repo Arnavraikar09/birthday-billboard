@@ -81,7 +81,7 @@ export default function Footer() {
               Support & Inquiries
             </h4>
             <p className="text-xs text-slate-400 mb-3 leading-relaxed">
-              Have questions about your booking, payment verification, or slot status?
+              Have questions about your booking, slot status, or dedications?
             </p>
             <div className="space-y-2 text-xs mb-3">
               <a

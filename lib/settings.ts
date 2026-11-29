@@ -27,7 +27,7 @@ const DEFAULT_SETTINGS: SiteSettingsMap = {
   upi_payee_name: 'Happy Birthday Beta',
   upi_qr_image: '',
   upi_instructions:
-    '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Confirm the payment of ₹75.\n3. Note down the 12-digit UTR / UPI Ref ID from your receipt.\n4. Enter the 12-digit UTR below and click "Confirm Payment".',
+    '1. Scan the QR code or tap "Pay via UPI App" on your phone.\n2. Complete the payment of ₹75.\n3. Click "I\'ve Paid" below to lock your date reservation.',
   site_title: 'Happy Birthday Beta - The Digital Birthday Billboard',
   hero_headline: 'Today is the birthday of my beta',
   hero_subheadline:

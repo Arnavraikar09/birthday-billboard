@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         <div className="space-y-4 bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl">
           <h2 className="text-base font-bold text-white">1. Information We Collect</h2>
           <p>
-            We collect recipient names, custom birthday messages, sender names (unless marked anonymous), and UPI transaction reference numbers (UTR) strictly for payment verification.
+            We collect recipient names, custom birthday messages, sender names (unless marked anonymous), and customer email strictly for booking communication and dedication display.
           </p>
 
           <h2 className="text-base font-bold text-white">2. Use of Information</h2>

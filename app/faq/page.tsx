@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: 'How does direct UPI payment work?',
-    a: 'Simply scan the dynamic QR code using Google Pay, PhonePe, Paytm, or BHIM, transfer ₹75, and enter your 12-digit UPI UTR transaction reference number from your receipt to lock your date.',
+    a: 'Simply scan the dynamic QR code using any UPI app (Google Pay, PhonePe, Paytm, or BHIM), complete the ₹75 transfer, and click "I\'ve Paid". No payment proof or reference numbers are required.',
   },
   {
     q: 'Can I keep my name anonymous?',

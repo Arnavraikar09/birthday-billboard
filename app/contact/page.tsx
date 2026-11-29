@@ -36,7 +36,7 @@ export default function ContactPage() {
             Contact Our Team
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Need help verifying your payment, modifying a dedication, or requesting content removal? Reach out to us directly through either channel below.
+            Need help with your booking, modifying a dedication, or requesting content removal? Reach out to us directly through either channel below.
           </p>
         </div>
 

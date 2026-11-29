@@ -37,7 +37,7 @@ export default function TermsPage() {
 
           <h2 className="text-base font-bold text-white">4. Payment & Verification</h2>
           <p>
-            Direct UPI payments require customer entry of the corresponding 12-digit UTR transaction reference number. Submitting fraudulent or duplicate UTR numbers will result in reservation forfeiture and blacklisting.
+            After transferring the ₹75 reservation fee via UPI and clicking "I've Paid", your date is held while our team verifies the incoming transaction with our bank records. You do not need to provide any payment proof or transaction receipts.
           </p>
 
           <h2 className="text-base font-bold text-white">5. Takedown Policy</h2>
