@@ -37,7 +37,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-base font-bold text-white">4. Data Retention & Deletion</h2>
           <p>
-            Dedication data is preserved in our archives unless a deletion or takedown request is received from the subject or sender. You can request deletion at any time via support@happybirthdaybeta.in.
+            Dedication data is preserved in our archives unless a deletion or takedown request is received from the subject or sender. You can request deletion at any time via happybirthdaymybeta@gmail.com or Instagram @happybirthdaymybeta.
           </p>
         </div>
       </div>

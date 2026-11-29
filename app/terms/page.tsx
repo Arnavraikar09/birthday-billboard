@@ -42,7 +42,7 @@ export default function TermsPage() {
 
           <h2 className="text-base font-bold text-white">5. Takedown Policy</h2>
           <p>
-            Any individual whose name or likeness appears on a dedication page may request its prompt removal by utilizing our built-in Report tool or contacting support@happybirthdaybeta.in.
+            Any individual whose name or likeness appears on a dedication page may request its prompt removal by contacting happybirthdaymybeta@gmail.com or Instagram @happybirthdaymybeta.
           </p>
         </div>
       </div>

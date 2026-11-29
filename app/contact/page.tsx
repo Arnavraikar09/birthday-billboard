@@ -1,22 +1,27 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, MessageCircle, Send, CheckCircle2, Shield } from 'lucide-react';
+import { Mail, Copy, Check, ExternalLink, ShieldCheck } from 'lucide-react';
 
 export default function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [bookingCode, setBookingCode] = useState('');
-  const [message, setMessage] = useState('');
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedIg, setCopiedIg] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const handleCopy = (text: string, type: 'email' | 'ig') => {
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+      if (type === 'email') {
+        setCopiedEmail(true);
+        setTimeout(() => setCopiedEmail(false), 2000);
+      } else {
+        setCopiedIg(true);
+        setTimeout(() => setCopiedIg(false), 2000);
+      }
+    }
   };
 
   return (
-    <div className="relative text-white min-h-screen py-8 sm:py-14 w-full max-w-full overflow-x-hidden">
+    <div className="relative text-white min-h-screen py-10 sm:py-16 w-full max-w-full overflow-x-hidden">
       {/* Hardware-accelerated fixed background */}
       <div
         aria-hidden="true"
@@ -25,105 +30,129 @@ export default function ContactPage() {
         <div className="absolute inset-0 grain-overlay" />
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-10">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="max-w-xl space-y-3">
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
             Contact Our Team
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Need help verifying your UTR, modifying a dedication, or reporting an issue? Reach out to us anytime.
+            Need help verifying your payment, modifying a dedication, or requesting content removal? Reach out to us directly through either channel below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-2xl p-5 space-y-1.5 shadow-xl">
-            <div className="text-xs font-bold text-[#c4b5ef] uppercase tracking-wider flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5" /> Direct Email
+        {/* Contact Options Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {/* Direct Email Card */}
+          <div className="bg-[#0a051d]/85 backdrop-blur-xl border border-purple-500/25 rounded-2xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-[#c4b5ef] uppercase tracking-wider flex items-center gap-2">
+                <Mail className="w-4 h-4 text-purple-400 shrink-0" />
+                <span>Direct Email</span>
+              </div>
+              <div className="text-sm sm:text-base font-semibold text-white break-all">
+                happybirthdaymybeta@gmail.com
+              </div>
             </div>
-            <div className="text-sm font-semibold text-white">support@happybirthdaybeta.in</div>
-            <p className="text-[11px] text-slate-400">Response time within 2 hours</p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopy('happybirthdaymybeta@gmail.com', 'email')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-purple-950/60 hover:bg-purple-900/60 border border-purple-500/30 hover:border-purple-400/50 rounded-xl text-xs font-bold text-slate-200 transition-all cursor-pointer min-h-[38px]"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-400">Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-purple-300" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="mailto:happybirthdaymybeta@gmail.com"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-100 text-gray-950 rounded-xl text-xs font-black transition-all shadow-md min-h-[38px]"
+              >
+                <span>Send Email</span>
+                <ExternalLink className="w-3.5 h-3.5 text-gray-950" />
+              </a>
+            </div>
           </div>
 
-          <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-2xl p-5 space-y-1.5 shadow-xl">
-            <div className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-              <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Desk
+          {/* Instagram Card */}
+          <div className="bg-[#0a051d]/85 backdrop-blur-xl border border-purple-500/25 rounded-2xl p-6 space-y-4 shadow-xl flex flex-col justify-between">
+            <div className="space-y-2">
+              <div className="text-xs font-bold text-pink-400 uppercase tracking-wider flex items-center gap-2">
+                <svg
+                  className="w-4 h-4 text-pink-400 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Instagram</span>
+              </div>
+              <div className="text-sm sm:text-base font-semibold text-white">
+                @happybirthdaymybeta
+              </div>
             </div>
-            <div className="text-sm font-semibold text-white">+91 8767817794</div>
-           
+
+            <div className="pt-2 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopy('happybirthdaymybeta', 'ig')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-purple-950/60 hover:bg-purple-900/60 border border-purple-500/30 hover:border-purple-400/50 rounded-xl text-xs font-bold text-slate-200 transition-all cursor-pointer min-h-[38px]"
+              >
+                {copiedIg ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-400">Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-pink-300" />
+                    <span>Copy ID</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="https://instagram.com/happybirthdaymybeta"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-slate-100 text-gray-950 rounded-xl text-xs font-black transition-all shadow-md min-h-[38px]"
+              >
+                <span>Open Instagram</span>
+                <ExternalLink className="w-3.5 h-3.5 text-gray-950" />
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl">
-          {submitted ? (
-            <div className="text-center py-8 space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto" />
-              <h3 className="text-xl font-bold text-white">Message Received!</h3>
-              <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
-                Thank you for contacting us. A member of our team will respond to your inquiry shortly.
-              </p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <h3 className="text-base font-bold text-white mb-2">Send Us a Quick Message</h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-bold text-slate-200 block mb-1">Your Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Aryan Sharma"
-                    className="w-full bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs font-bold text-slate-200 block mb-1">Email Address</label>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="aryan@gmail.com"
-                    className="w-full bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="text-xs font-bold text-slate-200 block mb-1">Booking Code (If applicable)</label>
-                <input
-                  type="text"
-                  value={bookingCode}
-                  onChange={(e) => setBookingCode(e.target.value)}
-                  placeholder="BDAY-19284"
-                  className="w-full bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none transition-colors"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-bold text-slate-200 block mb-1">Your Message</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Let us know how we can help..."
-                  className="w-full bg-[#050212]/90 border border-white/15 focus:border-purple-400 rounded-xl p-3 text-xs text-white focus:outline-none resize-none transition-colors"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-4 bg-white hover:bg-slate-100 text-gray-950 font-black rounded-xl text-sm flex items-center justify-center gap-1.5 border border-white shadow-lg transition-all cursor-pointer whitespace-nowrap min-h-[50px]"
-              >
-                <Send className="w-3.5 h-3.5 text-gray-950 shrink-0" />
-                <span className="whitespace-nowrap">Send Message</span>
-              </button>
-            </form>
-          )}
+        {/* Helpful Info Box */}
+        <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-2xl p-6 space-y-3 text-xs text-slate-300 shadow-xl leading-relaxed">
+          <div className="flex items-center gap-2 text-white font-bold text-sm">
+            <ShieldCheck className="w-4 h-4 text-purple-400" />
+            <span>Support & Assistance Guidelines</span>
+          </div>
+          <ul className="space-y-2 list-disc pl-5 text-slate-300">
+            <li>
+              <strong>Payment Verification:</strong> If inquiring about an existing reservation or UPI transfer, please mention your <strong>Booking Code</strong> (e.g. <span className="text-purple-300 font-mono">BDAY-XXXX</span>).
+            </li>
+            <li>
+              <strong>Content Moderation & Takedowns:</strong> If your name or image was posted without consent, reach out to us with the dedication link for prompt takedown.
+            </li>
+          </ul>
         </div>
       </div>
     </div>
