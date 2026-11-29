@@ -18,105 +18,114 @@ export default function ContentGuidelinesPage() {
             Content Moderation Guidelines
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-            Happy Birthday Beta is designed for lighthearted banter, fun roasts, and heartfelt birthday wishes between friends. Because every takeover occupies the main public billboard of our website for 24 hours, all submitted dedications are reviewed prior to publication.
+            Happy Birthday Beta is built for celebrating friendship through warm wishes, inside jokes, and playful banter. Because each dedication occupies our main website billboard exclusively for 24 hours (IST), all submissions are moderated to maintain a fun and safe community.
           </p>
         </div>
 
         {/* Allowed vs Prohibited Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* What's Allowed */}
+          {/* Permitted & Encouraged */}
           <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-emerald-500/30 rounded-3xl p-6 sm:p-7 shadow-xl space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
                 <CheckCircle className="w-5 h-5 shrink-0" />
-                <span>Encouraged & Permitted</span>
+                <span>Permitted & Encouraged</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Messages that bring joy, laughter, and warm celebration between friends:
+                Messages that express genuine friendship, humor, and goodwill:
               </p>
               <ul className="text-xs text-slate-300 space-y-2.5 leading-relaxed list-disc pl-4">
                 <li>
-                  <strong>Warm Birthday Wishes:</strong> Genuine appreciation, heartfelt blessings, and celebration of milestones.
+                  <strong>Heartfelt Wishes:</strong> Warm birthday greetings, milestones, and personal appreciation for your friend.
                 </li>
                 <li>
-                  <strong>Playful Roasts & Banter:</strong> Light teasing about daily habits, sleeping in late, food obsessions, gaming skills, or getting older.
+                  <strong>Lighthearted Banter:</strong> Consensual, funny roasts about relatable habits, sleeping schedules, food obsessions, gaming skills, or getting older.
                 </li>
                 <li>
-                  <strong>Inside Jokes & Memories:</strong> Consensual, funny anecdotes and goofy nicknames understood between close friends.
+                  <strong>Inside Jokes & Nicknames:</strong> Silly nicknames and fond memories shared in good spirits between close friends.
                 </li>
                 <li>
-                  <strong>Humorous Headings:</strong> Choosing from our ready-made headlines or creating witty custom titles that celebrate your beta.
+                  <strong>Custom Headings:</strong> Choosing from our ready-made celebration headlines or authoring your own witty, respectful title.
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* What's Strictly Prohibited */}
+          {/* Strictly Prohibited */}
           <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-rose-500/30 rounded-3xl p-6 sm:p-7 shadow-xl space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-rose-400 font-bold text-sm">
                 <AlertCircle className="w-5 h-5 shrink-0" />
-                <span>Strictly Prohibited (Zero Tolerance)</span>
+                <span>Strictly Prohibited</span>
               </div>
               <p className="text-xs text-slate-300 leading-relaxed">
-                We immediately reject content that crosses into malice, abuse, or violation of Indian laws:
+                We reject content that crosses into malice, abuse, or unlawful conduct:
               </p>
               <ul className="text-xs text-slate-300 space-y-2.5 leading-relaxed list-disc pl-4">
                 <li>
-                  <strong>Hate Speech & Discrimination:</strong> Casteist slurs, communal or religious hostility, sexist remarks, racist comments, or targeting marginalized communities.
+                  <strong>Hate Speech & Discrimination:</strong> Casteist slurs, communal or religious hostility, sexist remarks, racist tropes, or vilification of any individual or community.
                 </li>
                 <li>
-                  <strong>Harassment & Malicious Bullying:</strong> Content designed to humiliate, intimidate, threaten, or harass someone without mutual consent.
+                  <strong>Harassment & Malicious Bullying:</strong> Content designed to humiliate, intimidate, threaten, or relentlessly target an individual without mutual consent.
                 </li>
                 <li>
-                  <strong>Doxxing & Private Information:</strong> Publishing phone numbers, physical residential/office addresses, private email addresses, personal identification documents, or financial information.
+                  <strong>Doxxing & Private Information:</strong> Publishing phone numbers, physical residential or office addresses, personal email addresses, government identity details, or financial data.
                 </li>
                 <li>
-                  <strong>Obscenity & Explicit Content:</strong> Sexually explicit, pornographic, lewd, or vulgar language.
+                  <strong>Sexually Explicit or Obscene Content:</strong> Lewd, vulgar, sexually explicit, or pornographic text.
                 </li>
                 <li>
-                  <strong>Defamation & Unlawful Activities:</strong> Untrue defamatory statements, extortion, promotion of self-harm, violence, illegal substances, or criminal behavior.
+                  <strong>Defamation & Unlawful Activities:</strong> False defamatory assertions, extortion, incitement to violence, promotion of self-harm, or encouragement of illegal acts.
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        {/* Moderation Workflow & Editorial Rights */}
+        {/* Editorial Review & Full Refund Guarantee */}
         <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-6 sm:p-8 space-y-5 text-xs text-slate-300 shadow-xl leading-relaxed">
           <div className="flex items-center gap-2.5 text-white font-bold text-sm sm:text-base">
             <ShieldCheck className="w-5 h-5 text-purple-400 shrink-0" />
-            <span>Human Review, Rejection & Editorial Discretion</span>
+            <span>Human Review, Editorial Authority & Moderation Refunds</span>
           </div>
-          
+
           <div className="space-y-3">
             <p>
-              <strong>Two-Step Independence:</strong> Paying the ₹75 reservation fee does not automatically publish a message. Payment verification and content approval are two entirely separate steps. Once our team confirms the incoming payment, an administrator independently reviews the dedication text.
+              <strong>Separate Payment and Moderation Gates:</strong> Completing payment for a reservation does not automatically approve or publish a dedication. Payment verification and content approval are two independent processes. After payment is verified, an administrator evaluates the dedication text against these guidelines.
             </p>
             <p>
-              <strong>Administrative Powers:</strong> To protect our platform and community, administrators retain the full right to:
+              <strong>Administrative Powers:</strong> To keep the platform respectful and compliant, our team holds the discretion to:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-slate-300">
-              <li><strong>Approve:</strong> Clear compliant dedications for automatic publishing on the selected birthday date.</li>
-              <li><strong>Edit:</strong> Correct obvious accidental typographical errors or trim profanity while preserving the original friendly sentiment.</li>
-              <li><strong>Reject:</strong> Cancel dedications that violate these guidelines. If an order is rejected during moderation prior to being published live, the customer receives a 100% full refund of the ₹75 fee.</li>
+              <li>
+                <strong>Approve:</strong> Authorize compliant dedications for automatic publication at 00:00 IST on the selected birthday date.
+              </li>
+              <li>
+                <strong>Minor Edits:</strong> Correct obvious accidental typographical errors or trim profanity while preserving the original celebratory intent.
+              </li>
+              <li>
+                <strong>Reject:</strong> Reject and cancel dedications that violate these guidelines.
+              </li>
             </ul>
+            <div className="p-3.5 rounded-xl bg-purple-950/50 border border-purple-500/30 text-purple-200">
+              <strong>Full Refund on Moderation Rejection:</strong> If your dedication is rejected by our content moderation team prior to publication, your booking is cancelled and you will automatically receive a <strong>100% full refund</strong> (₹75).
+            </div>
           </div>
         </div>
 
-        {/* Takedown & Removal Requests */}
+        {/* Takedowns & Reporting */}
         <div className="bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-6 sm:p-8 space-y-4 text-xs text-slate-300 shadow-xl leading-relaxed">
           <h4 className="font-bold text-white text-sm sm:text-base flex items-center gap-2">
             <Info className="w-4 h-4 text-pink-400 shrink-0" />
-            <span>Non-Consensual Mentions & Takedown Policy</span>
+            <span>Takedown Policy & Reporting Inappropriate Content</span>
           </h4>
           <p>
-            We respect personal privacy and consent. If your name appears on our homepage billboard without your knowledge or consent, or if you feel uncomfortable with a published message, you can request an immediate takedown.
+            We respect personal privacy and individual consent. If your name appears on our homepage billboard without your consent, or if you find a message objectionable or defamatory, you can request an immediate takedown.
           </p>
           <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/20 space-y-2">
-            <p className="font-semibold text-white">How to request removal:</p>
+            <p className="font-semibold text-white">How to submit a takedown or report:</p>
             <p>
-              Contact our team directly with the recipient name and the date of the billboard via:
+              Reach out to our team with the recipient name and the date of the billboard dedication via:
             </p>
             <div className="flex flex-wrap gap-4 pt-1">
               <a
@@ -135,14 +144,14 @@ export default function ContentGuidelinesPage() {
               </a>
             </div>
             <p className="text-[11px] text-slate-400 pt-1">
-              Takedown requests are treated with top priority and non-consensual posts are removed promptly upon verification.
+              Our moderation team reviews takedown requests promptly upon receipt and unpublishes non-consensual or unlawful posts.
             </p>
           </div>
         </div>
 
-        {/* Legal Advisory Note */}
+        {/* Legal Governance Note */}
         <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-400 leading-relaxed">
-          <strong className="text-slate-300">Notice on Legal Governance:</strong> These guidelines are formulated with consideration to the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and the Indian Penal Code regarding harassment and defamation. Customers are solely liable for the content they author and submit.
+          <strong className="text-slate-300">Statutory Reference:</strong> These guidelines are formulated with consideration to the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and relevant Indian legal provisions concerning defamation, criminal intimidation, and public harassment under the <em>Bharatiya Nyaya Sanhita, 2023 (BNS, 2023)</em>. Users who submit content warrant that they possess requisite consent and remain personally responsible for their submissions.
         </div>
       </div>
     </div>

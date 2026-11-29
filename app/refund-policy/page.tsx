@@ -21,101 +21,144 @@ export default function RefundPolicyPage() {
         </div>
 
         <div className="space-y-6 bg-[#0a051d]/75 backdrop-blur-xl border border-purple-500/25 rounded-3xl p-6 sm:p-10 shadow-2xl">
-          {/* 1. Principle & Model */}
+          {/* 1. Policy Overview */}
           <section className="space-y-3">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">1.</span> Policy Overview
+              <span className="text-purple-400">1.</span> Policy Overview & Reservation Model
             </h2>
             <p>
-              Happy Birthday Beta offers exclusive single-day takeovers on our homepage billboard. Because each calendar date can have only <strong>one (1) confirmed dedication</strong>, holding a date withholds that slot from all other customers.
+              Happy Birthday Beta offers exclusive 24-hour takeovers on our homepage digital billboard. Because each calendar date can have only <strong>one (1) active booking</strong>, holding a date withholds that slot from all other customers.
             </p>
             <p>
-              We believe in fair, transparent, and prompt customer resolutions for the flat <strong>₹75</strong> reservation fee. This policy outlines when refunds are granted, when they cannot be issued, and how to request assistance.
+              We believe in transparent, straightforward resolutions for the flat <strong>₹75</strong> reservation fee. This policy outlines specific scenarios for refunds, cancellation conditions, and processing timelines.
             </p>
           </section>
 
-          {/* 2. Eligible Refund Scenarios */}
+          {/* 2. Specific Refund Scenarios */}
           <section className="space-y-4 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">2.</span> Eligible Refund Circumstances (100% Refund)
+              <span className="text-purple-400">2.</span> Scenario-by-Scenario Refund Coverage
             </h2>
-            <p>You are entitled to a full 100% refund (₹75) in the following circumstances:</p>
 
-            <div className="space-y-3">
+            <div className="space-y-3.5">
+              {/* Scenario A: Duplicate Payment */}
               <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-1.5">
                 <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Content Rejection by Moderation</span>
+                  <span>A. Duplicate Payment</span>
                 </div>
                 <p className="text-xs text-slate-300">
-                  If our moderation team reviews your dedication and determines it violates our Content Guidelines (e.g. hate speech, non-consensual harassment, doxxing) prior to publication, the booking is cancelled and you will receive a full 100% refund.
+                  If your UPI app or bank transfers the ₹75 fee more than once for the same booking, any excess or duplicate payment will be <strong>100% refunded</strong>.
                 </p>
               </div>
 
+              {/* Scenario B: Missed 5-Minute Deadline */}
               <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-1.5">
                 <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Paid But Reservation Expired (Missed "I've Paid" Click)</span>
+                  <span>B. Payment Made but Customer Missed the 5-Minute Timer</span>
                 </div>
                 <p className="text-xs text-slate-300">
-                  If you transferred ₹75 within the 5-minute window via your UPI app, but were delayed in returning to the browser or encountered a connection drop causing the 5-minute timer to mark the booking <code>EXPIRED</code>, contact us immediately. We will either manually restore your reservation for that date (if still unbooked) or issue a 100% full refund.
+                  Clicking "Proceed to Payment" reserves the date for exactly 5 minutes. If you completed your UPI transfer within the 5 minutes but were delayed in returning to click <strong>"I've Paid"</strong>, the system marks the reservation <code>EXPIRED</code> to prevent indefinite date lockouts.
+                </p>
+                <p className="text-xs text-slate-300">
+                  <strong>Important: Do not pay again.</strong> Contact support with your Booking Code and transfer details. Our team will verify incoming funds and either:
+                </p>
+                <ul className="list-disc pl-5 text-xs text-slate-300 space-y-1">
+                  <li>Manually restore your reservation for that date (if still unbooked), or</li>
+                  <li>Issue a <strong>100% full refund</strong> if the date was subsequently taken by another user.</li>
+                </ul>
+              </div>
+
+              {/* Scenario C: Technical Failure */}
+              <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-1.5">
+                <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>C. Technical System Failure</span>
+                </div>
+                <p className="text-xs text-slate-300">
+                  If an incoming payment was received but a system error incorrectly releases the reservation, or if an unforeseen server outage prevents your approved dedication from displaying on the homepage billboard on its scheduled birthday date (IST), you will receive a <strong>100% full refund</strong>.
                 </p>
               </div>
 
+              {/* Scenario D: Moderation Rejection */}
               <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-1.5">
                 <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Duplicate Payments</span>
+                  <span>D. Content Rejection by Moderation</span>
                 </div>
                 <p className="text-xs text-slate-300">
-                  If your UPI app or bank executes a double transfer for the same reservation code, any duplicate or excess payment beyond ₹75 will be 100% refunded.
+                  Payment verification and content approval are two separate steps. If our moderation team reviews your dedication and determines it violates our Content Guidelines (e.g. hate speech, non-consensual harassment, doxxing) prior to publication, the dedication is rejected and you receive an automatic <strong>100% full refund</strong>.
                 </p>
               </div>
 
+              {/* Scenario E: Administrative Cancellation */}
               <div className="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/25 space-y-1.5">
                 <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Technical System Failure or Non-Delivery</span>
+                  <span>E. Administrative Cancellation</span>
                 </div>
                 <p className="text-xs text-slate-300">
-                  If our website experiences an unforeseen server outage or technical malfunction that prevents your approved dedication from displaying on the homepage billboard on its scheduled birthday date (IST), you will receive a full refund.
+                  If our team cancels an active or confirmed booking prior to publication for any operational, scheduling, or platform safety reason, the customer is entitled to a <strong>100% full refund</strong>.
+                </p>
+              </div>
+
+              {/* Scenario F: Payment Cannot Be Verified */}
+              <div className="p-4 rounded-2xl bg-[#050212]/90 border border-white/10 space-y-1.5">
+                <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-yellow-400 shrink-0" />
+                  <span>F. Payment Cannot Be Verified</span>
+                </div>
+                <p className="text-xs text-slate-300">
+                  Our team checks actual bank credits to verify incoming UPI transactions. If you clicked "I've Paid" but no matching credit appears in our banking statements, our support team may contact you via email to request basic clarification (such as the date/time of transfer, the UPI handle used, or the issuing bank). You will not be required to submit payment proof through the website.
+                </p>
+                <p className="text-xs text-slate-300">
+                  If payment cannot be reconciled after reasonable inquiry, the booking will be cancelled and the slot released.
+                </p>
+              </div>
+
+              {/* Scenario G: Customer-Requested Cancellation */}
+              <div className="p-4 rounded-2xl bg-[#050212]/90 border border-white/10 space-y-1.5">
+                <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-purple-400 shrink-0" />
+                  <span>G. Customer-Requested Cancellation</span>
+                </div>
+                <p className="text-xs text-slate-300">
+                  Because each reservation withholds an exclusive 24-hour billboard date from all other customers, customer-initiated cancellation requests are evaluated based on order progress:
+                </p>
+                <ul className="list-disc pl-5 text-xs text-slate-300 space-y-1">
+                  <li><strong>Prior to Content Approval:</strong> If you request cancellation before our moderation team approves your dedication, we will cancel the booking and issue a full refund.</li>
+                  <li><strong>After Content Approval:</strong> Once content is approved and the schedule locked for publication, cancellations to unpublish the message are honored for safety/privacy, but refund issuance is at management discretion, subject to mandatory statutory consumer rights.</li>
+                </ul>
+              </div>
+
+              {/* Scenario H: After Publication */}
+              <div className="p-4 rounded-2xl bg-rose-950/20 border border-rose-500/25 space-y-1.5">
+                <div className="font-bold text-white text-xs sm:text-sm flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                  <span>H. After Publication (Live Broadcast)</span>
+                </div>
+                <p className="text-xs text-slate-300">
+                  Once a dedication has been published and featured on the homepage billboard on its scheduled birthday date, the digital service has been fully rendered. Voluntary refunds cannot be provided post-broadcast, without prejudice to non-waivable consumer rights under the Consumer Protection Act, 2019.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* 3. Ineligible Circumstances */}
-          <section className="space-y-3 pt-4 border-t border-white/10">
-            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">3.</span> Ineligible Circumstances (No Refund)
-            </h2>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>
-                <strong>Completed Broadcast:</strong> Once the dedication has been published and displayed live on the homepage billboard on its scheduled birthday date, the service is deemed fully delivered and refunds cannot be granted under any condition.
-              </li>
-              <li>
-                <strong>Voluntary Cancellation Post-Approval:</strong> If your payment was verified, content approved, and you choose to cancel when the date arrives, refunds are non-standard as that exclusive slot was blocked from all other potential celebrants.
-              </li>
-              <li>
-                <strong>Recipient Reaction:</strong> We do not offer refunds if the recipient does not appreciate the banter, inside joke, or roast. Please ensure any playful message is shared with mutual friendship and goodwill.
-              </li>
-            </ul>
-          </section>
-
-          {/* 4. How to Request a Refund */}
+          {/* 3. Refund Request Process & Details */}
           <section className="space-y-4 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">4.</span> How to Request a Refund & What to Provide
+              <span className="text-purple-400">3.</span> How to Request a Refund & What to Provide
             </h2>
             <p>
-              Because our payment verification is performed directly by our team against our banking records without requiring you to submit transaction receipts or proof of payment through the website, our refund resolution is simple and straightforward:
+              Because we do not require you to submit payment proof through the website, initiating a refund request is straightforward:
             </p>
             <div className="p-5 rounded-2xl bg-purple-950/40 border border-purple-500/25 space-y-3">
-              <p className="font-semibold text-white">To initiate a refund request, provide:</p>
+              <p className="font-semibold text-white">To request assistance or a refund, please provide:</p>
               <ul className="list-disc pl-5 space-y-1 text-slate-300">
-                <li>Your <strong>Booking Code</strong> (e.g., <span className="font-mono text-[#c4b5ef]">BDAY-XXXX</span>).</li>
+                <li>Your <strong>Booking Code</strong> (e.g. <span className="font-mono text-[#c4b5ef]">BDAY-XXXX</span>).</li>
                 <li>The <strong>Customer Email Address</strong> entered during booking.</li>
-                <li>The approximate time and date of your UPI transfer.</li>
+                <li>The approximate date and time your UPI payment was initiated.</li>
               </ul>
               <div className="pt-2 flex flex-wrap gap-4 text-xs">
                 <a
@@ -136,23 +179,28 @@ export default function RefundPolicyPage() {
             </div>
           </section>
 
-          {/* 5. Realistic Processing Expectations */}
+          {/* 4. Realistic Processing Timelines */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">5.</span> Refund Processing Timeline
+              <span className="text-purple-400">4.</span> Realistic Processing Timelines
             </h2>
             <p>
-              Refunds are processed manually back to the originating UPI VPA or bank account from which the transfer was received.
+              Refunds are initiated manually back to the originating UPI VPA or bank account from which the payment was received.
             </p>
-            <p>
-              <strong>Timeline:</strong> Once approved, our team initiates the refund within <strong>2 to 4 business days</strong>. Depending on your bank or UPI service provider (Google Pay, PhonePe, Paytm, BHIM), the credited amount typically reflects in your account within 3 to 5 banking days.
-            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-slate-300">
+              <li>
+                <strong>Team Initiation Timeline:</strong> Once approved, our team reviews and initiates the refund transfer within <strong>2 to 4 business days</strong>.
+              </li>
+              <li>
+                <strong>Banking Credit Timeline:</strong> Depending on inter-bank clearing cycles and your specific UPI service provider (Google Pay, PhonePe, Paytm, BHIM), the credited amount typically reflects in your bank account within <strong>3 to 5 banking days</strong> after initiation.
+              </li>
+            </ul>
           </section>
         </div>
 
         {/* Consumer Protection Notice */}
         <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-400 leading-relaxed">
-          <strong className="text-slate-300">Consumer Rights Notice:</strong> This policy is designed in accordance with standard fair e-commerce trade practices under India's Consumer Protection Act, 2019, and the Consumer Protection (E-Commerce) Rules, 2020. No clause herein restricts your statutory consumer rights regarding defective or non-delivered digital services.
+          <strong className="text-slate-300">Consumer Notice:</strong> This policy is formulated in alignment with the Consumer Protection Act, 2019, and the Consumer Protection (E-Commerce) Rules, 2020. Nothing in this policy seeks to exclude or restrict non-waivable statutory rights applicable to digital consumers under Indian law.
         </div>
       </div>
     </div>

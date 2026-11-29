@@ -27,169 +27,148 @@ export default function TermsPage() {
               <span className="text-purple-400">1.</span> Service Nature & Scope
             </h2>
             <p>
-              Happy Birthday Beta ("we", "us", or "our") operates an online digital celebration service where customers can dedicate the homepage billboard screen of our website for a single calendar day to celebrate a friend or loved one ("Recipient").
+              Happy Birthday Beta ("we", "us", or "our") operates an online celebration platform providing exclusive single-day takeovers on our homepage digital billboard. Customers can reserve a calendar date to feature their friend or loved one ("Recipient") with affectionate birthday messages and humorous roasts.
             </p>
             <p>
-              By accessing our website, checking date availability, initiating a reservation, or submitting a dedication, you agree to be bound by these Terms & Conditions. If you do not agree, you must discontinue use of the website immediately.
+              By accessing the website, checking date availability, initiating a reservation, or submitting a dedication, you agree to these Terms & Conditions. If you do not agree, you must discontinue use of the platform.
             </p>
           </section>
 
-          {/* 2. Booking Eligibility, Exclusivity & Timing (IST) */}
+          {/* 2. Core Booking Rules, Exclusivity & Timezone */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">2.</span> Booking Rules, Pricing & Timezone
+              <span className="text-purple-400">2.</span> Booking Eligibility, Pricing & Timezone
             </h2>
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong>Strict Exclusivity:</strong> Exactly one (1) confirmed dedication is permitted per calendar date. Once a date is reserved or confirmed, no other customer can book that date.
+                <strong>One Active Booking Per Date:</strong> Each calendar date can have only <strong>one (1) active booking</strong>. Every active reservation—whether temporarily held or pending verification—blocks that calendar date from all other customers.
               </li>
               <li>
-                <strong>Booking Horizon:</strong> Customers may only book dates for <strong>Tomorrow</strong> or the <strong>Day After Tomorrow</strong>. Same-day bookings and dates further in the future are strictly disallowed.
+                <strong>Booking Window:</strong> Customers may only book for <strong>Tomorrow</strong> or the <strong>Day After Tomorrow</strong>. Same-day bookings and dates further in advance cannot be booked.
               </li>
               <li>
-                <strong>Standard Timezone:</strong> All date computations, reservation deadlines, day cutoffs, and publishing schedules strictly operate under <strong>Indian Standard Time (IST — UTC+05:30)</strong>.
+                <strong>Timezone:</strong> All date computations, reservation countdowns, cutoffs, and scheduled publishing operate strictly under <strong>Indian Standard Time (IST — UTC+05:30)</strong>.
               </li>
               <li>
-                <strong>Pricing:</strong> The booking fee is a flat <strong>₹75</strong> per dedication date. There are no recurring subscriptions or hidden platform fees.
+                <strong>Pricing:</strong> The fee is a flat <strong>₹75</strong> per reservation. There are no recurring subscriptions, hidden fees, or customer service surcharges.
               </li>
               <li>
-                <strong>No User Accounts:</strong> We do not offer customer registration, accounts, or profile dashboards. All orders are processed on a per-booking basis tied to the customer's provided email.
+                <strong>No User Accounts:</strong> We do not operate customer registration, accounts, or profiles. Bookings are handled individually and linked to the email address you provide.
               </li>
             </ul>
           </section>
 
-          {/* 3. Availability Check vs Temporary Reservation */}
+          {/* 3. Availability Check vs Active Reservations */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">3.</span> Availability Check & 5-Minute Reservation Window
+              <span className="text-purple-400">3.</span> Availability Check & Reservation Lifecycle
             </h2>
             <p>
-              <strong>Checking Availability:</strong> Selecting a date and clicking "Check Availability" queries our live database to ensure the slot is currently open. <em>Checking availability does not reserve, hold, or lock the date, and no countdown begins at this step.</em>
+              <strong>Checking Availability:</strong> Selecting a date and clicking "Check Availability" queries our live database. <em>Checking availability does not reserve, hold, or block the date, and no countdown begins at this stage.</em>
             </p>
             <p>
-              <strong>Temporary 5-Minute Hold:</strong> A temporary reservation is created only when you fill out the dedication form and successfully click <strong>Proceed to Payment</strong>. At that moment:
+              To maintain absolute exclusivity, the platform recognizes the following distinct reservation states:
             </p>
-            <ul className="list-disc pl-5 space-y-1.5">
-              <li>Our backend atomically reserves the date to prevent simultaneous double-bookings.</li>
-              <li>A server-side 5-minute countdown begins.</li>
-              <li>During these 5 minutes, the selected date is completely blocked from all other customers.</li>
-            </ul>
-            <p>
-              <strong>Reservation Expiry:</strong> If you do not click <strong>"I've Paid"</strong> before the 5-minute countdown elapses, your reservation automatically expires, and the calendar date is immediately returned to the public pool for others to book.
-            </p>
-          </section>
-
-          {/* 4. Payment Submission & Indefinite Reservation Hold */}
-          <section className="space-y-3 pt-4 border-t border-white/10">
-            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">4.</span> UPI Payment & The "I've Paid" Workflow
-            </h2>
-            <p>
-              Payment of ₹75 is completed via UPI using the dynamic QR code or direct UPI app link provided on the payment page.
-            </p>
-            <div className="p-4 rounded-2xl bg-purple-950/40 border border-purple-500/25 space-y-2">
-              <p className="font-semibold text-white">What Happens When You Click "I've Paid":</p>
-              <ul className="list-disc pl-5 space-y-1 text-slate-300">
-                <li>Your booking status updates to <code>PENDING_VERIFICATION</code>.</li>
-                <li>
-                  <strong>Crucial Rule:</strong> Once you click "I've Paid", your date reservation is locked <strong>indefinitely</strong>. It will not expire automatically, even if verification takes time, overnight hours pass, or the birthday date arrives.
-                </li>
-                <li>
-                  Clicking "I've Paid" notifies our team to verify the transfer; <em>it does not by itself prove that payment was received</em>.
-                </li>
-                <li>
-                  <strong>No Payment Proof Required:</strong> Customers are never required to submit proof of payment or transaction slips through the website.
-                </li>
-              </ul>
+            <div className="space-y-2.5 pt-1">
+              <div className="p-3.5 rounded-xl bg-[#050212]/90 border border-white/10">
+                <strong className="text-white">A. Temporary Reservation (5-Minute Hold):</strong> Triggered only when you fill out the dedication form and click <strong>Proceed to Payment</strong>. A server-side 5-minute countdown begins. While active, this temporary reservation blocks the date so no one else can reserve it. If you do not click <strong>"I've Paid"</strong> before the 5 minutes elapse, the reservation automatically expires, and the date is immediately returned to the public pool.
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#050212]/90 border border-white/10">
+                <strong className="text-white">B. Payment Verification Pending (Indefinite Hold):</strong> When you transfer ₹75 via UPI and click <strong>"I've Paid"</strong> within the 5-minute window, your booking transitions to <code>PENDING_VERIFICATION</code>. In this state, <em>the date remains reserved indefinitely</em> until an administrator manually verifies the payment or cancels the booking. It does not expire automatically.
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#050212]/90 border border-white/10">
+                <strong className="text-white">C. Confirmed Booking:</strong> Once our team verifies actual receipt of the ₹75 transfer in our banking records, the payment status becomes <code>VERIFIED</code> and the booking status is <code>CONFIRMED</code>.
+              </div>
             </div>
           </section>
 
-          {/* 5. Two-Step Verification & Moderation Process */}
+          {/* 4. Manual Payment Verification & Content Approval */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">5.</span> Manual Payment Verification & Content Approval
+              <span className="text-purple-400">4.</span> UPI Payment & Two-Stage Review Process
             </h2>
             <p>
-              Our workflow enforces two independent gates before any message goes live:
+              Payments are completed via UPI using the QR code or payment link displayed on the payment page.
             </p>
-            <ol className="list-decimal pl-5 space-y-2">
+            <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong>Manual Payment Verification:</strong> Our financial team cross-references our bank and UPI statement records to verify the actual receipt of the ₹75 transfer. Once verified, payment status becomes <code>VERIFIED</code>.
+                <strong>Manual Financial Verification:</strong> Our team checks actual incoming bank and UPI credits. Clicking "I've Paid" notifies our team of your transfer; <em>it does not by itself prove that payment was received</em>. Customers are not required to submit proof of payment through the website.
               </li>
               <li>
-                <strong>Editorial Content Review:</strong> Following payment verification, an administrator reviews the dedication against our Content Guidelines. Admins hold the authority to approve, edit minor typos, or reject inappropriate messages.
+                <strong>Independent Content Approval:</strong> Payment verification does not automatically approve or publish your message. Once payment is verified, an administrator independently reviews the dedication against our Content Guidelines.
               </li>
-            </ol>
-            <p className="text-xs text-purple-200">
-              Payment verification does not obligate the platform to publish content that violates our standards. If a dedication is rejected by our moderation team before going live, the customer will receive a 100% full refund.
+              <li>
+                <strong>Moderation Rejection:</strong> If a dedication violates our Content Guidelines, administrators will reject the submission. Any dedication rejected during moderation prior to publication receives a <strong>100% full refund</strong> (₹75).
+              </li>
+            </ul>
+          </section>
+
+          {/* 5. Publication Timing & Exclusivity */}
+          <section className="space-y-3 pt-4 border-t border-white/10">
+            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span className="text-purple-400">5.</span> Publication Timing & Temporary Display
+            </h2>
+            <p>
+              Confirmed and approved dedications are scheduled to publish automatically at <strong>00:00 IST</strong> on the reserved birthday date, remaining featured on the homepage billboard throughout that 24-hour calendar day.
+            </p>
+            <p>
+              <strong>No Permanent Pages or Public Archives:</strong> Dedications are featured exclusively on the live homepage billboard on their reserved date. The website does not provide individual permanent URLs or searchable historical archives of past celebrations.
             </p>
           </section>
 
-          {/* 6. Publication Timing & Exclusivity */}
+          {/* 6. Customer Responsibility, Consent & Limited Indemnity */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">6.</span> Publication & Display Duration
+              <span className="text-purple-400">6.</span> Customer Responsibility & Content Warranties
             </h2>
             <p>
-              Once approved and verified, dedications publish automatically at <strong>00:00 IST</strong> on the morning of the reserved birthday date, remaining featured on the homepage billboard until 23:59:59 IST of that date.
-            </p>
-            <p>
-              <strong>No Individual Permanent Pages or Public Archives:</strong> The dedication exists exclusively on the homepage billboard for its reserved 24-hour day. We do not provide permanent individual URL links or searchable public past archives.
-            </p>
-          </section>
-
-          {/* 7. Customer Representations, Consent & Indemnity */}
-          <section className="space-y-3 pt-4 border-t border-white/10">
-            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">7.</span> User Content, Consent & Legal Liability
-            </h2>
-            <p>
-              By submitting a dedication, you represent, warrant, and covenant that:
+              By submitting a dedication, you confirm and warrant that:
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
-              <li>You have obtained all necessary personal consent from the named recipient to publish their name and friendly roast/wishes on a public website.</li>
-              <li>Your submission does not defame, harass, stalk, or infringe upon the privacy, publicity, or intellectual property rights of any individual or entity.</li>
+              <li>You have obtained the consent of the recipient to feature their name and dedication publicly on the website.</li>
+              <li>The submitted content does not defame, harass, stalk, or infringe upon the privacy or intellectual property rights of any third party.</li>
               <li>You will not submit false information or impersonate another person.</li>
             </ul>
-            <p>
-              You agree to indemnify, defend, and hold harmless Happy Birthday Beta, its founders, operators, and affiliates against any claims, liabilities, damages, or legal costs arising from content you submit.
+            <p className="pt-1">
+              <strong>Customer Responsibility:</strong> You agree to take responsibility for any unlawful, defamatory, or non-consensual content you author and submit. In the event of a third-party claim, dispute, or legal notice directly arising from your unauthorized submission or breach of these warranties, you agree to compensate Happy Birthday Beta for reasonable documented damages and legal costs incurred.
             </p>
           </section>
 
-          {/* 8. Cancellations & Refunds */}
+          {/* 7. Cancellation & Refunds */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">8.</span> Cancellation & Refund Overview
+              <span className="text-purple-400">7.</span> Cancellation & Refund Alignment
             </h2>
             <p>
-              Because each booking blocks an entire 24-hour date exclusively, refunds are provided under specific transparent circumstances (such as duplicate payments, technical slot release after payment, or moderation rejection). Once a dedication has been published live on its birthday date, no refund can be granted.
+              Because each booking blocks a calendar date exclusively, cancellations and refunds are administered in strict alignment with our dedicated <a href="/refund-policy" className="text-purple-300 underline font-semibold">Refund & Cancellation Policy</a>.
             </p>
-            <p>
-              Please refer to our dedicated <a href="/refund-policy" className="text-purple-300 underline font-semibold">Refund & Cancellation Policy</a> for complete details.
-            </p>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <li>Full refunds are provided for duplicate payments, technical slot release after transfer, moderation rejections, or platform downtime.</li>
+              <li>Once a dedication has been published live on its scheduled birthday date, no voluntary refund can be provided, subject to applicable non-waivable statutory consumer protections.</li>
+            </ul>
           </section>
 
-          {/* 9. Support, Grievances & Governing Law */}
+          {/* 8. Support, Grievances & Governing Law */}
           <section className="space-y-3 pt-4 border-t border-white/10">
             <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <span className="text-purple-400">9.</span> Contact, Grievance & Governing Law
+              <span className="text-purple-400">8.</span> Inquiries, Disputes & Governing Law
             </h2>
             <p>
-              For all booking inquiries, payment clarifications, takedown notices, or disputes, contact:
+              For any booking questions, payment clarifications, takedown notices, or refund requests, contact our team:
             </p>
-            <div className="p-4 rounded-2xl bg-[#050212]/90 border border-white/10 space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#050212]/90 border border-white/10 space-y-1 text-xs">
               <div>Email: <a href="mailto:happybirthdaymybeta@gmail.com" className="text-purple-300 font-semibold underline">happybirthdaymybeta@gmail.com</a></div>
               <div>Instagram: <a href="https://instagram.com/happybirthdaymybeta" target="_blank" rel="noopener noreferrer" className="text-pink-400 font-semibold underline">@happybirthdaymybeta</a></div>
             </div>
-            <p className="text-[11px] text-slate-400">
-              These Terms are governed by and construed in accordance with the laws of the Republic of India. Any disputes arising in connection with these Terms shall be subject to the exclusive jurisdiction of the competent courts in India.
+            <p className="text-[11px] text-slate-400 pt-1">
+              These Terms & Conditions are governed by the laws of the Republic of India. Any disputes arising out of or in connection with these Terms shall be subject to the jurisdiction of competent courts in India. Nothing in these Terms shall limit or exclude any mandatory consumer rights available to you under the Consumer Protection Act, 2019.
             </p>
           </section>
         </div>
 
-        {/* Lawyer Review Note */}
+        {/* Advisory Note */}
         <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-[11px] text-slate-400 leading-relaxed">
-          <strong className="text-slate-300">Administrative Notice:</strong> These Terms and Conditions have been tailored to our small-scale operational model under the Information Technology Act, 2000, and the Consumer Protection (E-Commerce) Rules, 2020. Before commercial scaling, business owners should review jurisdiction clauses and entity registration details with an Indian legal practitioner.
+          <strong className="text-slate-300">Notice:</strong> These Terms are designed for our low-volume, single-screen celebration service under relevant provisions of the Information Technology Act, 2000, and the Consumer Protection (E-Commerce) Rules, 2020. Before business expansion, platform owners should confirm formal registered business details and local court jurisdiction with an Indian legal counsel.
         </div>
       </div>
     </div>
