@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Auto-expire any overdue 10-minute holds
+    // Auto-expire any overdue 5-minute holds
     await cleanupExpiredReservations();
 
     const { searchParams } = new URL(req.url);

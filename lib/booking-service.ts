@@ -36,7 +36,7 @@ export interface DateAvailabilityResult {
 
 /**
  * Cleans up overdue PENDING_PAYMENT reservations.
- * If 10 minutes pass without customer clicking "I've Paid", release the date.
+ * If 5 minutes pass without customer clicking "I've Paid", release the date.
  * Once a booking enters PENDING_VERIFICATION, it is NEVER expired automatically.
  */
 export async function cleanupExpiredReservations(targetDate?: string): Promise<number> {
@@ -185,7 +185,7 @@ export interface CreateReservationInput {
 }
 
 /**
- * Creates a temporary 10-minute reservation atomically.
+ * Creates a temporary 5-minute reservation atomically.
  * Prevents double bookings and enforces booking window rules.
  */
 export async function createTemporaryReservation(input: CreateReservationInput) {
@@ -217,8 +217,8 @@ export async function createTemporaryReservation(input: CreateReservationInput) 
   }
 
   const now = new Date();
-  const tenMinutesMs = 10 * 60 * 1000;
-  const reservationExpiresAt = new Date(now.getTime() + tenMinutesMs);
+  const fiveMinutesMs = 5 * 60 * 1000;
+  const reservationExpiresAt = new Date(now.getTime() + fiveMinutesMs);
 
   // 2. Atomic Database Transaction
   const booking = await prisma.$transaction(async (tx) => {
@@ -287,7 +287,7 @@ export async function createTemporaryReservation(input: CreateReservationInput) 
 
 /**
  * Customer clicks "I've Paid".
- * Verifies 10-minute window hasn't expired and moves booking to PENDING_VERIFICATION.
+ * Verifies 5-minute window hasn't expired and moves booking to PENDING_VERIFICATION.
  * Once in PENDING_VERIFICATION, it is preserved indefinitely until admin manual action.
  */
 export async function submitCustomerPayment(bookingIdOrCode: string) {
@@ -314,7 +314,7 @@ export async function submitCustomerPayment(bookingIdOrCode: string) {
     }
 
     if (booking.status === 'EXPIRED') {
-      throw new Error('Your 10-minute reservation expired before payment submission. The date has been released. Please create a new booking.');
+      throw new Error('Your 5-minute reservation expired before payment submission. The date has been released. Please create a new booking.');
     }
 
     if (booking.status === 'CANCELLED') {
@@ -331,7 +331,7 @@ export async function submitCustomerPayment(bookingIdOrCode: string) {
         where: { id: booking.id },
         data: { status: 'EXPIRED' },
       });
-      throw new Error('Your 10-minute reservation has expired. The date has been released. Please start a new booking.');
+      throw new Error('Your 5-minute reservation has expired. The date has been released. Please start a new booking.');
     }
 
     // Update to PENDING_VERIFICATION indefinitely

@@ -27,7 +27,7 @@ export default function TermsPage() {
 
           <h2 className="text-base font-bold text-white">2. Exclusive Single-Day Billboard Takeover</h2>
           <p>
-            Dedication dates are allocated on a strictly 1-date-1-person basis. Only one beta occupies the website's main billboard on any calendar date. Dates are locked according to verified UPI payment. If an unverified reservation expires during the 10-minute hold window, the date becomes available for other users.
+            Dedication dates are allocated on a strictly 1-date-1-person basis. Only one beta occupies the website's main billboard on any calendar date. Dates are locked according to verified UPI payment. If an unverified reservation expires during the 5-minute hold window, the date becomes available for other users.
           </p>
 
           <h2 className="text-base font-bold text-white">3. Content Representation & Consent</h2>

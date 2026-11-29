@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
 /**
  * POST /api/bookings
  * Customer submits dedication form and clicks "Proceed to Payment".
- * Atomically creates a 10-minute temporary reservation.
+ * Atomically creates a 5-minute temporary reservation.
  */
 export async function POST(req: NextRequest) {
   try {

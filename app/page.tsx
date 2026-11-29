@@ -67,7 +67,7 @@ export default async function HomePage() {
             <span>•</span>
             <span>Direct Bank UPI (₹75)</span>
             <span>•</span>
-            <span>10-Minute Hold Window</span>
+            <span>5-Minute Hold Window</span>
           </div>
         </div>
       </section>

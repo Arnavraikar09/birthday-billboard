@@ -171,7 +171,7 @@ export default function CheckoutPage() {
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         {/* ========================================================================= */}
-        {/* STATE 1: 10-MINUTE RESERVATION EXPIRED */}
+        {/* STATE 1: 5-MINUTE RESERVATION EXPIRED */}
         {/* ========================================================================= */}
         {isExpired && (
           <div className="bg-[#0a051d]/85 backdrop-blur-xl border border-rose-500/40 rounded-3xl p-8 sm:p-12 text-center shadow-2xl space-y-5">
@@ -179,10 +179,10 @@ export default function CheckoutPage() {
               <Clock className="w-8 h-8" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white">
-              10-Minute Reservation Expired
+              5-Minute Reservation Expired
             </h2>
             <p className="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
-              The 10-minute temporary hold for booking <strong className="text-white">{booking.bookingCode}</strong> on {booking.birthdayDate} has expired before payment submission.
+              The 5-minute temporary hold for booking <strong className="text-white">{booking.bookingCode}</strong> on {booking.birthdayDate} has expired before payment submission.
             </p>
             <p className="text-xs text-slate-400 max-w-md mx-auto">
               The date has been automatically released so other users can book. Please start again to select an available date.
@@ -337,7 +337,7 @@ export default function CheckoutPage() {
         {/* ========================================================================= */}
         {!isExpired && !isVerificationPending && !isConfirmed && !isCancelled && (
           <div className="space-y-6">
-            {/* 10-Minute Timer Alert Banner */}
+            {/* 5-Minute Timer Alert Banner */}
             <div className="bg-amber-950/40 border border-amber-500/30 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
@@ -345,7 +345,7 @@ export default function CheckoutPage() {
                 </div>
                 <div>
                   <span className="text-xs font-bold text-amber-200 uppercase tracking-wider block">
-                    Temporary 10-Minute Hold
+                    Temporary 5-Minute Hold
                   </span>
                   <span className="text-[11px] text-amber-300/80">
                     Your date is reserved. Please pay and click "I've Paid" before time expires.
@@ -355,7 +355,7 @@ export default function CheckoutPage() {
 
               <div className="text-right shrink-0">
                 <span className="text-2xl sm:text-3xl font-mono font-black text-amber-300">
-                  {timeLeft !== null ? formatTimer(timeLeft) : '10:00'}
+                  {timeLeft !== null ? formatTimer(timeLeft) : '05:00'}
                 </span>
                 <span className="text-[10px] text-amber-400/80 block uppercase tracking-wider">Remaining</span>
               </div>

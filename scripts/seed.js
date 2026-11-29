@@ -9,7 +9,7 @@ async function main() {
   const defaultSettings = [
     { key: 'price_inr', value: '75', description: 'Price in INR per dedication slot' },
     { key: 'max_slots_per_day', value: '1', description: 'Strictly 1 dedication per date' },
-    { key: 'reservation_timeout_minutes', value: '10', description: 'Minutes to pay and submit UTR' },
+    { key: 'reservation_timeout_minutes', value: '5', description: 'Minutes to pay and submit UTR' },
     { key: 'upi_vpa', value: 'happybirthdaybeta@upi', description: 'UPI ID for payments' },
     { key: 'upi_payee_name', value: 'Happy Birthday Beta', description: 'Payee Name' },
     { key: 'upi_qr_image', value: '', description: 'Custom static QR URL' },

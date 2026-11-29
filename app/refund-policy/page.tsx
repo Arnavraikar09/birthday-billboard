@@ -28,7 +28,7 @@ export default function RefundPolicyPage() {
           <h2 className="text-base font-bold text-white">2. Eligible Refund Circumstances</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Duplicate Payment:</strong> If your bank debits you twice for the same reservation code, you will receive a 100% refund of the duplicate charge within 3–5 business days.</li>
-            <li><strong>Technical Expiry After Payment:</strong> If you completed the UPI transfer within the 10-minute window but the system marked your reservation expired before verification, we will restore your date or issue a full refund immediately.</li>
+            <li><strong>Technical Expiry After Payment:</strong> If you completed the UPI transfer within the 5-minute window but the system marked your reservation expired before verification, we will restore your date or issue a full refund immediately.</li>
             <li><strong>Administrative Rejection:</strong> If our moderation team rejects your dedication due to guidelines violation before publication, you will receive a full refund.</li>
           </ul>
 

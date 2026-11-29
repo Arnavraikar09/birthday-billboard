@@ -379,7 +379,7 @@ export default function AdminDashboardPage() {
             <div className="text-2xl font-black text-blue-400">
               {stats?.pendingPaymentCount ?? 0}
             </div>
-            <p className="text-[10px] text-gray-500 mt-1">10-min active holds</p>
+            <p className="text-[10px] text-gray-500 mt-1">5-min active holds</p>
           </div>
 
           {/* Payments Awaiting Verification */}
@@ -606,7 +606,7 @@ export default function AdminDashboardPage() {
                   <option value="PENDING_VERIFICATION">Pending Verification</option>
                   <option value="CONFIRMED">Confirmed</option>
                   <option value="PUBLISHED">Published</option>
-                  <option value="PENDING_PAYMENT">Pending Payment (10-min)</option>
+                  <option value="PENDING_PAYMENT">Pending Payment (5-min)</option>
                   <option value="EXPIRED">Expired</option>
                   <option value="CANCELLED">Cancelled</option>
                 </select>
@@ -891,11 +891,11 @@ export default function AdminDashboardPage() {
                   </label>
                   <input
                     type="number"
-                    value={settings.find((s) => s.key === 'reservation_timeout_minutes')?.value || '10'}
+                    value={settings.find((s) => s.key === 'reservation_timeout_minutes')?.value || '5'}
                     onChange={(e) => updateSettingState('reservation_timeout_minutes', e.target.value)}
                     className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-amber-400"
                   />
-                  <p className="text-[10px] text-gray-400 mt-1">10-minute temporary reservation window.</p>
+                  <p className="text-[10px] text-gray-400 mt-1">5-minute temporary reservation window.</p>
                 </div>
 
                 {/* UPI VPA ID */}

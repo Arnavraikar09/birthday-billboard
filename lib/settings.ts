@@ -22,7 +22,7 @@ export interface SiteSettingsMap {
 const DEFAULT_SETTINGS: SiteSettingsMap = {
   price_inr: 75,
   max_slots_per_day: 1, // STRICTLY 1 PERSON PER DAY
-  reservation_timeout_minutes: 10,
+  reservation_timeout_minutes: 5,
   upi_vpa: 'happybirthdaybeta@upi',
   upi_payee_name: 'Happy Birthday Beta',
   upi_qr_image: '',

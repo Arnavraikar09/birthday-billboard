@@ -13,7 +13,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // Clean up overdue 10-minute holds
+    // Clean up overdue 5-minute holds
     await cleanupExpiredReservations();
 
     const todayIST = getTodayIST();

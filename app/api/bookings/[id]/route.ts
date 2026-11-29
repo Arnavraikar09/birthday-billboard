@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 /**
  * GET /api/bookings/[id]
  * Retrieves booking information and payment instructions.
- * If 10-minute timer expired in PENDING_PAYMENT, automatically updates status to EXPIRED.
+ * If 5-minute timer expired in PENDING_PAYMENT, automatically updates status to EXPIRED.
  */
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {

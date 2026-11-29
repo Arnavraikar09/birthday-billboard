@@ -16,8 +16,8 @@ const FAQS = [
     a: 'It is a flat fee of ₹75 per birthday date. There are zero subscription charges, platform markups, or payment gateway percentage deductions.',
   },
   {
-    q: 'How does the 10-minute reservation hold work?',
-    a: 'When you begin payment checkout, our system places a 10-minute hold on that date so no one else can book it while you scan the UPI QR code and enter your UTR. If unconfirmed within 10 minutes, the date is released.',
+    q: 'How does the 5-minute reservation hold work?',
+    a: 'When you begin payment checkout, our system places a 5-minute hold on that date so no one else can book it while you scan the UPI QR code and click "I\'ve Paid". If unconfirmed within 5 minutes, the date is released.',
   },
   {
     q: 'How does direct UPI payment work?',

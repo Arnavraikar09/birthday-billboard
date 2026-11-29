@@ -18,7 +18,7 @@ A complete, production-ready birthday dedication web platform built with **₹0 
 - **Pay:** Direct bank-to-bank UPI payment without payment gateway intermediaries:
   - Generates dynamic scannable QR code (`upi://pay`).
   - Mobile "Tap to Pay via UPI App" intent launcher (Google Pay, PhonePe, Paytm, BHIM).
-  - 10-minute slot reservation countdown hold with real-time expiry.
+  - 5-minute slot reservation countdown hold with real-time expiry.
   - 12-digit transaction reference (UTR) submission and duplicate payment prevention.
   - Optional payment screenshot upload.
 - **Publish & Viral Sharing:** Unique permanent shareable URL (`/d/[slug]`) with:
@@ -130,7 +130,7 @@ node scripts/test-flows.js
 Tests cover:
 1. Homepage & live billboard rendering
 2. Date slot availability calculation
-3. Booking creation with 10-minute reservation hold
+3. Booking creation with 5-minute reservation hold
 4. Dynamic QR code & UPI intent generation
 5. UTR submission & status transition
 6. Duplicate UTR protection
