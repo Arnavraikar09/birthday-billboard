@@ -209,9 +209,6 @@ export default function CheckoutPage() {
             </div>
 
             <div className="space-y-2">
-              <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-200 border border-purple-500/30">
-                Payment Verification Pending
-              </span>
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
                 Payment Verification in Progress
               </h2>
@@ -284,9 +281,6 @@ export default function CheckoutPage() {
             </div>
 
             <div className="space-y-2">
-              <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                Booking Confirmed
-              </span>
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
                 Your Billboard Takeover is Confirmed!
               </h2>

@@ -46,10 +46,6 @@ export default function FAQPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-200 border border-purple-500/30">
-            <HelpCircle className="w-3.5 h-3.5 text-[#c4b5ef]" />
-            Help & Answers
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
             Frequently Asked Questions
           </h1>

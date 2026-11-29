@@ -140,10 +140,6 @@ function BookForm({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page Header */}
         <div className="max-w-2xl mb-8 sm:mb-12 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-200 border border-purple-500/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#c4b5ef]" />
-            Birthday Billboard Dedication • ₹75
-          </div>
           <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
             Dedicate the Birthday Billboard
           </h1>
@@ -345,7 +341,7 @@ function BookForm({
                   {submitting ? (
                     <>
                       <Loader2 className="w-5 h-5 animate-spin text-gray-950 shrink-0" />
-                      <span className="text-gray-950 whitespace-nowrap">Reserving Date (10m Hold)...</span>
+                      <span className="text-gray-950 whitespace-nowrap">Reserving Date...</span>
                     </>
                   ) : (
                     <>

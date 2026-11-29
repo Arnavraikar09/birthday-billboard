@@ -22,7 +22,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-2 text-[11px] text-emerald-400 font-semibold">
               <ShieldCheck className="w-4 h-4" />
-              <span>Direct Bank-to-Bank UPI (0% Fees)</span>
+              
             </div>
           </div>
 
