@@ -1,6 +1,6 @@
 # HappyBirthdayBeta — The Digital Birthday Billboard 🎂🔥
 
-A complete, production-ready birthday dedication web platform built with **₹0 initial investment**. Friends can dedicate a public digital billboard spot to playfully roast, celebrate, and tease their friends on their birthday with custom roast headlines, photo galleries, and viral WhatsApp sharing.
+A complete, production-ready birthday dedication web platform built with **₹0 initial investment**. Friends can dedicate a public digital billboard spot to playfully roast, celebrate, and tease their friends on their birthday with custom roast headlines and viral WhatsApp sharing.
 
 ---
 
@@ -12,7 +12,6 @@ A complete, production-ready birthday dedication web platform built with **₹0 
   - Live date availability indicator (tracks active 5-slot daily capacity in real-time).
   - Ready-made hilarious roast headline templates or custom roast titles.
   - Character counter for personalized messages.
-  - Multi-photo upload (up to 4 images with preview and remove controls).
   - Anonymous dedication toggle ("A Secret Admirer").
 - **Live Preview:** Side-by-side (desktop) and tabbed (mobile) live billboard preview that updates in real time as the user types.
 - **Pay:** Direct UPI payment without payment gateway intermediaries:
@@ -20,7 +19,6 @@ A complete, production-ready birthday dedication web platform built with **₹0 
   - Mobile "Tap to Pay via UPI App" intent launcher (Google Pay, PhonePe, Paytm, BHIM).
   - 5-minute slot reservation countdown hold with real-time expiry.
   - 12-digit transaction reference (UTR) submission and duplicate payment prevention.
-  - Optional payment screenshot upload.
 - **Publish & Viral Sharing:** Unique permanent shareable URL (`/d/[slug]`) with:
   - Animated multi-cannon confetti explosion on page load.
   - One-click WhatsApp sharing with pre-filled message and link.

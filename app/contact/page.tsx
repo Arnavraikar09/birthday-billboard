@@ -146,9 +146,9 @@ export default function ContactPage() {
             <span>Support & Assistance Guidelines</span>
           </div>
           <ul className="space-y-2 list-disc pl-5 text-slate-300">
-            
-              <strong>Content Moderation & Takedowns:</strong> If your name or image was posted without consent, reach out to us with the dedication link for prompt takedown.
-            
+            <li>
+              <strong>Content Moderation & Takedowns:</strong> If your name was posted without consent, reach out to us with the dedication link for prompt takedown.
+            </li>
           </ul>
         </div>
       </div>

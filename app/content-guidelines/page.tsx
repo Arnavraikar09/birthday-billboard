@@ -45,7 +45,7 @@ export default function ContentGuidelinesPage() {
             </div>
             <ul className="text-xs text-slate-300 space-y-2.5 leading-relaxed list-disc pl-4">
               <li>Hate speech, casteist, religious, sexist, or racist slurs.</li>
-              <li>Nudity, sexually explicit content, or non-consensual intimate imagery.</li>
+              <li>Sexually explicit, obscene, or inappropriate content.</li>
               <li>Defamation, malicious doxxing, phone numbers, or private residential addresses.</li>
               <li>Promotion of illegal activities, violence, or self-harm.</li>
               <li>Bullying of non-consenting individuals or minors.</li>
@@ -59,7 +59,7 @@ export default function ContentGuidelinesPage() {
             Every dedication is reviewed by our content team before it goes live. If a dedication is found to violate these guidelines, it will be immediately rejected and cancelled.
           </p>
           <p className="leading-relaxed">
-            If you see a published billboard featuring your likeness or name that you wish to have removed, contact our team directly at happybirthdaymybeta@gmail.com or Instagram @happybirthdaymybeta. We take down non-consensual posts.
+            If you see a published billboard mentioning your name that you wish to have removed, contact our team directly at happybirthdaymybeta@gmail.com or Instagram @happybirthdaymybeta. We take down non-consensual posts.
           </p>
         </div>
       </div>

@@ -39,7 +39,7 @@ export default function RefundPolicyPage() {
 
           <h2 className="text-base font-bold text-white">4. How to Request a Refund</h2>
           <p>
-            Send an email to happybirthdaymybeta@gmail.com or message us on Instagram @happybirthdaymybeta with your Booking Code (e.g. BDAY-19284), 12-digit UPI UTR, and screenshot of payment debit. Refunds are credited directly back to the originating UPI ID.
+            Send an email to happybirthdaymybeta@gmail.com or message us on Instagram @happybirthdaymybeta with your Booking Code (e.g. BDAY-19284) and payment transaction reference (UTR). Refunds are credited directly back to the originating UPI ID.
           </p>
         </div>
       </div>
