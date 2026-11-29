@@ -44,9 +44,9 @@ export default function SupportBanner() {
           <Link
             href="/contact"
             prefetch={true}
-            className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm sm:text-base rounded-2xl shadow-[0_8px_30px_rgba(147,51,234,0.35)] border border-purple-400/40 transition-all transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap min-h-[52px]"
+            className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-100 text-gray-950 font-black text-sm sm:text-base rounded-2xl shadow-[0_8px_30px_rgba(255,255,255,0.25)] border border-white transition-all transform hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap min-h-[52px]"
           >
-            <Sparkles className="w-5 h-5 text-white shrink-0" />
+            <Sparkles className="w-5 h-5 text-gray-950 shrink-0" />
             <span className="whitespace-nowrap tracking-wide">Contact Team Support</span>
           </Link>
         </div>
